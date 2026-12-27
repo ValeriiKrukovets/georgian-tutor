@@ -847,7 +847,8 @@
         ];
 
         const STORAGE_KEY = 'georgian_tutor_state_v3';
-        let state = {
+        let cloudUserId = null;
+        const DEFAULT_TUTOR_STATE = {
             xp: 0,
             dailyXp: 0,
             hearts: 5,
@@ -860,23 +861,29 @@
             activeCategory: 'all',
             quizMode: 'geo-to-ru',
             quizCorrect: 0,
-            quizWrong: 0
+            quizWrong: 0,
+            activityHistory: []
         };
+        let state = JSON.parse(JSON.stringify(DEFAULT_TUTOR_STATE));
+        function tutorStorageKey() { return cloudUserId ? STORAGE_KEY + ':' + cloudUserId : STORAGE_KEY; }
 
         function saveState() {
+            window.recordTutorActivity?.();
             try {
                 state.lastSavedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                localStorage.setItem(tutorStorageKey(), JSON.stringify(state));
                 const statusEl = document.getElementById('autosave-status-text');
                 if (statusEl) statusEl.textContent = `Последнее автосохранение в браузере: ${state.lastSavedAt}`;
             } catch (e) {}
+            window.queueCloudSave?.();
             updateHeaderStats();
         }
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                const raw = localStorage.getItem(tutorStorageKey());
                 if (raw) state = Object.assign({}, state, JSON.parse(raw));
             } catch (e) {}
+            window.resetTutorActivityBaseline?.();
         }
         function applyThemeAndAccent() {
             document.body.classList.remove('dark-theme', 'blue-theme');
@@ -1656,5 +1663,6 @@
             initVoices();
         };
     </script>
+<script src="./cloud.js"></script>
 </body>
 </html>
