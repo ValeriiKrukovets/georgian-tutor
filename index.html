@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ქართული — Самоучитель грузинского языка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Georgian', 'sans-serif'],
+                        geo: ['Noto Sans Georgian', 'sans-serif'],
+                    },
+                    colors: {
+                        wine: {
+                            50: 'var(--accent-50)',
+                            100: 'var(--accent-100)',
+                            200: 'var(--accent-200)',
+                            300: 'var(--accent-300)',
+                            400: 'var(--accent-400)',
+                            500: 'var(--accent-500)',
+                            600: 'var(--accent-600)',
+                            700: 'var(--accent-700)',
+                            800: 'var(--accent-800)',
+                            900: 'var(--accent-900)',
+                            950: 'var(--accent-950)',
+                        },
+                        cream: {
+                            50: '#fcfbf9',
+                            100: '#f7f4ee',
+                            200: '#ede6d8',
+                            300: '#dfd3bc',
+                        },
+                        gold: {
+                            500: '#d49b35',
+                            600: '#b87f22',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --accent-50: #fdf2f4;
+            --accent-100: #fce7eb;
+            --accent-200: #f8d0d9;
+            --accent-300: #f2a8b8;
+            --accent-400: #e97590;
+            --accent-500: #dc486b;
+            --accent-600: #c42951;
+            --accent-700: #9e1c3f;
+            --accent-800: #821936;
+            --accent-900: #6e1931;
+            --accent-950: #3f0918;
+        }
+        [data-accent="blue"] {
+            --accent-50: #eff6ff;
+            --accent-100: #dbeafe;
+            --accent-200: #bfdbfe;
+            --accent-300: #93c5fd;
+            --accent-400: #60a5fa;
+            --accent-500: #3b82f6;
+            --accent-600: #2563eb;
+            --accent-700: #1d4ed8;
+            --accent-800: #1e40af;
+            --accent-900: #1e3a8a;
+            --accent-950: #172554;
+        }
+        [data-accent="green"] {
+            --accent-50: #ecfdf5;
+            --accent-100: #d1fae5;
+            --accent-200: #a7f3d0;
+            --accent-300: #6ee7b7;
+            --accent-400: #34d399;
+            --accent-500: #10b981;
+            --accent-600: #059669;
+            --accent-700: #047857;
+            --accent-800: #065f46;
+            --accent-900: #064e3b;
+            --accent-950: #022c22;
+        }
+        [data-accent="amber"] {
+            --accent-50: #fffbeb;
+            --accent-100: #fef3c7;
+            --accent-200: #fde68a;
+            --accent-300: #fcd34d;
+            --accent-400: #fbbf24;
+            --accent-500: #f59e0b;
+            --accent-600: #d97706;
+            --accent-700: #b45309;
+            --accent-800: #92400e;
+            --accent-900: #78350f;
+            --accent-950: #451a03;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Georgian', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        html {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        .geo-text, .font-geo {
+            font-family: 'Noto Sans Georgian', sans-serif;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .mac-surface {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+        }
+        @keyframes stepFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 3.4s ease-in-out infinite;
+        }
+        .animate-step-in {
+            animation: stepFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        body.dark-theme {
+            background-color: #161618;
+            color: #f5f5f7;
+        }
+        body.dark-theme header {
+            background-color: rgba(28, 28, 30, 0.82) !important;
+        }
+        body.dark-theme .bg-white,
+        body.dark-theme .mac-surface {
+            background-color: rgba(36, 36, 39, 0.9) !important;
+            color: #f5f5f7;
+            box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.45);
+        }
+        body.dark-theme .bg-cream-50 { background-color: #1c1c1e !important; }
+        body.dark-theme .bg-cream-100 { background-color: #2c2c2e !important; }
+        body.dark-theme .bg-cream-200 { background-color: #3a3a3c !important; }
+        body.dark-theme .border-cream-200,
+        body.dark-theme .border-cream-300 { border-color: rgba(255, 255, 255, 0.1) !important; }
+        body.dark-theme .text-stone-900,
+        body.dark-theme .text-stone-800 { color: #f5f5f7 !important; }
+        body.dark-theme .text-stone-700,
+        body.dark-theme .text-stone-600 { color: #d1d1d6 !important; }
+        body.dark-theme .text-stone-500,
+        body.dark-theme .text-stone-400 { color: #8e8e93 !important; }
+        body.dark-theme .text-wine-900,
+        body.dark-theme .text-wine-800,
+        body.dark-theme .text-wine-950 { color: var(--accent-300) !important; }
+        body.dark-theme .bg-wine-50 { background-color: rgba(255, 255, 255, 0.06) !important; }
+        body.dark-theme .bg-wine-100 { background-color: rgba(255, 255, 255, 0.12) !important; }
+        body.dark-theme .bg-emerald-50\/60,
+        body.dark-theme .bg-emerald-50 { background-color: rgba(48, 209, 88, 0.14) !important; }
+        body.dark-theme .bg-rose-50 { background-color: rgba(255, 69, 58, 0.14) !important; }
+        body.dark-theme .bg-stone-100,
+        body.dark-theme .bg-stone-200 { background-color: #2c2c2e !important; color: #f5f5f7 !important; }
+
+        body.blue-theme {
+            background-color: #0b132b;
+            color: #eef4ff;
+        }
+        body.blue-theme header {
+            background-color: rgba(15, 23, 42, 0.88) !important;
+            border-bottom-color: rgba(147, 197, 253, 0.14) !important;
+        }
+        body.blue-theme .bg-white,
+        body.blue-theme .mac-surface {
+            background-color: rgba(23, 37, 84, 0.72) !important;
+            color: #eef4ff;
+            box-shadow: 0 8px 28px -6px rgba(2, 6, 23, 0.55);
+            border-color: rgba(147, 197, 253, 0.14) !important;
+        }
+        body.blue-theme .bg-cream-50 { background-color: #101d3b !important; }
+        body.blue-theme .bg-cream-100 { background-color: #1b2c52 !important; }
+        body.blue-theme .bg-cream-200 { background-color: #243b6b !important; }
+        body.blue-theme .border-cream-200,
+        body.blue-theme .border-cream-300 { border-color: rgba(147, 197, 253, 0.16) !important; }
+        body.blue-theme .text-stone-900,
+        body.blue-theme .text-stone-800 { color: #f8fafc !important; }
+        body.blue-theme .text-stone-700,
+        body.blue-theme .text-stone-600 { color: #cbd5e1 !important; }
+        body.blue-theme .text-stone-500,
+        body.blue-theme .text-stone-400 { color: #94a3b8 !important; }
+        body.blue-theme .text-wine-900,
+        body.blue-theme .text-wine-800,
+        body.blue-theme .text-wine-950 { color: #93c5fd !important; }
+        body.blue-theme .bg-wine-50 { background-color: rgba(59, 130, 246, 0.14) !important; }
+        body.blue-theme .bg-wine-100 { background-color: rgba(59, 130, 246, 0.22) !important; }
+        body.blue-theme .bg-emerald-50\/60,
+        body.blue-theme .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16) !important; }
+        body.blue-theme .bg-rose-50 { background-color: rgba(244, 63, 94, 0.16) !important; }
+        body.blue-theme .bg-stone-100,
+        body.blue-theme .bg-stone-200 { background-color: #1e3a8a !important; color: #f8fafc !important; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(142, 142, 147, 0.35); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(142, 142, 147, 0.6); }
+    </style>
+</head>
+<body class="dark-theme min-h-screen flex flex-col selection:bg-wine-800 selection:text-white overflow-x-hidden">
+
+    <!-- Шапка приложения -->
+    <header class="bg-white/80 backdrop-blur-xl border-b border-black/[0.06] sticky top-0 z-30 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-[12px] sm:rounded-[14px] bg-gradient-to-br from-wine-600 via-wine-800 to-wine-950 text-white flex items-center justify-center shadow-md font-geo text-xl sm:text-2xl font-bold select-none animate-float-slow shrink-0">
+                    ქ
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-xl font-bold text-stone-900 tracking-tight truncate">ქართული ენა</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/[0.05] text-stone-600">Самоучитель</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-stone-500 truncate">Курс грузинского языка</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+                <div class="hidden sm:flex items-center gap-1.5 bg-black/[0.04] px-3 py-2 rounded-full" title="Выбор цветового акцента">
+                    <button onclick="setAccentColor('wine')" data-accent-btn="wine" class="w-3.5 h-3.5 rounded-full bg-[#821936] ring-2 ring-offset-1 ring-[#821936] transition" title="Винный акцент"></button>
+                    <button onclick="setAccentColor('blue')" data-accent-btn="blue" class="w-3.5 h-3.5 rounded-full bg-[#1e40af] opacity-70 hover:opacity-100 transition" title="Синий акцент"></button>
+                    <button onclick="setAccentColor('green')" data-accent-btn="green" class="w-3.5 h-3.5 rounded-full bg-[#065f46] opacity-70 hover:opacity-100 transition" title="Зелёный акцент"></button>
+                    <button onclick="setAccentColor('amber')" data-accent-btn="amber" class="w-3.5 h-3.5 rounded-full bg-[#b45309] opacity-70 hover:opacity-100 transition" title="Янтарный акцент"></button>
+                </div>
+
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-black/[0.04] hover:bg-black/[0.08] text-stone-700 rounded-full transition text-sm shrink-0" title="Переключить тему: Тёмная / Синяя / Светлая">
+                    🌙
+                </button>
+
+                <div class="flex items-center gap-1 bg-rose-500/10 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full cursor-pointer hover:bg-rose-500/15 transition shrink-0" onclick="refillHeartsPrompt()" title="Жизни в уроках (нажмите, чтобы восстановить)">
+                    <span class="text-rose-500 text-xs sm:text-sm">❤️</span>
+                    <span class="text-xs sm:text-sm font-bold text-rose-600" id="stat-hearts">5</span>
+                </div>
+
+                <div class="flex items-center gap-1 bg-black/[0.04] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full shrink-0" title="Дневная цель опыта (50 XP в день)">
+                    <span class="text-amber-500 text-xs sm:text-sm">⚡</span>
+                    <span class="text-xs sm:text-sm font-bold text-stone-800 whitespace-nowrap" id="stat-xp">0 / 50 XP</span>
+                </div>
+                <div class="hidden sm:flex items-center gap-1.5 bg-black/[0.04] px-3.5 py-1.5 rounded-full" title="Ударный режим">
+                    <span class="text-orange-500 text-sm">🔥</span>
+                    <span class="text-xs sm:text-sm font-bold text-stone-800" id="stat-streak">0</span>
+                </div>
+                <button onclick="openSettingsModal()" class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-black/[0.06] rounded-full transition shrink-0" title="Настройки и сброс прогресса">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-2.5 sm:pb-3">
+            <nav class="flex w-full overflow-x-auto no-scrollbar bg-black/[0.05] p-1 rounded-2xl gap-1 snap-x">
+                <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-wine-900 shadow-xs whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
+                    <span>🗺️</span> Уроки
+                </button>
+                <button onclick="switchTab('alphabet')" id="tab-btn-alphabet" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
+                    <span class="font-geo text-sm sm:text-base">ანბანი</span> Алфавит
+                </button>
+                <button onclick="switchTab('cards')" id="tab-btn-cards" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
+                    <span>🗂️</span> Карточки
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
+                    <span>🎯</span> Тренажер
+                </button>
+                <button onclick="switchTab('keyboard')" id="tab-btn-keyboard" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
+                    <span>⌨️</span> Клавиатура
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Тост-уведомление -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-wine-900 text-cream-50 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-wine-700">
+            <span id="toast-icon">ℹ️</span>
+            <span id="toast-message">Сообщение</span>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- РАЗДЕЛ 1: АЛФАВИТ МХЕДРУЛИ                                -->
+        <!-- ========================================================= -->
+        <section id="section-alphabet" class="hidden space-y-5">
+            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06]">
+                <h2 class="text-xl font-bold text-stone-900 tracking-tight">Грузинский алфавит — მხედრული (Мхедрули)</h2>
+                <p class="text-sm text-stone-500 mt-1">В современном алфавите <strong>33 буквы</strong> (5 гласных и 28 согласных). Заглавных букв нет — все слова пишутся строчными.</p>
+            </div>
+
+            <div class="mac-surface bg-white p-6 sm:p-7 rounded-3xl border border-black/[0.06] flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <div onclick="speakCurrentLetter()" title="Нажмите, чтобы прослушать название и звук" class="w-28 h-28 rounded-[24px] bg-gradient-to-br from-cream-100 to-wine-50 border border-black/[0.06] flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:scale-[1.04] active:scale-[0.98] transition group">
+                        <span id="detail-char" class="font-geo text-6xl font-bold text-wine-800 group-hover:scale-110 transition-transform">ა</span>
+                    </div>
+                    <div class="flex-1 w-full space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 id="detail-name" class="text-2xl font-bold text-stone-900 tracking-tight">Ани (ანი)</h3>
+                                <span id="detail-type" class="text-xs font-semibold px-3 py-1 rounded-full bg-wine-100 text-wine-800">Гласная</span>
+                            </div>
+                            <span id="detail-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-stone-600">Буква 1 из 33</span>
+                        </div>
+                        <div class="text-base text-stone-700">
+                            Звук: <strong id="detail-sound" class="text-wine-800 text-lg">[а]</strong>
+                            <span class="text-stone-300 mx-2.5">•</span>
+                            Латиница: <span id="detail-latin" class="font-mono font-semibold text-stone-800">a</span>
+                        </div>
+                        <p id="detail-tip" class="text-sm text-stone-600 leading-relaxed min-h-[2.75rem]">
+                            Чистый открытый звук [а].
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-black/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-2.5 min-w-0 flex-1">
+                        <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 shrink-0">Пример:</span>
+                        <span id="detail-ex-geo" class="font-geo text-xl font-bold text-wine-900 shrink-0">არა</span>
+                        <span id="detail-ex-trans" class="text-sm text-stone-500 truncate">[а́ра] — нет</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="prevLetter()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 active:scale-95 text-stone-700 text-sm font-semibold transition">
+                            ← Назад
+                        </button>
+                        <button onclick="speakCurrentLetter()" class="px-4 py-2.5 rounded-full bg-wine-800 hover:bg-wine-900 active:scale-95 text-white text-sm font-semibold transition flex items-center gap-2 shadow-xs">
+                            <span>🔊</span> Название и звук
+                        </button>
+                        <button onclick="speakExampleWord()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 active:scale-95 text-wine-900 text-sm font-semibold transition">
+                            Пример
+                        </button>
+                        <button onclick="nextLetter()" class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold transition shadow-xs">
+                            Далее →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06]">
+                <div id="alphabet-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5 sm:gap-3"></div>
+            </div>
+
+            <div class="bg-gradient-to-br from-wine-900 to-wine-800 text-white p-6 sm:p-7 rounded-3xl shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left space-y-2 md:max-w-xs">
+                    <div class="flex items-center justify-center md:justify-start gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-wine-200">Мини-тренажёр букв</span>
+                    </div>
+                    <p class="text-sm text-wine-100/90 leading-relaxed">Проверьте себя после просмотра алфавита: выберите звук для показанной буквы.</p>
+                </div>
+
+                <div class="text-center">
+                    <div id="mini-quiz-char" onclick="speakMiniQuizLetter()" title="Нажмите, чтобы прослушать название и звук буквы" class="font-geo text-6xl font-bold text-white drop-shadow-sm cursor-pointer hover:scale-105 transition inline-block">მ</div>
+                </div>
+
+                <div id="mini-quiz-options" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2.5 w-full md:w-72 shrink-0"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ГЛАВНЫЙ РАЗДЕЛ: ПУТЬ ОБУЧЕНИЯ (A0 → C1)                   -->
+        <!-- ========================================================= -->
+        <section id="section-roadmap" class="space-y-6">
+            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="roadmap-current-badge" class="px-3 py-1 rounded-full bg-wine-800 text-white text-xs font-bold">Уровень A0 — Новичок</span>
+                        <span class="text-xs font-semibold text-stone-500">Знак ударения <strong>а́ / о́ / е́</strong> отмечен во всех словах</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">Интерактивный курс грузинского языка</h2>
+                    <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden p-0.5">
+                        <div id="roadmap-main-bar" class="h-full bg-gradient-to-r from-wine-800 via-wine-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] font-bold text-stone-400">
+                        <span>A0 Алфавит</span>
+                        <span>A1 База</span>
+                        <span>A2 Быт</span>
+                        <span>B1 Общение</span>
+                        <span>B2–C1 Мастер</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-cream-50 border border-cream-200 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1 min-w-0">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
+                            <span class="inline-block animate-float-slow">⚡</span> Дневная цель
+                        </div>
+                        <div class="text-lg font-extrabold text-stone-900" id="daily-goal-text">0 / 50 XP</div>
+                        <div class="w-full sm:w-44 h-2 bg-cream-200 rounded-full overflow-hidden">
+                            <div id="daily-goal-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="startSmartPracticeLesson()" class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-gradient-to-b from-wine-700 to-wine-900 hover:from-wine-800 hover:to-wine-950 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md transition shrink-0 text-center flex items-center justify-center gap-2.5">
+                        <span class="text-xl animate-float-slow">🎯</span>
+                        <div class="text-left leading-tight">
+                            <div>Быстрый</div>
+                            <div>урок</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Памятка про ударение в грузинском -->
+            <div class="mac-surface bg-white p-4 sm:p-5 rounded-3xl border border-amber-500/25 flex items-start gap-3">
+                <span class="text-xl shrink-0">💡</span>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    <strong>Как ставить ударение в грузинском:</strong> оно слабое и почти всегда падает на <strong>первый слог</strong> в двусложных словах (например: <em>п’у́ри, ма́ма, к’а́ци</em>) и на <strong>третий слог с конца</strong> в длинных словах (например: <em>гама́рджоба, нахва́мдис</em>). Во всех карточках и тестах ударная гласная отмечена знаком <strong>́</strong>.
+                </p>
+            </div>
+
+            <div id="roadmap-stages-container" class="max-w-3xl mx-auto space-y-4 pb-8"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- РАЗДЕЛ 2: СЛОВАРЬ И КАРТОЧКИ                              -->
+        <!-- ========================================================= -->
+        <section id="section-cards" class="hidden space-y-6">
+            <div id="category-tabs" class="flex flex-wrap gap-2"></div>
+
+            <div class="mac-surface bg-white p-4 sm:p-5 rounded-3xl border border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-stone-600">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="hide-learned-checkbox" checked onchange="reshuffleDeck(false)" class="rounded text-wine-800 focus:ring-wine-700">
+                        <span>Скрывать «Я знаю»</span>
+                    </label>
+                    <button onclick="reshuffleDeck(true)" class="px-3.5 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-800 transition">
+                        🔀 Перемешать
+                    </button>
+                </div>
+            </div>
+
+            <div id="flashcard-area" class="max-w-2xl mx-auto space-y-4">
+                <div class="flex items-center justify-between text-xs font-semibold text-stone-500 px-1">
+                    <span id="card-counter">Карточка 1 из 10</span>
+                    <button id="card-bookmark-btn" onclick="toggleCurrentWordRepeat()" class="px-3 py-1 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-700 transition">
+                        🔖 В повторение
+                    </button>
+                </div>
+
+                <div class="perspective-1000">
+                    <div id="flashcard-inner" onclick="advanceCardReveal()" class="relative w-full min-h-[260px] sm:min-h-[290px] transform-style-3d cursor-pointer select-none">
+                        <div class="backface-hidden absolute inset-0 mac-surface bg-white rounded-3xl border border-black/[0.06] p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-sm">
+                            <span id="card-front-badge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cream-100 text-stone-500">Слово</span>
+
+                            <div class="space-y-3 my-auto py-3">
+                                <div id="card-front-geo" class="font-geo text-3xl sm:text-5xl font-bold text-wine-900">გამარჯობა</div>
+                                <div id="card-front-revealed-box" class="hidden space-y-1.5 pt-2">
+                                    <div id="card-front-trans" class="text-lg sm:text-xl font-bold text-wine-700">[гама́рджоба]</div>
+                                    <div id="card-front-ru" class="text-xl sm:text-2xl font-bold text-stone-900">Здравствуйте / Привет</div>
+                                </div>
+                                <p id="card-tap-hint" class="text-xs text-stone-400 pt-2">Нажмите на карточку, чтобы открыть чтение с ударением и перевод</p>
+                            </div>
+
+                            <button type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-5 py-2.5 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-sm font-semibold transition flex items-center gap-2 shadow-xs">
+                                <span>🔊</span> Прослушать
+                            </button>
+                        </div>
+
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 mac-surface bg-cream-50 rounded-3xl border border-black/[0.06] p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-sm">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-wine-100 text-wine-800">Подробно о слове</span>
+                            <div class="space-y-2 my-auto">
+                                <div id="card-back-ru" class="text-2xl font-bold text-stone-900">Здравствуйте</div>
+                                <div id="card-back-geo" class="font-geo text-2xl font-bold text-wine-800">გამარჯობა</div>
+                                <div id="card-back-trans" class="text-sm font-semibold text-stone-500">[гама́рджоба]</div>
+                                <p id="card-back-note" class="text-sm text-stone-600 max-w-md mx-auto pt-2 leading-relaxed">Пояснение</p>
+                            </div>
+                            <span class="text-xs text-stone-400">Нажмите ещё раз, чтобы скрыть подсказки</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2.5 pt-2">
+                    <button onclick="prevCard()" class="py-3 rounded-2xl bg-white hover:bg-cream-100 border border-black/[0.06] text-stone-700 font-bold text-sm transition">
+                        ← Назад
+                    </button>
+                    <button onclick="markCardRepeat()" class="py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 font-bold text-sm transition">
+                        🔄 Повторить
+                    </button>
+                    <button onclick="markCardLearned()" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-xs">
+                        ✓ Знаю
+                    </button>
+                    <button onclick="nextCard()" class="py-3 rounded-2xl bg-white hover:bg-cream-100 border border-black/[0.06] text-stone-700 font-bold text-sm transition">
+                        Далее →
+                    </button>
+                </div>
+            </div>
+
+            <div id="empty-deck-box" class="hidden mac-surface bg-white p-8 rounded-3xl border border-black/[0.06] text-center space-y-3 max-w-xl mx-auto">
+                <div class="text-4xl">🎉</div>
+                <h3 class="text-xl font-bold text-stone-900">Все карточки в этой теме освоены!</h3>
+                <p class="text-sm text-stone-500">Вы отметили все слова как изученные. Можете перейти к следующей теме или повторить слова заново.</p>
+                <button onclick="document.getElementById('hide-learned-checkbox').checked = false; reshuffleDeck(true);" class="px-5 py-2.5 rounded-full bg-wine-800 text-white text-sm font-semibold">
+                    Показать все слова темы
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- РАЗДЕЛ 3: ТРЕНАЖЕР И МИНИ-ИГРЫ                            -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-stone-900">Свободный тренажёр и мини-игры</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Выбирайте удобный формат тренировки слов, аудирования и сборки букв.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setQuizMode('geo-to-ru')" id="qmode-geo-to-ru" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-wine-800 text-white transition">🇬🇪 → 🇷🇺 Перевод</button>
+                    <button onclick="setQuizMode('ru-to-geo')" id="qmode-ru-to-geo" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🇷🇺 → 🇬🇪 Написание</button>
+                    <button onclick="setQuizMode('read')" id="qmode-read" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">📖 Чтение</button>
+                    <button onclick="setQuizMode('listen')" id="qmode-listen" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🎧 На слух</button>
+                    <button onclick="setQuizMode('match')" id="qmode-match" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🔗 Соедини пары</button>
+                    <button onclick="setQuizMode('builder')" id="qmode-builder" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🧩 Собери слово</button>
+                </div>
+            </div>
+
+            <div id="quiz-standard-card" class="max-w-2xl mx-auto mac-surface bg-white p-4 sm:p-8 rounded-3xl border border-black/[0.06] space-y-5 sm:space-y-6 w-full overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+                    <span id="quiz-mode-label" class="text-wine-800 uppercase tracking-wider leading-tight">Выберите правильный перевод</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="text-emerald-600">✓ <span id="quiz-score-correct">0</span></span>
+                        <span class="text-rose-600">✕ <span id="quiz-score-wrong">0</span></span>
+                    </div>
+                </div>
+
+                <div class="text-center space-y-3 py-2 sm:py-3">
+                    <div id="quiz-question-main" class="font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug px-1 break-words">გამარჯობა</div>
+                    <p id="quiz-question-sub" class="text-xs text-stone-500">Нажмите «Озвучить», чтобы прослушать</p>
+                    <button id="quiz-speak-btn" onclick="speakQuizQuestion()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-wine-900 text-xs font-bold inline-flex items-center gap-1.5 transition">
+                        <span>🔊</span> Озвучить
+                    </button>
+                </div>
+
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
+
+                <div id="quiz-feedback" class="hidden p-4 rounded-2xl flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-feedback-icon" class="text-2xl">🎉</span>
+                        <div>
+                            <div id="quiz-feedback-title" class="font-bold text-sm">Правильно!</div>
+                            <div id="quiz-feedback-desc" class="text-xs opacity-90">Пояснение</div>
+                        </div>
+                    </div>
+                    <button onclick="generateQuizQuestion()" class="px-4 py-2 rounded-xl bg-wine-800 text-white text-xs font-bold shrink-0">
+                        Дальше →
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-match-card" class="hidden max-w-3xl mx-auto mac-surface bg-white p-6 sm:p-8 rounded-3xl border border-black/[0.06] space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-stone-900">🔗 Соедини пары</h3>
+                        <p class="text-xs text-stone-500">Нажимайте по очереди на грузинское слово слева и его перевод справа.</p>
+                    </div>
+                    <span id="match-progress-badge" class="px-3 py-1 rounded-full bg-cream-100 text-xs font-bold text-wine-900">Найдено: 0 / 5</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 sm:gap-5">
+                    <div id="match-col-geo" class="space-y-2.5"></div>
+                    <div id="match-col-ru" class="space-y-2.5"></div>
+                </div>
+
+                <div id="match-complete-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-emerald-900 text-sm">🎉 Отлично! +25 XP за сборку пар</div>
+                        <div id="match-summary-text" class="text-xs text-emerald-700"></div>
+                    </div>
+                    <button onclick="initMatchGame()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Новый раунд</button>
+                </div>
+            </div>
+
+            <div id="quiz-builder-card" class="hidden max-w-2xl mx-auto mac-surface bg-white p-6 sm:p-8 rounded-3xl border border-black/[0.06] space-y-6 text-center">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-wine-700">🧩 Конструктор слова</span>
+                    <h3 id="builder-target-ru" class="text-2xl font-bold text-stone-900">Вода</h3>
+                    <p id="builder-target-trans" class="text-xs text-stone-500">Произношение: [ц’къ’а́ли]</p>
+                </div>
+
+                <div id="builder-slots" class="flex flex-wrap justify-center gap-2 py-2"></div>
+                <div id="builder-bank" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+
+                <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                    <button onclick="speakBuilderWord()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-bold text-stone-700">🔊 Озвучить</button>
+                    <button onclick="giveBuilderHint()" class="px-4 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-xs font-bold text-amber-800">💡 Подсказать букву</button>
+                    <button onclick="clearBuilderInput()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-bold text-stone-700">↺ Очистить</button>
+                </div>
+
+                <div id="builder-feedback" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-left">
+                    <div>
+                        <div class="font-bold text-emerald-900 text-sm">🎉 Слово собрано верно! +15 XP</div>
+                        <div id="builder-feedback-desc" class="text-xs text-emerald-800"></div>
+                    </div>
+                    <button onclick="initBuilderGame()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">Следующее слово →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- РАЗДЕЛ 4: ВИРТУАЛЬНАЯ КЛАВИАТУРА                          -->
+        <!-- ========================================================= -->
+        <section id="section-keyboard" class="hidden space-y-6">
+            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-bold text-stone-900">Виртуальная клавиатура Мхедрули</h2>
+                        <p class="text-xs sm:text-sm text-stone-500">Набирайте грузинский текст с мгновенной русской транслитерацией и озвучкой.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="insertSampleText('გამარჯობა, მე მქვია...')" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-stone-700">Пример 1</button>
+                        <button onclick="insertSampleText('დიდი მადლობა, ძალიან გემრიელია!')" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-stone-700">Пример 2</button>
+                    </div>
+                </div>
+
+                <textarea id="geo-textarea" rows="3" oninput="updateTransliteration()" placeholder="Нажмите на кнопки клавиатуры ниже или вставьте грузинский текст..." class="w-full p-4 rounded-2xl bg-cream-50 border border-cream-300 font-geo text-2xl text-wine-950 focus:outline-none focus:ring-2 focus:ring-wine-700"></textarea>
+
+                <div class="p-3.5 rounded-2xl bg-cream-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-sm">
+                        <span class="text-xs font-bold uppercase text-stone-400 mr-2">Транскрипция:</span>
+                        <span id="live-translit" class="font-semibold text-stone-800">...</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button onclick="speakKeyboardText()" class="px-4 py-2 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold transition">🔊 Озвучить</button>
+                        <button onclick="copyKeyboardText()" class="px-4 py-2 rounded-full bg-white hover:bg-cream-50 border border-cream-300 text-stone-700 text-xs font-bold transition">📋 Копировать</button>
+                        <button onclick="clearKeyboardText()" class="px-4 py-2 rounded-full bg-white hover:bg-rose-50 border border-cream-300 text-rose-700 text-xs font-bold transition">Очистить</button>
+                    </div>
+                </div>
+
+                <div id="virtual-keys-container" class="space-y-1.5 pt-2"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно настроек -->
+    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="mac-surface bg-white max-w-md w-full rounded-3xl p-6 space-y-5 border border-black/10 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-stone-900">Настройки самоучителя</h3>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-stone-600 font-bold">✕</button>
+            </div>
+                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2.5">
+                    <div class="font-semibold text-stone-800">Сохранение прогресса (для Google Sites)</div>
+                    <p id="autosave-status-text" class="text-xs text-stone-500 leading-relaxed">
+                        Внутри Google Sites браузер сбрасывает локальную память при перезагрузке. Используйте «Код прогресса» или файл ниже:
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="copyProgressCode()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                            📋 Скопировать код
+                        </button>
+                        <button type="button" onclick="exportProgressFile()" class="px-3.5 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 text-stone-800 text-xs font-bold transition">
+                            💾 Скачать файл
+                        </button>
+                    </div>
+                    <div class="flex gap-2 pt-1">
+                        <input id="progress-code-input" type="text" placeholder="Вставьте код прогресса сюда..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-cream-300 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-wine-700">
+                        <button type="button" onclick="importProgressCode()" class="px-3.5 py-2 rounded-xl bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold shrink-0 transition">
+                            Загрузить
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 space-y-1.5">
+                    <div class="font-semibold text-stone-800">Синтез речи (TTS)</div>
+                    <p id="tts-status-text" class="text-xs text-stone-500 leading-relaxed">Проверка доступных голосов...</p>
+                </div>
+            </div>
+
+            <div class="pt-2 border-t border-cream-200 flex items-center justify-between gap-3">
+                <button id="btn-reset-progress" onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">
+                    Сбросить весь прогресс
+                </button>
+                <button onclick="closeSettingsModal()" class="px-5 py-2.5 rounded-xl bg-stone-800 text-white text-xs font-bold">
+                    Готово
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ALPHABET_DATA = [
+            { char: 'ა', name: 'Ани', geoName: 'ანი', sound: '[а]', ttsSound: 'а', lat: 'a', typeLabel: 'Гласная', tip: 'Чистый звук [а]. В грузинском безударные гласные не меняют звучания.', exGeo: 'არა', exTrans: 'а́ра', exRu: 'нет' },
+            { char: 'ბ', name: 'Бани', geoName: 'ბანი', sound: '[б]', ttsSound: 'б', lat: 'b', typeLabel: 'Звонкая согласная', tip: 'Произносится как обычный русский [б]. В конце слов не оглушается!', exGeo: 'ბავშვი', exTrans: 'ба́вшви', exRu: 'ребёнок' },
+            { char: 'გ', name: 'Гани', geoName: 'განი', sound: '[г]', ttsSound: 'г', lat: 'g', typeLabel: 'Звонкая согласная', tip: 'Взрывной звук [г], как в слове «гора».', exGeo: 'გული', exTrans: 'гу́ли', exRu: 'сердце' },
+            { char: 'დ', name: 'Дони', geoName: 'დონი', sound: '[д]', ttsSound: 'д', lat: 'd', typeLabel: 'Звонкая согласная', tip: 'Чёткий звук [д], не оглушается на конце слов.', exGeo: 'დედა', exTrans: 'де́да', exRu: 'мама' },
+            { char: 'ე', name: 'Эни', geoName: 'ენი', sound: '[э]', ttsSound: 'э', lat: 'e', typeLabel: 'Гласная', tip: 'Средний звук между русским [э] и [е], без йотирования.', exGeo: 'ენა', exTrans: 'э́на', exRu: 'язык' },
+            { char: 'ვ', name: 'Вини', geoName: 'ვინი', sound: '[в]', ttsSound: 'в', lat: 'v', typeLabel: 'Согласная', tip: 'Звук [в].', exGeo: 'ვაშლი', exTrans: 'ва́шли', exRu: 'яблоко' },
+            { char: 'ზ', name: 'Зени', geoName: 'ზენი', sound: '[з]', ttsSound: 'з', lat: 'z', typeLabel: 'Звонкая согласная', tip: 'Обычный звонкий [з].', exGeo: 'ზღვა', exTrans: 'згхва́', exRu: 'море' },
+            { char: 'თ', name: 'Тани', geoName: 'თანი', sound: '[тʰ]', ttsSound: 'т с придыханием', lat: 't', typeLabel: 'Придыхательная', tip: 'С лёгким придыханием, как английское [t] в «time».', exGeo: 'თვალი', exTrans: 'тва́ли', exRu: 'глаз' },
+            { char: 'ი', name: 'Ини', geoName: 'ინი', sound: '[и]', ttsSound: 'и', lat: 'i', typeLabel: 'Гласная', tip: 'Чёткий звук [и].', exGeo: 'ია', exTrans: 'и́а', exRu: 'фиалка' },
+            { char: 'კ', name: 'Кани', geoName: 'კანი', sound: '[к’]', ttsSound: 'резкий к', lat: 'kʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Смычно-гортанный резкий [к’] без выдоха.', exGeo: 'კაცი', exTrans: 'к’а́ци', exRu: 'мужчина / человек' },
+            { char: 'ლ', name: 'Ласи', geoName: 'ლასი', sound: '[л]', ttsSound: 'л', lat: 'l', typeLabel: 'Согласная', tip: 'Средний европейский [л].', exGeo: 'ლამაზი', exTrans: 'лама́зи', exRu: 'красивый' },
+            { char: 'მ', name: 'Мани', geoName: 'მანი', sound: '[м]', ttsSound: 'м', lat: 'm', typeLabel: 'Согласная', tip: 'Обычный звук [м].', exGeo: 'მამა', exTrans: 'ма́ма', exRu: 'папа' },
+            { char: 'ნ', name: 'Нари', geoName: 'ნარი', sound: '[н]', ttsSound: 'н', lat: 'n', typeLabel: 'Согласная', tip: 'Обычный звук [н].', exGeo: 'ნავი', exTrans: 'на́ви', exRu: 'лодка' },
+            { char: 'ო', name: 'Они', geoName: 'ონი', sound: '[о]', ttsSound: 'о', lat: 'o', typeLabel: 'Гласная', tip: 'Всегда чёткий [о], не превращается в [а].', exGeo: 'ორი', exTrans: 'о́ри', exRu: 'два' },
+            { char: 'პ', name: 'Пари', geoName: 'პარი', sound: '[п’]', ttsSound: 'резкий п', lat: 'pʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий смычно-гортанный [п’] без выдоха.', exGeo: 'პური', exTrans: 'п’у́ри', exRu: 'хлеб' },
+            { char: 'ჟ', name: 'Жани', geoName: 'ჟანი', sound: '[ж]', ttsSound: 'ж', lat: 'zh', typeLabel: 'Согласная', tip: 'Звонкий [ж].', exGeo: 'ჟურნალი', exTrans: 'журна́ли', exRu: 'журнал' },
+            { char: 'რ', name: 'Раэ', geoName: 'რაე', sound: '[р]', ttsSound: 'р', lat: 'r', typeLabel: 'Согласная', tip: 'Вибрирующий переднеязычный [р].', exGeo: 'რძე', exTrans: 'рдзе́', exRu: 'молоко' },
+            { char: 'ს', name: 'Сани', geoName: 'სანი', sound: '[с]', ttsSound: 'с', lat: 's', typeLabel: 'Согласная', tip: 'Обычный глухой [с].', exGeo: 'სახლი', exTrans: 'са́хли', exRu: 'дом' },
+            { char: 'ტ', name: 'Тари', geoName: 'ტარი', sound: '[т’]', ttsSound: 'резкий т', lat: 'tʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [т’] без придыхания.', exGeo: 'ტბა', exTrans: 'т’ба́', exRu: 'озеро' },
+            { char: 'უ', name: 'Уни', geoName: 'უნი', sound: '[у]', ttsSound: 'у', lat: 'u', typeLabel: 'Гласная', tip: 'Чёткий звук [у].', exGeo: 'უბანი', exTrans: 'уба́ни', exRu: 'район / квартал' },
+            { char: 'ფ', name: 'Пари (придых.)', geoName: 'ფარი', sound: '[пʰ]', ttsSound: 'п с придыханием', lat: 'p', typeLabel: 'Придыхательная', tip: 'Придыхательный [п] с сильным выдохом.', exGeo: 'ფული', exTrans: 'пху́ли', exRu: 'деньги' },
+            { char: 'ქ', name: 'Кани (придых.)', geoName: 'ქანი', sound: '[кʰ]', ttsSound: 'к с придыханием', lat: 'k', typeLabel: 'Придыхательная', tip: 'Придыхательный [к] с выдохом воздуха.', exGeo: 'ქალაქი', exTrans: 'кха́лакхи', exRu: 'город' },
+            { char: 'ღ', name: 'Гхани', geoName: 'ღანი', sound: '[ɣ / гх]', ttsSound: 'гх', lat: 'gh', typeLabel: 'Гортанная звонкая', tip: 'Звонкий щелевой звук, как южнорусское «г».', exGeo: 'ღვინო', exTrans: 'гхви́но', exRu: 'вино' },
+            { char: 'ყ', name: 'Къари', geoName: 'ყარი', sound: '[къ’]', ttsSound: 'глубокий къ', lat: 'qʼ', typeLabel: 'Абруптивная (глубокая)', tip: 'Глубокий увулярный смычный [къ’].', exGeo: 'ყავა', exTrans: 'къ’а́ва', exRu: 'кофе' },
+            { char: 'შ', name: 'Шини', geoName: 'შინი', sound: '[ш]', ttsSound: 'ш', lat: 'sh', typeLabel: 'Согласная', tip: 'Звук [ш], чуть мягче русского.', exGeo: 'შვილი', exTrans: 'шви́ли', exRu: 'ребёнок / дитя' },
+            { char: 'ჩ', name: 'Чини', geoName: 'ჩინი', sound: '[чʰ]', ttsSound: 'ч', lat: 'ch', typeLabel: 'Придыхательная', tip: 'Придыхательный [ч].', exGeo: 'ჩაი', exTrans: 'ча́и', exRu: 'чай' },
+            { char: 'ც', name: 'Цани', geoName: 'ცანი', sound: '[цʰ]', ttsSound: 'ц', lat: 'ts', typeLabel: 'Придыхательная', tip: 'Придыхательный [ц] с выдохом.', exGeo: 'ცა', exTrans: 'ца́', exRu: 'небо' },
+            { char: 'ძ', name: 'Дзили', geoName: 'ძილი', sound: '[дз]', ttsSound: 'дз', lat: 'dz', typeLabel: 'Звонкая аффриката', tip: 'Слитный звонкий звук [дз].', exGeo: 'ძაღლი', exTrans: 'дза́гхли', exRu: 'собака' },
+            { char: 'წ', name: 'Цили', geoName: 'წილი', sound: '[ц’]', ttsSound: 'резкий ц', lat: 'tsʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [ц’] без выдоха.', exGeo: 'წყალი', exTrans: 'ц’къ’а́ли', exRu: 'вода' },
+            { char: 'ჭ', name: 'Чари', geoName: 'ჭარი', sound: '[ч’]', ttsSound: 'резкий ч', lat: 'chʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [ч’] без придыхания.', exGeo: 'ჭიქა', exTrans: 'ч’и́к’а', exRu: 'стакан / бокал' },
+            { char: 'ხ', name: 'Хани', geoName: 'ხანი', sound: '[х]', ttsSound: 'х', lat: 'kh', typeLabel: 'Согласная', tip: 'Энергичный заднеязычный [х].', exGeo: 'ხაჭაპური', exTrans: 'хач’ап’у́ри', exRu: 'хачапури' },
+            { char: 'ჯ', name: 'Джани', geoName: 'ჯანი', sound: '[дж]', ttsSound: 'дж', lat: 'j', typeLabel: 'Звонкая аффриката', tip: 'Слитный звонкий звук [дж].', exGeo: 'ჯიბე', exTrans: 'джи́бе', exRu: 'карман' },
+            { char: 'ჰ', name: 'Хаэ', geoName: 'ჰაე', sound: '[h]', ttsSound: 'лёгкий выдох х', lat: 'h', typeLabel: 'Гортанный выдох', tip: 'Лёгкий выдох, как английское [h] в «hello».', exGeo: 'ჰაერი', exTrans: 'хаэ́ри', exRu: 'воздух' }
+        ];
+
+        // СЛОВАРЬ С ПРОСТАВЛЕННЫМИ УДАРЕНИЯМИ (´)
+        const VOCABULARY_DATA = [
+            { id: 'v1', cat: 'greetings', geo: 'გამარჯობა', trans: 'гама́рджоба', ru: 'Здравствуйте / Привет', note: 'Универсальное приветствие. Буквально: «победы тебе!»' },
+            { id: 'v2', cat: 'greetings', geo: 'გაგიმარჯოს', trans: 'гагима́рджос', ru: 'Здравствуй (в ответ)', note: 'Традиционный ответ на «гама́рджоба».' },
+            { id: 'v3', cat: 'greetings', geo: 'მადლობა', trans: 'ма́длоба', ru: 'Спасибо', note: 'Большое спасибо — დიდი მადლობა (ди́ди ма́длоба).' },
+            { id: 'v4', cat: 'greetings', geo: 'არაფრის', trans: 'ара́пхрис', ru: 'Не за что / Пожалуйста', note: 'Используется в ответ на благодарность.' },
+            { id: 'v5', cat: 'greetings', geo: 'ბოდიში', trans: 'бо́диши', ru: 'Извините / Простите', note: 'Употребляется при извинении и чтобы привлечь внимание.' },
+            { id: 'v6', cat: 'greetings', geo: 'როგორ ხარ?', trans: 'ро́гор хар?', ru: 'Как дела? (Как ты?)', note: 'На «Вы»: როგორ ხართ? (ро́гор харт?).' },
+            { id: 'v7', cat: 'greetings', geo: 'კარგად', trans: 'к’а́ргад', ru: 'Хорошо', note: 'Стандартный ответ на вопрос «как дела?».' },
+            { id: 'v8', cat: 'greetings', geo: 'ნახვამდის', trans: 'на́хвамдис', ru: 'До свидания', note: 'Буквально: «до следующего видения».' },
+            { id: 'v9', cat: 'greetings', geo: 'დიახ / კი', trans: 'ди́ах / к’и́', ru: 'Да', note: 'დიახ — вежливая форма, კი — разговорная.' },
+            { id: 'v10', cat: 'greetings', geo: 'არა', trans: 'а́ра', ru: 'Нет', note: 'Отрицательная частица и слово «нет».' },
+
+            { id: 'f1', cat: 'food', geo: 'წყალი', trans: 'ц’къ’а́ли', ru: 'Вода', note: 'Тренировка двух абруптивных звуков подряд.' },
+            { id: 'f2', cat: 'food', geo: 'ღვინო', trans: 'гхви́но', ru: 'Вино', note: 'Традиционный грузинский напиток.' },
+            { id: 'f3', cat: 'food', geo: 'პური', trans: 'п’у́ри', ru: 'Хлеб', note: 'Традиционный хлеб из печи тонэ — შოთის პური (шо́тис п’у́ри).' },
+            { id: 'f4', cat: 'food', geo: 'ყველი', trans: 'къ’ве́ли', ru: 'Сыр', note: 'Сулугуни или имеретинский сыр.' },
+            { id: 'f5', cat: 'food', geo: 'ყავა', trans: 'къ’а́ва', ru: 'Кофе', note: 'Кофе по-восточному или по-турецки.' },
+            { id: 'f6', cat: 'food', geo: 'ჩაი', trans: 'ча́и', ru: 'Чай', note: 'Две чёткие гласные [ча́-и].' },
+            { id: 'f7', cat: 'food', geo: 'ხინკალი', trans: 'хи́нк’али', ru: 'Хинкали', note: 'Едят руками, держа за хвостик.' },
+            { id: 'f8', cat: 'food', geo: 'გემრიელია', trans: 'гемриэли́а', ru: 'Вкусно!', note: 'От слова გემრიელი (вкусный) + связка -ა.' },
+            { id: 'f9', cat: 'food', geo: 'გაუმარჯოს!', trans: 'гаума́рджос!', ru: 'За здоровье! / Ура! (тост)', note: 'Главный грузинский тост.' },
+            { id: 'f10', cat: 'food', geo: 'ანგარიში, თუ შეიძლება', trans: 'анга́риши, ту́ ше́идзлеба', ru: 'Счёт, пожалуйста', note: 'თუ შეიძლება буквально значит «если можно».' },
+
+            { id: 'c1', cat: 'city', geo: 'ქალაქი', trans: 'кха́лакхи', ru: 'Город', note: 'Старый город — ძველი ქალაქი (дзве́ли кха́лакхи).' },
+            { id: 'c2', cat: 'city', geo: 'ქუჩა', trans: 'кху́ча', ru: 'Улица', note: 'Проспект — გამზირი (гамзи́ри).' },
+            { id: 'c3', cat: 'city', geo: 'სახლი', trans: 'са́хли', ru: 'Дом', note: 'Дома / в доме — სახლში (са́хлши).' },
+            { id: 'c4', cat: 'city', geo: 'მაღაზია', trans: 'магхази́а', ru: 'Магазин', note: 'Продуктовый магазин — სასურსათო მაღაზია.' },
+            { id: 'c5', cat: 'city', geo: 'სადგური', trans: 'са́дгури', ru: 'Станция / Вокзал', note: 'Станция метро — მეტროს სადგური.' },
+            { id: 'c6', cat: 'city', geo: 'აეროპორტი', trans: 'аэроп’о́рт’и', ru: 'Аэропорт', note: 'Международное слово с окончанием -ი.' },
+            { id: 'c7', cat: 'city', geo: 'მარცხნივ', trans: 'ма́рцхнив', ru: 'Налево', note: 'Удобно говорить водителю такси.' },
+            { id: 'c8', cat: 'city', geo: 'მარჯვნივ', trans: 'ма́рджвнив', ru: 'Направо', note: 'Прямо — პირდაპირ (пи́рдапир).' },
+            { id: 'c9', cat: 'city', geo: 'სად არის...?', trans: 'сад а́рис...?', ru: 'Где находится...?', note: 'Базовый вопрос для навигации в городе.' },
+            { id: 'c10', cat: 'city', geo: 'რა ღირს?', trans: 'ра гхи́рс?', ru: 'Сколько стоит?', note: 'Незаменимая фраза на рынке и в магазинах.' },
+
+            { id: 'n1', cat: 'numbers', geo: 'ერთი', trans: 'э́рти', ru: 'Один (1)', note: 'Используется также как «некий / один».' },
+            { id: 'n2', cat: 'numbers', geo: 'ორი', trans: 'о́ри', ru: 'Два (2)', note: 'Пара — წყვილი (ц’къви́ли).' },
+            { id: 'n3', cat: 'numbers', geo: 'სამი', trans: 'са́ми', ru: 'Три (3)', note: 'Созвучно русскому «сами».' },
+            { id: 'n4', cat: 'numbers', geo: 'ოთხი', trans: 'о́тхи', ru: 'Четыре (4)', note: 'Обратите внимание на придыхательное თ [тх].' },
+            { id: 'n5', cat: 'numbers', geo: 'ხუთი', trans: 'ху́ти', ru: 'Пять (5)', note: 'Пятёрка в школе — ხუთიანი (хутиа́ни).' },
+            { id: 'n6', cat: 'numbers', geo: 'ათი', trans: 'а́ти', ru: 'Десять (10)', note: 'Десять лари — ათი ლარი (а́ти ла́ри).' },
+            { id: 'n7', cat: 'numbers', geo: 'ოცი', trans: 'о́ци', ru: 'Двадцать (20)', note: 'Основа грузинского счёта.' },
+            { id: 'n8', cat: 'numbers', geo: 'ასი', trans: 'а́си', ru: 'Сто (100)', note: 'Сто процентов — ასი პროცენტი.' },
+            { id: 'n9', cat: 'numbers', geo: 'დღეს', trans: 'дгхе́с', ru: 'Сегодня', note: 'От слова დღე (дгхе́) — день.' },
+            { id: 'n10', cat: 'numbers', geo: 'ხვალ', trans: 'хва́л', ru: 'Завтра', note: 'Вчера — გუშინ (гу́шин).' },
+
+            { id: 'b1', cat: 'verbs', geo: 'მინდა', trans: 'ми́нда', ru: 'Я хочу', note: 'მინდა ყავა — я хочу кофе.' },
+            { id: 'b2', cat: 'verbs', geo: 'მიყვარს', trans: 'ми́къ’варс', ru: 'Я люблю / Мне нравится', note: 'მე შენ მიყვარხარ — Я тебя люблю.' },
+            { id: 'b3', cat: 'verbs', geo: 'ვიცი', trans: 'ви́ци', ru: 'Я знаю', note: 'Не знаю — არ ვიცი (ар ви́ци).' },
+            { id: 'b4', cat: 'verbs', geo: 'მესმის', trans: 'ме́смис', ru: 'Я понимаю / Я слышу', note: 'Не понимаю — არ მესმის (ар ме́смис).' },
+            { id: 'b5', cat: 'verbs', geo: 'ვარ', trans: 'ва́р', ru: 'Я есть (являюсь)', note: 'მე სტუდენტი ვარ — Я студент.' },
+            { id: 'b6', cat: 'verbs', geo: 'მაქვს', trans: 'ма́кхвс', ru: 'У меня есть (о предметах)', note: 'Для одушевлённых используется მყავს (мкъ’а́вс).' },
+            { id: 'b7', cat: 'verbs', geo: 'შეიძლება', trans: 'ше́идзлеба', ru: 'Можно / Возможно', note: 'Универсальное слово для вежливых просьб.' },
+            { id: 'b8', cat: 'verbs', geo: 'მივდივარ', trans: 'ми́вдивар', ru: 'Я иду / Я еду (туда)', note: 'Направление движения заложено в приставке მი-.' },
+
+            { id: 'm1', cat: 'intermediate', geo: 'სამსახური', trans: 'самса́хури', ru: 'Работа / Служба', note: 'Однокоренное со словом მსახური (служить).' },
+            { id: 'm2', cat: 'intermediate', geo: 'შეხვედრა', trans: 'ше́хведра', ru: 'Встреча', note: 'До встречи — შეხვედრამდე (шехведра́мде).' },
+            { id: 'm3', cat: 'intermediate', geo: 'ბედნიერი', trans: 'бедние́ри', ru: 'Счастливый', note: 'Счастье — ბედნიერება (бедниере́ба).' },
+            { id: 'm4', cat: 'intermediate', geo: 'საინტერესო', trans: 'саинтере́со', ru: 'Интересный', note: 'Приставка სა- и суффикс -ო.' },
+            { id: 'm5', cat: 'intermediate', geo: 'გადაწყვეტილება', trans: 'гадац’къ’вет’иле́ба', ru: 'Решение', note: 'Принять решение — გადაწყვეტილების მიღება.' },
+            { id: 'm6', cat: 'intermediate', geo: 'გამოცდილება', trans: 'гамоцдиле́ба', ru: 'Опыт', note: 'Опытный — გამოცდილი (гамоцди́ли).' },
+            { id: 'm7', cat: 'intermediate', geo: 'ურთიერთობა', trans: 'уртиерто́ба', ru: 'Отношения / Общение', note: 'От слова ერთი (один).' },
+            { id: 'm8', cat: 'intermediate', geo: 'წარმატება', trans: 'ц’армат’е́ба', ru: 'Успех / Удача', note: 'Желаю успехов! — წარმატებებს გისურვებთ!' },
+
+            { id: 'a1', cat: 'advanced', geo: 'მშვიდობა', trans: 'мшви́доба', ru: 'Мир / Спокойствие', note: 'Добрый день! — დღე მშვიდობისა!' },
+            { id: 'a2', cat: 'advanced', geo: 'თავისუფლება', trans: 'тависупле́ба', ru: 'Свобода', note: 'Буквально: «быть хозяином самому себе».' },
+            { id: 'a3', cat: 'advanced', geo: 'სტუმართმოყვარეობა', trans: 'ст’умартмокъ’варе́оба', ru: 'Гостеприимство', note: 'Из სტუმარი (гость) и მოყვარე (любящий).' },
+            { id: 'a4', cat: 'advanced', geo: 'შესაძლებლობა', trans: 'шесадзлебло́ба', ru: 'Возможность / Потенциал', note: 'По мере возможности — შესაძლებლობის ფარგლებში.' },
+            { id: 'a5', cat: 'advanced', geo: 'განვითარება', trans: 'ганвитаре́ба', ru: 'Развитие / Эволюция', note: 'Устойчивое развитие — მდგრადი განვითარება.' },
+            { id: 'a6', cat: 'advanced', geo: 'შთაბეჭდილება', trans: 'штабеч’диле́ба', ru: 'Впечатление', note: 'Произвести впечатление — შთაბეჭდილების მოხდენა.' },
+            { id: 'a7', cat: 'advanced', geo: 'რაც მთავარია', trans: 'рац мтава́риа', ru: 'Что самое главное', note: 'Вводная конструкция для связной речи.' },
+            { id: 'a8', cat: 'advanced', geo: 'სჯობს გვიან, ვიდრე არასდროს', trans: 'сджо́бс гви́ан, ви́дре ара́сдрос', ru: 'Лучше поздно, чем никогда', note: 'Классическая грузинская пословица.' }
+        ];
+
+        const CATEGORIES = [
+            { id: 'all', name: 'Все слова', icon: '📚' },
+            { id: 'repeat', name: 'На повторении', icon: '🔖' },
+            { id: 'greetings', name: 'Приветствия', icon: '👋' },
+            { id: 'numbers', name: 'Числа и время', icon: '🔢' },
+            { id: 'food', name: 'Еда и застолье', icon: '🍷' },
+            { id: 'city', name: 'В городе', icon: '🏛️' },
+            { id: 'verbs', name: 'Глаголы', icon: '⚡' },
+            { id: 'intermediate', name: 'Общение и работа', icon: '💼' },
+            { id: 'advanced', name: 'Культура и идиомы', icon: '🎓' }
+        ];
+
+        const ROADMAP_STAGES = [
+            { code: 'A0', title: 'Этап 1: Алфавит Мхедрули и фонетика', desc: 'Освоение 33 букв, умение отличать абруптивные и придыхательные согласные.', type: 'alphabet' },
+            { code: 'A1', title: 'Этап 2: Выживание и первые фразы', desc: 'Вежливое приветствие, благодарность, базовый счёт и время.', cats: ['greetings', 'numbers'] },
+            { code: 'A2', title: 'Этап 3: Повседневная жизнь и путешествия', desc: 'Заказ блюд в ресторане, покупки и навигация в городе.', cats: ['food', 'city'] },
+            { code: 'B1–B2', title: 'Этап 4: Свободное общение и работа', desc: 'Ключевые глаголы, обсуждение работы, планов и эмоций.', cats: ['verbs', 'intermediate'] },
+            { code: 'B2–C1', title: 'Этап 5: Культура и идиомы', desc: 'Сложные существительные, вводные обороты и пословицы.', cats: ['advanced'] }
+        ];
+
+        const STORAGE_KEY = 'georgian_tutor_state_v3';
+        let state = {
+            xp: 0,
+            dailyXp: 0,
+            hearts: 5,
+            streak: 0,
+            learnedIds: [],
+            repeatIds: [],
+            theme: 'dark',
+            accent: 'wine',
+            activeTab: 'roadmap',
+            activeCategory: 'all',
+            quizMode: 'geo-to-ru',
+            quizCorrect: 0,
+            quizWrong: 0
+        };
+
+        function saveState() {
+            try {
+                state.lastSavedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const statusEl = document.getElementById('autosave-status-text');
+                if (statusEl) statusEl.textContent = `Последнее автосохранение в браузере: ${state.lastSavedAt}`;
+            } catch (e) {}
+            updateHeaderStats();
+        }
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) state = Object.assign({}, state, JSON.parse(raw));
+            } catch (e) {}
+        }
+        function applyThemeAndAccent() {
+            document.body.classList.remove('dark-theme', 'blue-theme');
+            if (state.theme === 'dark') {
+                document.body.classList.add('dark-theme');
+            } else if (state.theme === 'blue') {
+                document.body.classList.add('blue-theme');
+            }
+            document.documentElement.setAttribute('data-accent', state.accent || 'wine');
+            const btn = document.getElementById('theme-toggle-btn');
+            if (btn) {
+                btn.textContent = state.theme === 'dark' ? '🌙' : (state.theme === 'blue' ? '🔵' : '☀️');
+            }
+            const modalBtn = document.getElementById('modal-theme-btn');
+            if (modalBtn) {
+                modalBtn.textContent = state.theme === 'dark' ? 'Тёмная 🌙' : (state.theme === 'blue' ? 'Синяя 🔵' : 'Светлая ☀️');
+            }
+            document.querySelectorAll('[data-accent-btn]').forEach(el => {
+                const isActive = el.getAttribute('data-accent-btn') === (state.accent || 'wine');
+                el.classList.toggle('opacity-100', isActive);
+                el.classList.toggle('opacity-60', !isActive);
+                el.classList.toggle('ring-2', isActive);
+                el.classList.toggle('ring-offset-1', isActive);
+            });
+        }
+        function toggleTheme() {
+            if (state.theme === 'dark') state.theme = 'blue';
+            else if (state.theme === 'blue') state.theme = 'light';
+            else state.theme = 'dark';
+            applyThemeAndAccent();
+            saveState();
+        }
+        function setAccentColor(accent) {
+            state.accent = accent;
+            applyThemeAndAccent();
+            saveState();
+        }
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            ['roadmap', 'alphabet', 'cards', 'quiz', 'keyboard'].forEach(id => {
+                document.getElementById('section-' + id)?.classList.toggle('hidden', id !== tabId);
+                const btn = document.getElementById('tab-btn-' + id);
+                if (btn) {
+                    if (id === tabId) {
+                        btn.classList.add('bg-white', 'text-wine-900', 'shadow-xs');
+                        btn.classList.remove('text-stone-600');
+                    } else {
+                        btn.classList.remove('bg-white', 'text-wine-900', 'shadow-xs');
+                        btn.classList.add('text-stone-600');
+                    }
+                }
+            });
+            saveState();
+        }
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+        function updateHeaderStats() {
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('stat-xp', `${state.dailyXp || 0} / 50 XP`);
+            set('stat-hearts', state.hearts ?? 5);
+            set('stat-streak', state.streak || 0);
+            set('daily-goal-text', `${state.dailyXp || 0} / 50 XP`);
+            const dailyBar = document.getElementById('daily-goal-bar');
+            if (dailyBar) dailyBar.style.width = `${Math.min(100, Math.round(((state.dailyXp || 0) / 50) * 100))}%`;
+        }
+        function refillHeartsPrompt() {
+            state.hearts = 5;
+            saveState();
+            showToast('Жизни полностью восстановлены!', '❤️');
+        }
+        function startSmartPracticeLesson() {
+            switchTab('quiz');
+            setQuizMode('geo-to-ru');
+        }
+
+        function initVoices() {
+            const statusEl = document.getElementById('tts-status-text');
+            if (!statusEl) return;
+            if ('speechSynthesis' in window) {
+                const voices = window.speechSynthesis.getVoices();
+                const hasKa = voices.some(v => v.lang && v.lang.toLowerCase().startsWith('ka'));
+                statusEl.textContent = hasKa
+                    ? 'Найден грузинский голос системы — озвучка работает отлично!'
+                    : 'Используется стандартный синтез речи браузера.';
+            } else {
+                statusEl.textContent = 'Синтез речи не поддерживается этим браузером.';
+            }
+        }
+        function speakGeorgian(geoText, fallbackTrans) {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const voices = window.speechSynthesis.getVoices();
+                const kaVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ka'));
+                const utter = new SpeechSynthesisUtterance(kaVoice ? geoText : (fallbackTrans || geoText));
+                if (kaVoice) {
+                    utter.voice = kaVoice;
+                    utter.lang = kaVoice.lang;
+                } else {
+                    utter.lang = 'ru-RU';
+                }
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+        function playFeedbackSound(isCorrect) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = isCorrect ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(isCorrect ? 523.25 : 220, ctx.currentTime);
+                if (isCorrect) osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        const CHAR_TO_RU = {};
+        ALPHABET_DATA.forEach(a => { CHAR_TO_RU[a.char] = a.ttsSound.split(' ')[0]; });
+        function transliterateToRussian(text) {
+            return text.split('').map(ch => CHAR_TO_RU[ch] || ch).join('');
+        }
+
+        let currentLetterIdx = 0;
+        function selectLetter(idx, speak = true) {
+            currentLetterIdx = (idx + ALPHABET_DATA.length) % ALPHABET_DATA.length;
+            const l = ALPHABET_DATA[currentLetterIdx];
+            if (!l) return;
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            set('detail-char', l.char);
+            set('detail-name', `${l.name} (${l.geoName})`);
+            set('detail-type', l.typeLabel);
+            set('detail-counter', `Буква ${currentLetterIdx + 1} из ${ALPHABET_DATA.length}`);
+            set('detail-sound', l.sound);
+            set('detail-latin', l.lat);
+            set('detail-tip', l.tip);
+            set('detail-ex-geo', l.exGeo);
+            set('detail-ex-trans', `[${l.exTrans}] — ${l.exRu}`);
+            renderAlphabetGrid();
+            if (speak) speakCurrentLetter();
+        }
+        function nextLetter() { selectLetter(currentLetterIdx + 1, true); }
+        function prevLetter() { selectLetter(currentLetterIdx - 1, true); }
+        function speakCurrentLetter() {
+            const l = ALPHABET_DATA[currentLetterIdx];
+            if (l) speakGeorgian(l.geoName, `Буква ${l.name}, звук ${l.ttsSound}`);
+        }
+        function speakExampleWord() {
+            const l = ALPHABET_DATA[currentLetterIdx];
+            if (l) speakGeorgian(l.exGeo, l.exTrans);
+        }
+        function renderAlphabetGrid() {
+            const grid = document.getElementById('alphabet-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            ALPHABET_DATA.forEach((l, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectLetter(i, true);
+                btn.className = `p-2.5 rounded-2xl border text-center transition ${
+                    i === currentLetterIdx
+                        ? 'bg-wine-800 text-white border-wine-900 shadow-sm'
+                        : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-stone-800'
+                }`;
+                btn.innerHTML = `<div class="font-geo text-2xl font-bold">${l.char}</div><div class="text-[10px] opacity-75">${l.sound}</div>`;
+                grid.appendChild(btn);
+            });
+        }
+        function generateMiniQuiz() {
+            const charEl = document.getElementById('mini-quiz-char');
+            const optsEl = document.getElementById('mini-quiz-options');
+            if (!charEl || !optsEl) return;
+            const target = ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)];
+            charEl.textContent = target.char;
+            const choices = shuffleArray([target, ...shuffleArray(ALPHABET_DATA.filter(x => x.char !== target.char)).slice(0, 3)]);
+            optsEl.innerHTML = '';
+            choices.forEach(c => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold transition';
+                b.textContent = c.sound;
+                b.onclick = () => {
+                    const ok = c.char === target.char;
+                    playFeedbackSound(ok);
+                    showToast(ok ? `Верно! ${target.name} ${target.sound}` : `Это ${target.name} ${target.sound}`, ok ? '🎉' : '💡');
+                    if (ok) { state.xp += 5; state.dailyXp += 5; saveState(); }
+                    generateMiniQuiz();
+                };
+                optsEl.appendChild(b);
+            });
+        }
+        function speakMiniQuizLetter() {
+            const ch = document.getElementById('mini-quiz-char')?.textContent;
+            const l = ALPHABET_DATA.find(x => x.char === ch);
+            if (l) speakGeorgian(l.geoName, `Буква ${l.name}, звук ${l.ttsSound}`);
+        }
+
+        function renderRoadmap() {
+            const cont = document.getElementById('roadmap-stages-container');
+            if (!cont) return;
+            cont.innerHTML = '';
+            ROADMAP_STAGES.forEach(st => {
+                const card = document.createElement('div');
+                card.className = 'mac-surface bg-white p-5 rounded-3xl border border-black/[0.06] space-y-2';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-wine-100 text-wine-800 text-xs font-bold">${st.code}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-stone-900">${st.title}</h3>
+                    <p class="text-xs sm:text-sm text-stone-500">${st.desc}</p>
+                    <div class="pt-2">
+                        <button type="button" onclick="switchTab('${st.type === 'alphabet' ? 'alphabet' : 'cards'}')" class="px-4 py-2 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold transition">
+                            Открыть раздел →
+                        </button>
+                    </div>
+                `;
+                cont.appendChild(card);
+            });
+        }
+
+        function renderCategoryTabs() {
+            const cont = document.getElementById('category-tabs');
+            if (!cont) return;
+            cont.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.onclick = () => { state.activeCategory = cat.id; renderCategoryTabs(); reshuffleDeck(true); };
+                b.className = `px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                    state.activeCategory === cat.id ? 'bg-wine-800 text-white' : 'bg-cream-100 text-stone-700 hover:bg-cream-200'
+                }`;
+                b.textContent = `${cat.icon} ${cat.name}`;
+                cont.appendChild(b);
+            });
+        }
+
+        let currentDeck = [];
+        let currentCardIdx = 0;
+        let currentQuizWord = null;
+        let quizAnswered = false;
+
+        function reshuffleDeck(showMsg) {
+            let list = VOCABULARY_DATA;
+            if (state.activeCategory === 'repeat') list = VOCABULARY_DATA.filter(w => state.repeatIds.includes(w.id));
+            else if (state.activeCategory !== 'all') list = VOCABULARY_DATA.filter(w => w.cat === state.activeCategory);
+            if (document.getElementById('hide-learned-checkbox')?.checked) {
+                list = list.filter(w => !state.learnedIds.includes(w.id));
+            }
+            currentDeck = shuffleArray(list);
+            currentCardIdx = 0;
+            renderFlashcardDeck();
+            if (showMsg) showToast('Карточки перемешаны', '🔀');
+        }
+        function renderFlashcardDeck() {
+            const area = document.getElementById('flashcard-area');
+            const empty = document.getElementById('empty-deck-box');
+            if (!area || !empty) return;
+            if (!currentDeck.length) {
+                area.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+            area.classList.remove('hidden');
+            empty.classList.add('hidden');
+            const w = currentDeck[currentCardIdx];
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('card-counter', `Карточка ${currentCardIdx + 1} из ${currentDeck.length}`);
+            set('card-front-geo', w.geo);
+            set('card-front-trans', `[${w.trans}]`);
+            set('card-front-ru', w.ru);
+            set('card-back-ru', w.ru);
+            set('card-back-geo', w.geo);
+            set('card-back-trans', `[${w.trans}]`);
+            set('card-back-note', w.note || '');
+            document.getElementById('card-front-revealed-box')?.classList.add('hidden');
+            document.getElementById('flashcard-inner')?.classList.remove('rotate-y-180');
+        }
+        function advanceCardReveal() {
+            const rev = document.getElementById('card-front-revealed-box');
+            const inner = document.getElementById('flashcard-inner');
+            if (rev && rev.classList.contains('hidden')) {
+                rev.classList.remove('hidden');
+                speakCurrentCard();
+            } else if (inner) {
+                inner.classList.toggle('rotate-y-180');
+            }
+        }
+        function speakCurrentCard() {
+            const w = currentDeck[currentCardIdx];
+            if (w) speakGeorgian(w.geo, w.trans);
+        }
+        function nextCard() { if (currentDeck.length) { currentCardIdx = (currentCardIdx + 1) % currentDeck.length; renderFlashcardDeck(); } }
+        function prevCard() { if (currentDeck.length) { currentCardIdx = (currentCardIdx - 1 + currentDeck.length) % currentDeck.length; renderFlashcardDeck(); } }
+        function markCardLearned() {
+            const w = currentDeck[currentCardIdx];
+            if (w && !state.learnedIds.includes(w.id)) state.learnedIds.push(w.id);
+            state.xp += 10; state.dailyXp += 10;
+            saveState();
+            reshuffleDeck(false);
+        }
+        function markCardRepeat() {
+            const w = currentDeck[currentCardIdx];
+            if (w && !state.repeatIds.includes(w.id)) state.repeatIds.push(w.id);
+            saveState();
+            nextCard();
+            showToast('Добавлено в «На повторении»', '🔖');
+        }
+        function toggleCurrentWordRepeat() { markCardRepeat(); }
+
+        function setQuizMode(mode) {
+            state.quizMode = mode;
+            document.querySelectorAll('.qmode-btn').forEach(b => {
+                b.classList.remove('bg-wine-800', 'text-white');
+                b.classList.add('bg-cream-100', 'text-stone-700');
+            });
+            const activeBtn = document.getElementById('qmode-' + mode);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-wine-800', 'text-white');
+                activeBtn.classList.remove('bg-cream-100', 'text-stone-700');
+            }
+            document.getElementById('quiz-standard-card')?.classList.toggle('hidden', mode === 'match' || mode === 'builder');
+            document.getElementById('quiz-match-card')?.classList.toggle('hidden', mode !== 'match');
+            document.getElementById('quiz-builder-card')?.classList.toggle('hidden', mode !== 'builder');
+            if (mode === 'match') initMatchGame();
+            else if (mode === 'builder') initBuilderGame();
+            else generateQuizQuestion();
+        }
+        function generateQuizQuestion() {
+            quizAnswered = false;
+            document.getElementById('quiz-feedback')?.classList.add('hidden');
+            currentQuizWord = VOCABULARY_DATA[Math.floor(Math.random() * VOCABULARY_DATA.length)];
+            const options = shuffleArray([
+                currentQuizWord,
+                ...shuffleArray(VOCABULARY_DATA.filter(w => w.id !== currentQuizWord.id)).slice(0, 3)
+            ]);
+            const labelEl = document.getElementById('quiz-mode-label');
+            const mainEl = document.getElementById('quiz-question-main');
+            const subEl = document.getElementById('quiz-question-sub');
+            const speakBtn = document.getElementById('quiz-speak-btn');
+            if (!labelEl || !mainEl || !subEl || !speakBtn) return;
+
+            if (state.quizMode === 'geo-to-ru') {
+                labelEl.textContent = 'Выберите правильный перевод';
+                mainEl.textContent = currentQuizWord.geo;
+                mainEl.className = 'font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug break-words px-1';
+                subEl.textContent = 'Нажмите «Озвучить», чтобы проверить себя на слух';
+                speakBtn.classList.remove('hidden');
+            } else if (state.quizMode === 'ru-to-geo') {
+                labelEl.textContent = 'Как это пишется по-грузински?';
+                mainEl.textContent = currentQuizWord.ru;
+                mainEl.className = 'text-xl sm:text-3xl font-bold text-wine-900 leading-snug break-words px-1';
+                subEl.textContent = 'Выберите соответствующее грузинское слово или фразу';
+                speakBtn.classList.add('hidden');
+            } else if (state.quizMode === 'listen') {
+                labelEl.textContent = '🎧 Аудирование: что произнёс диктор?';
+                mainEl.textContent = '🔊 Слушайте внимательно...';
+                mainEl.className = 'text-xl sm:text-2xl font-bold text-wine-800';
+                subEl.textContent = 'Определите слово на слух и выберите перевод';
+                speakBtn.classList.remove('hidden');
+                setTimeout(() => speakQuizQuestion(), 180);
+            } else {
+                labelEl.textContent = 'Тренажер чтения: как читается (с ударением)?';
+                mainEl.textContent = currentQuizWord.geo;
+                mainEl.className = 'font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug break-words px-1';
+                subEl.textContent = 'Прочитайте буквы Мхедрули и выберите правильную транскрипцию';
+                speakBtn.classList.remove('hidden');
+            }
+
+            const grid = document.getElementById('quiz-options-grid');
+            grid.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                let label = opt.ru;
+                if (state.quizMode === 'ru-to-geo') label = opt.geo;
+                if (state.quizMode === 'read') label = `[${opt.trans}]`;
+                btn.className = `p-4 rounded-2xl border-2 border-cream-200 bg-cream-50 hover:bg-cream-100 text-stone-800 font-semibold text-sm sm:text-base transition text-center ${
+                    state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''
+                }`;
+                btn.textContent = label;
+                btn.onclick = () => handleQuizAnswer(btn, opt);
+                grid.appendChild(btn);
+            });
+        }
+        function speakQuizQuestion() {
+            if (currentQuizWord) speakGeorgian(currentQuizWord.geo, currentQuizWord.trans);
+        }
+        function handleQuizAnswer(btn, selectedOpt) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const isCorrect = selectedOpt.id === currentQuizWord.id;
+            playFeedbackSound(isCorrect);
+            if (state.quizMode === 'listen') {
+                const mainEl = document.getElementById('quiz-question-main');
+                mainEl.textContent = currentQuizWord.geo;
+                mainEl.className = 'font-geo text-3xl sm:text-5xl font-bold text-wine-900';
+            }
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
+            feedbackEl.classList.add('border');
+            if (isCorrect) {
+                state.quizCorrect += 1; state.streak += 1; state.xp += 10; state.dailyXp += 10;
+                btn.className = `p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-600 text-white font-bold text-sm sm:text-base transition text-center ${state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''}`;
+                feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+                document.getElementById('quiz-feedback-icon').textContent = '🎉';
+                document.getElementById('quiz-feedback-title').textContent = 'Правильно! +10 XP';
+            } else {
+                state.quizWrong += 1; state.streak = 0;
+                btn.className = `p-4 rounded-2xl border-2 border-rose-500 bg-rose-600 text-white font-bold text-sm sm:text-base transition text-center ${state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''}`;
+                feedbackEl.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-200');
+                document.getElementById('quiz-feedback-icon').textContent = '💡';
+                document.getElementById('quiz-feedback-title').textContent = 'Не совсем так';
+            }
+            document.getElementById('quiz-feedback-desc').textContent = `${currentQuizWord.geo} [${currentQuizWord.trans}] — ${currentQuizWord.ru}`;
+            document.getElementById('quiz-score-correct').textContent = state.quizCorrect;
+            document.getElementById('quiz-score-wrong').textContent = state.quizWrong;
+            speakGeorgian(currentQuizWord.geo, currentQuizWord.trans);
+            saveState();
+        }
+
+        let matchPairs = [], selectedGeoId = null, selectedRuId = null, matchedIds = new Set(), matchMistakes = 0;
+        function initMatchGame() {
+            selectedGeoId = null; selectedRuId = null; matchedIds = new Set(); matchMistakes = 0;
+            document.getElementById('match-complete-banner').classList.add('hidden');
+            document.getElementById('match-progress-badge').textContent = 'Найдено: 0 / 5';
+            matchPairs = shuffleArray(VOCABULARY_DATA).slice(0, 5);
+            renderMatchColumns();
+        }
+        function renderMatchColumns() {
+            const colGeo = document.getElementById('match-col-geo');
+            const colRu = document.getElementById('match-col-ru');
+            colGeo.innerHTML = ''; colRu.innerHTML = '';
+            matchPairs.forEach(item => {
+                const isMatched = matchedIds.has(item.id), isSelected = selectedGeoId === item.id;
+                const btn = document.createElement('button');
+                btn.disabled = isMatched;
+                btn.onclick = () => selectMatchCard('geo', item.id);
+                btn.className = `w-full p-3.5 sm:p-4 rounded-2xl border-2 text-center font-geo text-lg sm:text-xl font-bold transition ${
+                    isMatched ? 'bg-emerald-50 border-emerald-200 text-emerald-700 opacity-55 cursor-default'
+                    : isSelected ? 'bg-wine-800 border-wine-900 text-white shadow-md scale-[1.02]'
+                    : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-wine-900'
+                }`;
+                btn.textContent = item.geo;
+                colGeo.appendChild(btn);
+            });
+            [...matchPairs].sort((a, b) => a.ru.localeCompare(b.ru)).forEach(item => {
+                const isMatched = matchedIds.has(item.id), isSelected = selectedRuId === item.id;
+                const btn = document.createElement('button');
+                btn.disabled = isMatched;
+                btn.onclick = () => selectMatchCard('ru', item.id);
+                btn.className = `w-full p-3.5 sm:p-4 rounded-2xl border-2 text-center text-xs sm:text-sm font-semibold transition ${
+                    isMatched ? 'bg-emerald-50 border-emerald-200 text-emerald-700 opacity-55 cursor-default'
+                    : isSelected ? 'bg-wine-800 border-wine-900 text-white shadow-md scale-[1.02]'
+                    : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-stone-800'
+                }`;
+                btn.textContent = item.ru;
+                colRu.appendChild(btn);
+            });
+        }
+        function selectMatchCard(side, id) {
+            if (matchedIds.has(id)) return;
+            if (side === 'geo') {
+                selectedGeoId = (selectedGeoId === id) ? null : id;
+                const w = matchPairs.find(x => x.id === id);
+                if (w && selectedGeoId) speakGeorgian(w.geo, w.trans);
+            } else {
+                selectedRuId = (selectedRuId === id) ? null : id;
+            }
+            if (selectedGeoId && selectedRuId) {
+                if (selectedGeoId === selectedRuId) {
+                    playFeedbackSound(true);
+                    matchedIds.add(selectedGeoId);
+                    selectedGeoId = null; selectedRuId = null;
+                    document.getElementById('match-progress-badge').textContent = `Найдено: ${matchedIds.size} / ${matchPairs.length}`;
+                    if (matchedIds.size === matchPairs.length) {
+                        state.xp += 25; state.dailyXp += 25; state.streak += 1; saveState();
+                        document.getElementById('match-summary-text').textContent = matchMistakes === 0 ? 'Идеально, ни одной ошибки!' : `Ошибок при соединении: ${matchMistakes}`;
+                        document.getElementById('match-complete-banner').classList.remove('hidden');
+                    }
+                } else {
+                    playFeedbackSound(false); matchMistakes += 1;
+                    showToast('Неверная пара — попробуйте другое слово', '⚠️');
+                    selectedGeoId = null; selectedRuId = null;
+                }
+            }
+            renderMatchColumns();
+        }
+
+        let builderWord = null, builderTargetChars = [], builderTiles = [], builderChosenTileIds = [], builderCompleted = false;
+        function initBuilderGame() {
+            builderCompleted = false;
+            document.getElementById('builder-feedback').classList.add('hidden');
+            const candidates = VOCABULARY_DATA.filter(w => !w.geo.includes(' ') && !w.geo.includes('/') && w.geo.length >= 3 && w.geo.length <= 9);
+            builderWord = candidates[Math.floor(Math.random() * candidates.length)];
+            builderTargetChars = builderWord.geo.split('');
+            document.getElementById('builder-target-ru').textContent = builderWord.ru;
+            document.getElementById('builder-target-trans').textContent = `Произношение: [${builderWord.trans}]`;
+            const distractors = shuffleArray(ALPHABET_DATA).map(a => a.char).filter(ch => !builderTargetChars.includes(ch)).slice(0, 2);
+            builderTiles = shuffleArray([...builderTargetChars, ...distractors]).map((ch, idx) => ({ id: idx, char: ch, used: false }));
+            builderChosenTileIds = [];
+            renderBuilderUI();
+        }
+        function renderBuilderUI() {
+            const slotsEl = document.getElementById('builder-slots');
+            const bankEl = document.getElementById('builder-bank');
+            slotsEl.innerHTML = ''; bankEl.innerHTML = '';
+            for (let i = 0; i < builderTargetChars.length; i++) {
+                const tileId = builderChosenTileIds[i];
+                const tile = tileId !== undefined ? builderTiles.find(t => t.id === tileId) : null;
+                const slotBtn = document.createElement('button');
+                slotBtn.type = 'button';
+                if (tile) {
+                    slotBtn.onclick = () => removeBuilderTileAt(i);
+                    slotBtn.className = `w-11 h-12 sm:w-12 sm:h-14 rounded-2xl font-geo text-2xl sm:text-3xl font-bold shadow-xs transition flex items-center justify-center ${
+                        builderCompleted ? 'bg-emerald-600 text-white border-2 border-emerald-700' : 'bg-wine-800 hover:bg-wine-900 text-white border-2 border-wine-900'
+                    }`;
+                    slotBtn.textContent = tile.char;
+                } else {
+                    slotBtn.disabled = true;
+                    slotBtn.className = 'w-11 h-12 sm:w-12 sm:h-14 rounded-2xl bg-white/70 border-2 border-cream-300 text-stone-300 font-bold flex items-center justify-center';
+                    slotBtn.textContent = '•';
+                }
+                slotsEl.appendChild(slotBtn);
+            }
+            builderTiles.forEach(tile => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = tile.used || builderCompleted;
+                btn.onclick = () => pickBuilderTile(tile.id);
+                btn.className = `w-11 h-12 sm:w-12 sm:h-14 rounded-2xl font-geo text-2xl sm:text-3xl font-bold border-2 transition flex items-center justify-center ${
+                    tile.used ? 'bg-cream-200/50 border-cream-200 text-stone-300 opacity-40 cursor-default'
+                    : 'bg-white hover:bg-cream-100 active:scale-95 border-cream-300 text-wine-900 shadow-2xs'
+                }`;
+                btn.textContent = tile.char;
+                bankEl.appendChild(btn);
+            });
+        }
+        function pickBuilderTile(tileId) {
+            if (builderCompleted || builderChosenTileIds.length >= builderTargetChars.length) return;
+            const tile = builderTiles.find(t => t.id === tileId);
+            if (!tile || tile.used) return;
+            tile.used = true; builderChosenTileIds.push(tileId);
+            renderBuilderUI();
+            if (builderChosenTileIds.length === builderTargetChars.length) {
+                const assembled = builderChosenTileIds.map(id => builderTiles.find(t => t.id === id)?.char || '').join('');
+                if (assembled === builderWord.geo) {
+                    builderCompleted = true; playFeedbackSound(true);
+                    state.xp += 15; state.dailyXp += 15; state.streak += 1; saveState();
+                    renderBuilderUI();
+                    document.getElementById('builder-feedback-desc').textContent = `${builderWord.geo} [${builderWord.trans}] — ${builderWord.ru}`;
+                    document.getElementById('builder-feedback').classList.remove('hidden');
+                    speakGeorgian(builderWord.geo, builderWord.trans);
+                } else {
+                    playFeedbackSound(false);
+                    showToast('Порядок букв неверный — нажмите на букву вверху, чтобы убрать', '🔄');
+                }
+            }
+        }
+        function removeBuilderTileAt(i) {
+            if (builderCompleted) return;
+            const tileId = builderChosenTileIds[i];
+            if (tileId === undefined) return;
+            const tile = builderTiles.find(t => t.id === tileId);
+            if (tile) tile.used = false;
+            builderChosenTileIds.splice(i, 1);
+            renderBuilderUI();
+        }
+        function clearBuilderInput() {
+            if (builderCompleted) return;
+            builderTiles.forEach(t => t.used = false); builderChosenTileIds = []; renderBuilderUI();
+        }
+        function giveBuilderHint() {
+            if (builderCompleted) return;
+            let fixIndex = 0;
+            while (fixIndex < builderTargetChars.length) {
+                const t = builderChosenTileIds[fixIndex] !== undefined ? builderTiles.find(x => x.id === builderChosenTileIds[fixIndex]) : null;
+                if (!t || t.char !== builderTargetChars[fixIndex]) break;
+                fixIndex++;
+            }
+            while (builderChosenTileIds.length > fixIndex) {
+                const t = builderTiles.find(x => x.id === builderChosenTileIds.pop());
+                if (t) t.used = false;
+            }
+            const matching = builderTiles.find(t => !t.used && t.char === builderTargetChars[fixIndex]);
+            if (matching) pickBuilderTile(matching.id);
+        }
+        function speakBuilderWord() { if (builderWord) speakGeorgian(builderWord.geo, builderWord.trans); }
+
+        const KEYBOARD_ROWS = [
+            ['ქ', 'წ', 'ე', 'რ', 'ტ', 'ყ', 'უ', 'ი', 'ო', 'პ'],
+            ['ა', 'ს', 'დ', 'ფ', 'გ', 'ჰ', 'ჯ', 'კ', 'ლ'],
+            ['ზ', 'ხ', 'ც', 'ვ', 'ბ', 'ნ', 'მ', 'ღ', 'თ'],
+            ['შ', 'ჩ', 'ძ', 'ჭ', 'ჟ', '?', '!', ',', '.']
+        ];
+        function renderVirtualKeyboard() {
+            const container = document.getElementById('virtual-keys-container');
+            container.innerHTML = '';
+            KEYBOARD_ROWS.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'flex flex-wrap justify-center gap-1.5';
+                row.forEach(ch => {
+                    const keyBtn = document.createElement('button');
+                    keyBtn.type = 'button';
+                    keyBtn.onclick = () => insertGeoChar(ch);
+                    keyBtn.className = 'min-w-[2.4rem] sm:min-w-[2.8rem] py-2 px-1.5 rounded-xl bg-cream-100 hover:bg-wine-800 hover:text-white active:scale-95 border border-cream-300 transition flex flex-col items-center justify-center shadow-2xs group';
+                    keyBtn.innerHTML = `<span class="font-geo text-lg sm:text-xl font-bold leading-none">${ch}</span><span class="text-[10px] text-stone-400 group-hover:text-wine-200 mt-0.5">${CHAR_TO_RU[ch] || ''}</span>`;
+                    rowDiv.appendChild(keyBtn);
+                });
+                container.appendChild(rowDiv);
+            });
+            const bottomRow = document.createElement('div');
+            bottomRow.className = 'flex justify-center gap-2 pt-1';
+            bottomRow.innerHTML = `
+                <button type="button" onclick="insertGeoChar(' ')" class="flex-1 max-w-xs py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-semibold text-stone-700 transition">Пробел</button>
+                <button type="button" onclick="backspaceGeoChar()" class="py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-rose-100 hover:text-rose-800 border border-cream-300 text-xs font-semibold text-stone-700 transition">⌫ Удалить</button>
+            `;
+            container.appendChild(bottomRow);
+        }
+        function insertGeoChar(ch) {
+            const ta = document.getElementById('geo-textarea');
+            const s = ta.selectionStart, e = ta.selectionEnd;
+            ta.value = ta.value.substring(0, s) + ch + ta.value.substring(e);
+            ta.focus(); ta.selectionStart = ta.selectionEnd = s + ch.length;
+            updateTransliteration();
+        }
+        function backspaceGeoChar() {
+            const ta = document.getElementById('geo-textarea');
+            const s = ta.selectionStart, e = ta.selectionEnd;
+            if (s !== e) { ta.value = ta.value.substring(0, s) + ta.value.substring(e); ta.selectionStart = ta.selectionEnd = s; }
+            else if (s > 0) { ta.value = ta.value.substring(0, s - 1) + ta.value.substring(e); ta.selectionStart = ta.selectionEnd = s - 1; }
+            ta.focus(); updateTransliteration();
+        }
+        function insertSampleText(sample) { document.getElementById('geo-textarea').value = sample; updateTransliteration(); }
+        function clearKeyboardText() { document.getElementById('geo-textarea').value = ''; updateTransliteration(); }
+        function updateTransliteration() {
+            const text = document.getElementById('geo-textarea').value;
+            document.getElementById('live-translit').textContent = text.trim() ? transliterateToRussian(text) : '...';
+        }
+        function copyKeyboardText() {
+            const ta = document.getElementById('geo-textarea');
+            if (!ta.value.trim()) return showToast('Поле пустое', 'ℹ️');
+            ta.select();
+            try { document.execCommand('copy'); showToast('Скопировано!', '📋'); } catch (e) {}
+        }
+        function speakKeyboardText() {
+            const text = document.getElementById('geo-textarea').value.trim();
+            if (!text) return showToast('Введите грузинский текст', 'ℹ️');
+            speakGeorgian(text, transliterateToRussian(text));
+        }
+
+        let resetConfirmPending = false;
+        function openSettingsModal() {
+            initVoices();
+            resetConfirmPending = false;
+            const statusEl = document.getElementById('autosave-status-text');
+            if (statusEl && state.lastSavedAt) {
+                statusEl.textContent = `Последнее автосохранение в браузере: ${state.lastSavedAt}`;
+            }
+            const btn = document.getElementById('btn-reset-progress');
+            btn.textContent = 'Сбросить весь прогресс';
+            btn.className = 'px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition';
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+        function confirmResetProgress() {
+            const btn = document.getElementById('btn-reset-progress');
+            if (!resetConfirmPending) {
+                resetConfirmPending = true;
+                btn.textContent = 'Нажмите ещё раз для подтверждения!';
+                btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold transition';
+                return;
+            }
+            state.xp = 0; state.dailyXp = 0; state.streak = 0;
+            state.learnedIds = []; state.repeatIds = []; state.quizCorrect = 0; state.quizWrong = 0;
+            saveState(); renderCategoryTabs(); renderFlashcardDeck(); renderRoadmap(); closeSettingsModal();
+            showToast('Весь прогресс сброшен', '🗑️');
+        }
+
+        function copyProgressCode() {
+            try {
+                const payload = JSON.stringify({
+                    xp: state.xp || 0,
+                    dailyXp: state.dailyXp || 0,
+                    hearts: state.hearts ?? 5,
+                    streak: state.streak || 0,
+                    learnedIds: state.learnedIds || [],
+                    repeatIds: state.repeatIds || [],
+                    theme: state.theme || 'dark',
+                    accent: state.accent || 'wine',
+                    quizCorrect: state.quizCorrect || 0,
+                    quizWrong: state.quizWrong || 0
+                });
+                const code = btoa(unescape(encodeURIComponent(payload)));
+                const input = document.getElementById('progress-code-input');
+                if (input) {
+                    input.value = code;
+                    input.select();
+                    document.execCommand('copy');
+                }
+                showToast('Код прогресса скопирован! Сохраните его в заметки', '📋');
+            } catch (e) {
+                showToast('Не удалось создать код', '⚠️');
+            }
+        }
+
+        function importProgressCode() {
+            const input = document.getElementById('progress-code-input');
+            const code = (input?.value || '').trim();
+            if (!code) return showToast('Сначала вставьте код прогресса', 'ℹ️');
+            try {
+                const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+                state = Object.assign({}, state, parsed);
+                saveState();
+                applyThemeAndAccent();
+                renderCategoryTabs();
+                renderFlashcardDeck();
+                renderRoadmap();
+                input.value = '';
+                showToast('Прогресс успешно загружен!', '🎉');
+            } catch (e) {
+                showToast('Неверный код прогресса', '⚠️');
+            }
+        }
+
+        function exportProgressFile() {
+            try {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'georgian_progress.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Файл прогресса сохранён', '💾');
+            } catch (e) {
+                showToast('Ошибка при сохранении файла', '⚠️');
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(message, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        window.onload = function () {
+            loadState();
+            applyThemeAndAccent();
+            updateHeaderStats();
+            selectLetter(0, false);
+            generateMiniQuiz();
+            renderRoadmap();
+            renderCategoryTabs();
+            reshuffleDeck(false);
+            switchTab(state.activeTab || 'roadmap');
+            renderVirtualKeyboard();
+            initVoices();
+        };
+    </script>
+</body>
+</html>
