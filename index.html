@@ -216,6 +216,12 @@ html #tutor-account-dialog .account-muted{color:var(--muted)}
 @media(max-width:1050px){.flash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.flash-grid{grid-template-columns:1fr}.flash-inner{min-height:145px}.flash-face{padding:22px 18px}.progress-pill{padding:8px}.progress-pill svg{display:none}}
 @media(prefers-reduced-motion:reduce){.flash-inner{transition:none!important}}
+
+/* Word assembly */
+.answer-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-height:54px}
+.answer-chip{display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:36px;padding:5px 10px;border:1px solid var(--blue);border-radius:11px;background:var(--blue-soft);color:var(--blue-text);font-size:20px;font-weight:700}
+.answer-chip:hover:not(:disabled){background:color-mix(in srgb,var(--blue) 23%,var(--panel))}
+.tiles:empty{display:none}
 </style>
 </head>
 <body>
@@ -657,8 +663,9 @@ function renderVirtualKeyboard(){}
       const prompt=q.kind==='ru'?'Выберите перевод':q.kind==='geo'?'Выберите грузинскую фразу':q.kind==='scene'?'Диалог · выберите реплику':q.kind==='truth'?'Верно или неверно?':'Соберите фразу';
       const questionText=q.kind==='scene'?q.scene:q.kind==='truth'?w.g+' — '+q.statement:q.kind==='ru'?w.g:w.r;
       const opts=q.kind==='build'?
-        '<div class="answer-line georgian" lang="ka">'+esc(s.picked.map(i=>q.tokens[i]).join(w.g.includes(' ')?' ':''))+'</div><div class="tiles">'+q.order.map(i=>'<button type="button" class="tile georgian" data-tile="'+i+'" '+(s.answer||s.picked.includes(i)?'disabled':'')+'>'+esc(q.tokens[i])+'</button>').join('')+'</div>'+
-        '<div class="row">'+button('Очистить','clear','plain',s.answer?'disabled':'')+button('Проверить','check','primary',s.answer?'disabled':'')+'</div>':
+        '<div class="answer-line" aria-label="Собранный ответ">'+(s.picked.length?s.picked.map((i,pos)=>'<button type="button" class="answer-chip georgian" lang="ka" data-remove-tile="'+pos+'" aria-label="Убрать выбранный элемент '+(pos+1)+'" '+(s.answer?'disabled':'')+'>'+esc(q.tokens[i])+'</button>').join(''):'<span class="hint">Выберите '+(w.g.includes(' ')?'слова':'буквы')+' ниже</span>')+'</div>'+
+        '<div class="tiles" aria-label="Оставшиеся элементы">'+q.order.filter(i=>!s.picked.includes(i)).map(i=>'<button type="button" class="tile georgian" lang="ka" data-tile="'+i+'" '+(s.answer?'disabled':'')+'>'+esc(q.tokens[i])+'</button>').join('')+'</div>'+
+        '<div class="row">'+button('↶ '+(w.g.includes(' ')?'Убрать слово':'Убрать букву'),'undo-tile','plain',s.answer||!s.picked.length?'disabled':'')+button('Проверить','check','primary',s.answer?'disabled':'')+'</div>':
         q.kind==='truth'?'<div class="options">'+[['true','Верно'],['false','Неверно']].map(([v,n])=>'<button type="button" class="option '+(s.answer?(String(q.truth)===v?'good':s.answer.id===v?'bad':''):'')+'" data-option="'+v+'" '+(s.answer?'disabled':'')+'>'+n+'</button>').join('')+'</div>':
         '<div class="options">'+q.choices.map(x=>'<button type="button" class="option '+(q.kind!=='ru'?'georgian ':'')+(s.answer?(x.id===w.id?'good':x.id===s.answer.id?'bad':''):'')+'" '+(q.kind!=='ru'?'lang="ka" ':'')+'data-option="'+x.id+'" '+(s.answer?'disabled':'')+'>'+esc(q.kind==='ru'?x.r:x.g)+'</button>').join('')+'</div>';
       body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'" '+(q.kind==='ru'?'lang="ka"':'')+'>'+(q.kind==='truth'?'<span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(q.statement):esc(questionText))+'</div></div>'+opts+
@@ -759,6 +766,18 @@ function renderVirtualKeyboard(){}
     state.page=page;if(page!=='session')state.session=null;
     render();window.scrollTo(0,0);
   }
+  function updateBuilder(focus){
+    if(state.session?.id)persist();
+    renderSession();
+    const target=document.querySelector?.(focus)||document.querySelector?.('.tiles [data-tile]:not([disabled])')||document.querySelector?.('[data-action="check"]');
+    target?.focus();
+  }
+  function removeBuilderTile(pos,keepUndo=false){
+    const s=state.session;
+    if(!s||s.answer||s.queue?.[s.pos]?.kind!=='build'||!Number.isInteger(pos)||pos<0||pos>=s.picked.length)return;
+    s.picked.splice(pos,1);
+    updateBuilder(s.picked.length&&keepUndo?'[data-action="undo-tile"]':'.tiles [data-tile]:not([disabled])');
+  }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b||b.disabled)return;
     const d=b.dataset;
@@ -779,8 +798,12 @@ function renderVirtualKeyboard(){}
     if(d.lesson){beginLesson(d.lesson);return;}
     if(d.resume){beginLesson(d.resume);return;}
     if(d.option){submit(d.option);return;}
+    if(d.removeTile!==undefined){removeBuilderTile(Number(d.removeTile));return;}
     if(d.tile!==undefined){
-      const s=state.session,i=Number(d.tile);if(s&&!s.answer&&!s.picked.includes(i)){s.picked.push(i);if(s.id)persist();renderSession();}return;
+      const s=state.session,i=Number(d.tile),q=s?.queue?.[s.pos];
+      if(s&&!s.answer&&q?.kind==='build'&&q.order.includes(i)&&!s.picked.includes(i)){
+        s.picked.push(i);updateBuilder('.tiles [data-tile]:not([disabled])');
+      }return;
     }
     if(d.letter!==undefined){state.letter=Number(d.letter);renderAlphabet();return;}
     switch(d.action){
@@ -805,7 +828,7 @@ function renderVirtualKeyboard(){}
         if(l){state.stage=l.unit.si;state.expanded=l.unit.id;beginLesson(l.id);}else go('path');break;
       }
       case 'advance':advance();break;
-      case 'clear':if(state.session){state.session.picked=[];if(state.session.id)persist();renderSession();}break;
+      case 'undo-tile':case 'clear':if(state.session)removeBuilderTile(state.session.picked.length-1,true);break;
       case 'check':{
         const q=state.session?.queue[state.session.pos];
         if(q&&state.session.picked.length===q.tokens.length)submit('build');
@@ -820,6 +843,12 @@ function renderVirtualKeyboard(){}
       case 'letter-speak':speak(COURSE.letters[state.letter].example);break;
       case 'letter-quiz':newLetterQuiz();renderAlphabet();break;
       case 'letter-answer':if(state.letterQuiz&&state.letterQuiz.answer===null){state.letterQuiz.answer=Number(d.index);playFeedback(state.letterQuiz.answer===state.letterQuiz.idx);renderAlphabet();}break;
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Backspace'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target?.closest?.('input, textarea, select, [contenteditable="true"]')&&
+      state.page==='session'&&state.session?.queue?.[state.session.pos]?.kind==='build'&&!state.session.answer&&state.session.picked.length){
+      e.preventDefault();removeBuilderTile(state.session.picked.length-1,true);
     }
   });
   document.addEventListener('input',e=>{
