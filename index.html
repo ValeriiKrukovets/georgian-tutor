@@ -1,1676 +1,348 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ქართული — Самоучитель грузинского языка</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans Georgian', 'sans-serif'],
-                        geo: ['Noto Sans Georgian', 'sans-serif'],
-                    },
-                    colors: {
-                        wine: {
-                            50: 'var(--accent-50)',
-                            100: 'var(--accent-100)',
-                            200: 'var(--accent-200)',
-                            300: 'var(--accent-300)',
-                            400: 'var(--accent-400)',
-                            500: 'var(--accent-500)',
-                            600: 'var(--accent-600)',
-                            700: 'var(--accent-700)',
-                            800: 'var(--accent-800)',
-                            900: 'var(--accent-900)',
-                            950: 'var(--accent-950)',
-                        },
-                        cream: {
-                            50: '#fcfbf9',
-                            100: '#f7f4ee',
-                            200: '#ede6d8',
-                            300: '#dfd3bc',
-                        },
-                        gold: {
-                            500: '#d49b35',
-                            600: '#b87f22',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        :root {
-            --accent-50: #fdf2f4;
-            --accent-100: #fce7eb;
-            --accent-200: #f8d0d9;
-            --accent-300: #f2a8b8;
-            --accent-400: #e97590;
-            --accent-500: #dc486b;
-            --accent-600: #c42951;
-            --accent-700: #9e1c3f;
-            --accent-800: #821936;
-            --accent-900: #6e1931;
-            --accent-950: #3f0918;
-        }
-        [data-accent="blue"] {
-            --accent-50: #eff6ff;
-            --accent-100: #dbeafe;
-            --accent-200: #bfdbfe;
-            --accent-300: #93c5fd;
-            --accent-400: #60a5fa;
-            --accent-500: #3b82f6;
-            --accent-600: #2563eb;
-            --accent-700: #1d4ed8;
-            --accent-800: #1e40af;
-            --accent-900: #1e3a8a;
-            --accent-950: #172554;
-        }
-        [data-accent="green"] {
-            --accent-50: #ecfdf5;
-            --accent-100: #d1fae5;
-            --accent-200: #a7f3d0;
-            --accent-300: #6ee7b7;
-            --accent-400: #34d399;
-            --accent-500: #10b981;
-            --accent-600: #059669;
-            --accent-700: #047857;
-            --accent-800: #065f46;
-            --accent-900: #064e3b;
-            --accent-950: #022c22;
-        }
-        [data-accent="amber"] {
-            --accent-50: #fffbeb;
-            --accent-100: #fef3c7;
-            --accent-200: #fde68a;
-            --accent-300: #fcd34d;
-            --accent-400: #fbbf24;
-            --accent-500: #f59e0b;
-            --accent-600: #d97706;
-            --accent-700: #b45309;
-            --accent-800: #92400e;
-            --accent-900: #78350f;
-            --accent-950: #451a03;
-        }
-
-        body {
-            background-color: #f5f5f7;
-            color: #1d1d1f;
-            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Noto Sans Georgian', sans-serif;
-            transition: background-color 0.25s ease, color 0.25s ease;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            max-width: 100vw;
-        }
-        html {
-            overflow-x: hidden;
-            max-width: 100vw;
-        }
-        .geo-text, .font-geo {
-            font-family: 'Noto Sans Georgian', sans-serif;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .mac-surface {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-4px) rotate(2deg); }
-        }
-        @keyframes stepFadeIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .animate-float-slow {
-            animation: floatSlow 3.4s ease-in-out infinite;
-        }
-        .animate-step-in {
-            animation: stepFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        body.dark-theme {
-            background-color: #161618;
-            color: #f5f5f7;
-        }
-        body.dark-theme header {
-            background-color: rgba(28, 28, 30, 0.82) !important;
-        }
-        body.dark-theme .bg-white,
-        body.dark-theme .mac-surface {
-            background-color: rgba(36, 36, 39, 0.9) !important;
-            color: #f5f5f7;
-            box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.45);
-        }
-        body.dark-theme .bg-cream-50 { background-color: #1c1c1e !important; }
-        body.dark-theme .bg-cream-100 { background-color: #2c2c2e !important; }
-        body.dark-theme .bg-cream-200 { background-color: #3a3a3c !important; }
-        body.dark-theme .border-cream-200,
-        body.dark-theme .border-cream-300 { border-color: rgba(255, 255, 255, 0.1) !important; }
-        body.dark-theme .text-stone-900,
-        body.dark-theme .text-stone-800 { color: #f5f5f7 !important; }
-        body.dark-theme .text-stone-700,
-        body.dark-theme .text-stone-600 { color: #d1d1d6 !important; }
-        body.dark-theme .text-stone-500,
-        body.dark-theme .text-stone-400 { color: #8e8e93 !important; }
-        body.dark-theme .text-wine-900,
-        body.dark-theme .text-wine-800,
-        body.dark-theme .text-wine-950 { color: var(--accent-300) !important; }
-        body.dark-theme .bg-wine-50 { background-color: rgba(255, 255, 255, 0.06) !important; }
-        body.dark-theme .bg-wine-100 { background-color: rgba(255, 255, 255, 0.12) !important; }
-        body.dark-theme .bg-emerald-50\/60,
-        body.dark-theme .bg-emerald-50 { background-color: rgba(48, 209, 88, 0.14) !important; }
-        body.dark-theme .bg-rose-50 { background-color: rgba(255, 69, 58, 0.14) !important; }
-        body.dark-theme .bg-stone-100,
-        body.dark-theme .bg-stone-200 { background-color: #2c2c2e !important; color: #f5f5f7 !important; }
-
-        body.blue-theme {
-            background-color: #0b132b;
-            color: #eef4ff;
-        }
-        body.blue-theme header {
-            background-color: rgba(15, 23, 42, 0.88) !important;
-            border-bottom-color: rgba(147, 197, 253, 0.14) !important;
-        }
-        body.blue-theme .bg-white,
-        body.blue-theme .mac-surface {
-            background-color: rgba(23, 37, 84, 0.72) !important;
-            color: #eef4ff;
-            box-shadow: 0 8px 28px -6px rgba(2, 6, 23, 0.55);
-            border-color: rgba(147, 197, 253, 0.14) !important;
-        }
-        body.blue-theme .bg-cream-50 { background-color: #101d3b !important; }
-        body.blue-theme .bg-cream-100 { background-color: #1b2c52 !important; }
-        body.blue-theme .bg-cream-200 { background-color: #243b6b !important; }
-        body.blue-theme .border-cream-200,
-        body.blue-theme .border-cream-300 { border-color: rgba(147, 197, 253, 0.16) !important; }
-        body.blue-theme .text-stone-900,
-        body.blue-theme .text-stone-800 { color: #f8fafc !important; }
-        body.blue-theme .text-stone-700,
-        body.blue-theme .text-stone-600 { color: #cbd5e1 !important; }
-        body.blue-theme .text-stone-500,
-        body.blue-theme .text-stone-400 { color: #94a3b8 !important; }
-        body.blue-theme .text-wine-900,
-        body.blue-theme .text-wine-800,
-        body.blue-theme .text-wine-950 { color: #93c5fd !important; }
-        body.blue-theme .bg-wine-50 { background-color: rgba(59, 130, 246, 0.14) !important; }
-        body.blue-theme .bg-wine-100 { background-color: rgba(59, 130, 246, 0.22) !important; }
-        body.blue-theme .bg-emerald-50\/60,
-        body.blue-theme .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16) !important; }
-        body.blue-theme .bg-rose-50 { background-color: rgba(244, 63, 94, 0.16) !important; }
-        body.blue-theme .bg-stone-100,
-        body.blue-theme .bg-stone-200 { background-color: #1e3a8a !important; color: #f8fafc !important; }
-
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(142, 142, 147, 0.35); border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(142, 142, 147, 0.6); }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f7">
+  <title>ქართული · Грузинский</title>
+  <style>:root{color-scheme:light;--bg:#f2f2f7;--panel:#fff;--soft:#f5f5fa;--ink:#171824;--muted:#626579;--line:#e1e2eb;--blue:#1769e8;--blue-soft:#e8f1ff;--green:#167b51;--green-soft:#e1f6eb;--red:#b72c42;--red-soft:#ffebee;--shadow:0 3px 14px #2025430b;--radius:24px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111218;--panel:#202129;--soft:#292b36;--ink:#f4f4fa;--muted:#a9adc0;--line:#353746;--blue:#78aaff;--blue-soft:#1d3455;--green:#68dca6;--green-soft:#183b2c;--red:#ff889a;--red-soft:#482630;--shadow:0 3px 16px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Georgian",Arial,sans-serif;font-size:16px;line-height:1.45}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.62}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button{border:0;background:none}h1,h2,h3,p{margin:0}svg{display:block;flex:none} .app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:252px;border-right:1px solid var(--line);background:var(--panel);padding:30px 19px;display:flex;flex-direction:column;gap:32px;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;padding:0 5px;text-align:left}.brand-mark{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(145deg,#347ff5,#6358db);color:white;border-radius:15px;font-size:30px;font-weight:800;box-shadow:0 5px 12px #3679eb42}
+.brand strong{display:block;font-size:19px;letter-spacing:-.04em}.brand small,.side-note{color:var(--muted);font-size:12px}.nav{display:grid;gap:6px}.nav-btn{display:flex;align-items:center;gap:13px;border-radius:15px;padding:13px 15px;text-align:left;font-weight:650;color:var(--muted)}
+.nav-btn.active{background:var(--blue-soft);color:var(--blue)}.nav-btn:hover,.plain:hover{background:var(--soft)}.side-note{margin-top:auto;padding:12px 6px;line-height:1.6}
+.main{margin-left:252px;padding:30px clamp(22px,4vw,70px) 55px;max-width:1600px}.top{max-width:1120px;margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.top-title{font-size:14px;color:var(--muted);font-weight:650}.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn,.plain{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:10px 13px;font-weight:650}.icon-btn{width:42px;height:42px;padding:0}.content{max-width:1120px;margin:auto}.stack{display:grid;gap:18px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;padding:clamp(23px,4vw,42px);color:white;background:linear-gradient(115deg,#145ce0 0%,#4263dc 53%,#7651ce 100%);box-shadow:0 10px 27px #315fd42b;min-height:230px;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:1;max-width:65%;display:grid;gap:13px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.075em;text-transform:uppercase;color:var(--muted)}.hero .eyebrow{color:#dce7ff}.hero h1,.page-head h1{font-size:clamp(29px,4.2vw,49px);line-height:1.06;letter-spacing:-.055em;font-weight:800}.hero p{color:#e4ebff;max-width:540px;font-size:clamp(14px,1.6vw,17px)}
+.hero-art{position:absolute;right:2%;top:0;width:35%;height:100%;display:grid;place-items:center;pointer-events:none}.hero-art svg{width:100%;height:auto;max-height:250px;filter:drop-shadow(0 12px 18px #17286444)}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:white;padding:13px 19px;border-radius:15px;font-weight:750;min-height:46px}.hero .primary{background:white;color:#1c52c3;justify-self:start}.primary:hover{filter:brightness(.95)}:root[data-theme=dark] .primary:not(.hero .primary){background:#3978eb;color:white}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat,.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}.stat{padding:16px 18px;display:flex;align-items:center;gap:12px}.stat-icon,.unit-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--blue-soft);color:var(--blue)}.stat strong{font-size:23px;line-height:1.1;display:block;letter-spacing:-.04em}.sub,.stat small{color:var(--muted);font-size:13px}.stat small{display:block}
+.section-title{font-size:25px;letter-spacing:-.045em;line-height:1.2;font-weight:780}.stage-tabs{display:flex;gap:8px;overflow:auto;padding:3px 2px 6px;scrollbar-width:thin}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:100px;padding:9px 15px;font-weight:650;color:var(--muted);font-size:14px}.chip.active{background:var(--blue-soft);color:var(--blue);border-color:transparent}
+.unit{overflow:hidden}.unit-head{width:100%;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left}.unit-head:hover{background:var(--soft)}.unit-title{flex:1;min-width:0}.unit-title strong{display:block;font-size:18px;letter-spacing:-.025em}.unit-title .sub{display:block;margin-top:3px}.unit-icon{background:var(--tint,var(--blue-soft));color:var(--tone,var(--blue));width:47px;height:47px;border-radius:16px}.chev{color:var(--muted);transition:transform .18s}.unit.open .chev{transform:rotate(90deg)}
+.unit-body{border-top:1px solid var(--line);padding:16px 18px 18px;display:grid;gap:8px;background:var(--soft)}.lesson-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left}.lesson-row:hover{border-color:var(--blue)}.lesson-num{width:35px;height:35px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}.lesson-num.done{background:var(--green-soft);color:var(--green)}.lesson-text{flex:1}.lesson-text strong,.lesson-text small{display:block}.lesson-text small{color:var(--muted);font-size:12px}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.meter i{height:100%;display:block;background:var(--blue);border-radius:99px;transition:width .2s}.page-head{display:grid;gap:7px}.page-head h1{font-size:clamp(29px,4vw,42px)}.pad{padding:clamp(17px,3vw,26px)}.center{text-align:center}.georgian{font-family:"Noto Sans Georgian","Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:0}.big-word{font-size:clamp(30px,5.5vw,53px);font-weight:740;line-height:1.3}.translation{font-size:clamp(20px,3vw,29px);font-weight:730;letter-spacing:-.03em}.hint{color:var(--muted);font-size:14px}
+.session{max-width:760px;margin:auto;display:grid;gap:16px}.session-top{display:flex;align-items:center;gap:12px}.session-top .meter{flex:1}.exercise{min-height:220px;display:grid;align-content:center;gap:18px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option,.tile{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:13px 15px;font-weight:650;min-height:51px;overflow-wrap:anywhere}.option:hover:not(:disabled),.tile:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}.option.good{border-color:var(--green);background:var(--green-soft);color:var(--green);opacity:1}.option.bad{border-color:var(--red);background:var(--red-soft);color:var(--red);opacity:1}
+.feedback{border-radius:17px;padding:15px 17px;display:grid;gap:3px}.feedback.good{color:var(--green);background:var(--green-soft)}.feedback.bad{color:var(--red);background:var(--red-soft)}.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.tile{min-height:42px;padding:8px 12px}.answer-line{min-height:48px;border-bottom:2px solid var(--line);padding:10px;overflow-wrap:anywhere}.action-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.wide{width:100%}
+.fields{display:grid;grid-template-columns:1fr minmax(150px,240px);gap:10px}.field{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:46px}.list{display:grid;gap:8px}.word-row{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.word-row>div{flex:1;min-width:0}.word-row strong,.word-row small{display:block}.word-row small{color:var(--muted)}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(49px,1fr));gap:8px}.letter{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 4px;font-size:24px}.letter.active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);border-radius:14px;padding:11px 17px;box-shadow:var(--shadow);z-index:10;max-width:90vw;text-align:center}.toast[hidden]{display:none}
+.mobile-nav{display:none}.footer{font-size:12px;color:var(--muted);text-align:center;padding:8px}
+@media(max-width:850px){.sidebar{display:none}.main{margin:0;padding:19px 16px 90px}.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:4;display:flex;justify-content:space-around;gap:3px;background:var(--panel);border-top:1px solid var(--line);padding:7px 5px max(7px,env(safe-area-inset-bottom))}.mobile-nav .nav-btn{display:grid;justify-items:center;gap:3px;padding:7px 10px;font-size:11px;min-width:60px;border-radius:12px}.top{margin-bottom:15px}.hero-copy{max-width:70%}.hero-art{right:0;width:31%}}
+@media(max-width:520px){.hero{min-height:190px;border-radius:23px;padding:20px}.hero-copy{max-width:100%}.hero-art{opacity:.2;width:38%;right:-6%;top:-12%}.summary-grid{gap:7px}.stat{display:grid;gap:6px;padding:11px 9px;border-radius:17px}.stat-icon{width:30px;height:30px;border-radius:10px}.stat strong{font-size:19px}.stat small{font-size:11px}.options,.fields{grid-template-columns:1fr}.unit-head{padding:13px 12px;gap:9px}.unit-icon{width:39px;height:39px}.unit-title strong{font-size:16px}.top-title{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
-<body class="dark-theme min-h-screen flex flex-col selection:bg-wine-800 selection:text-white overflow-x-hidden">
-
-    <!-- Шапка приложения -->
-    <header class="bg-white/80 backdrop-blur-xl border-b border-black/[0.06] sticky top-0 z-30 w-full">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
-            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-[12px] sm:rounded-[14px] bg-gradient-to-br from-wine-600 via-wine-800 to-wine-950 text-white flex items-center justify-center shadow-md font-geo text-xl sm:text-2xl font-bold select-none animate-float-slow shrink-0">
-                    ქ
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-xl font-bold text-stone-900 tracking-tight truncate">ქართული ენა</h1>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black/[0.05] text-stone-600">Самоучитель</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-stone-500 truncate">Курс грузинского языка</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
-                <div class="hidden sm:flex items-center gap-1.5 bg-black/[0.04] px-3 py-2 rounded-full" title="Выбор цветового акцента">
-                    <button onclick="setAccentColor('wine')" data-accent-btn="wine" class="w-3.5 h-3.5 rounded-full bg-[#821936] ring-2 ring-offset-1 ring-[#821936] transition" title="Винный акцент"></button>
-                    <button onclick="setAccentColor('blue')" data-accent-btn="blue" class="w-3.5 h-3.5 rounded-full bg-[#1e40af] opacity-70 hover:opacity-100 transition" title="Синий акцент"></button>
-                    <button onclick="setAccentColor('green')" data-accent-btn="green" class="w-3.5 h-3.5 rounded-full bg-[#065f46] opacity-70 hover:opacity-100 transition" title="Зелёный акцент"></button>
-                    <button onclick="setAccentColor('amber')" data-accent-btn="amber" class="w-3.5 h-3.5 rounded-full bg-[#b45309] opacity-70 hover:opacity-100 transition" title="Янтарный акцент"></button>
-                </div>
-
-                <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-black/[0.04] hover:bg-black/[0.08] text-stone-700 rounded-full transition text-sm shrink-0" title="Переключить тему: Тёмная / Синяя / Светлая">
-                    🌙
-                </button>
-
-                <div class="flex items-center gap-1 bg-rose-500/10 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full cursor-pointer hover:bg-rose-500/15 transition shrink-0" onclick="refillHeartsPrompt()" title="Жизни в уроках (нажмите, чтобы восстановить)">
-                    <span class="text-rose-500 text-xs sm:text-sm">❤️</span>
-                    <span class="text-xs sm:text-sm font-bold text-rose-600" id="stat-hearts">5</span>
-                </div>
-
-                <div class="flex items-center gap-1 bg-black/[0.04] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full shrink-0" title="Дневная цель опыта (50 XP в день)">
-                    <span class="text-amber-500 text-xs sm:text-sm">⚡</span>
-                    <span class="text-xs sm:text-sm font-bold text-stone-800 whitespace-nowrap" id="stat-xp">0 / 50 XP</span>
-                </div>
-                <div class="hidden sm:flex items-center gap-1.5 bg-black/[0.04] px-3.5 py-1.5 rounded-full" title="Ударный режим">
-                    <span class="text-orange-500 text-sm">🔥</span>
-                    <span class="text-xs sm:text-sm font-bold text-stone-800" id="stat-streak">0</span>
-                </div>
-                <button onclick="openSettingsModal()" class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-stone-500 hover:text-stone-900 hover:bg-black/[0.06] rounded-full transition shrink-0" title="Настройки и сброс прогресса">
-                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-2.5 sm:pb-3">
-            <nav class="flex w-full overflow-x-auto no-scrollbar bg-black/[0.05] p-1 rounded-2xl gap-1 snap-x">
-                <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-wine-900 shadow-xs whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
-                    <span>🗺️</span> Уроки
-                </button>
-                <button onclick="switchTab('alphabet')" id="tab-btn-alphabet" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
-                    <span class="font-geo text-sm sm:text-base">ანბანი</span> Алфавит
-                </button>
-                <button onclick="switchTab('cards')" id="tab-btn-cards" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
-                    <span>🗂️</span> Карточки
-                </button>
-                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
-                    <span>🎯</span> Тренажер
-                </button>
-                <button onclick="switchTab('keyboard')" id="tab-btn-keyboard" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 whitespace-nowrap transition flex items-center gap-1.5 shrink-0 snap-start">
-                    <span>⌨️</span> Клавиатура
-                </button>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Тост-уведомление -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-wine-900 text-cream-50 px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-wine-700">
-            <span id="toast-icon">ℹ️</span>
-            <span id="toast-message">Сообщение</span>
-        </div>
-    </div>
-
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-        <!-- ========================================================= -->
-        <!-- РАЗДЕЛ 1: АЛФАВИТ МХЕДРУЛИ                                -->
-        <!-- ========================================================= -->
-        <section id="section-alphabet" class="hidden space-y-5">
-            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06]">
-                <h2 class="text-xl font-bold text-stone-900 tracking-tight">Грузинский алфавит — მხედრული (Мхедрули)</h2>
-                <p class="text-sm text-stone-500 mt-1">В современном алфавите <strong>33 буквы</strong> (5 гласных и 28 согласных). Заглавных букв нет — все слова пишутся строчными.</p>
-            </div>
-
-            <div class="mac-surface bg-white p-6 sm:p-7 rounded-3xl border border-black/[0.06] flex flex-col justify-between">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                    <div onclick="speakCurrentLetter()" title="Нажмите, чтобы прослушать название и звук" class="w-28 h-28 rounded-[24px] bg-gradient-to-br from-cream-100 to-wine-50 border border-black/[0.06] flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:scale-[1.04] active:scale-[0.98] transition group">
-                        <span id="detail-char" class="font-geo text-6xl font-bold text-wine-800 group-hover:scale-110 transition-transform">ა</span>
-                    </div>
-                    <div class="flex-1 w-full space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                <h3 id="detail-name" class="text-2xl font-bold text-stone-900 tracking-tight">Ани (ანი)</h3>
-                                <span id="detail-type" class="text-xs font-semibold px-3 py-1 rounded-full bg-wine-100 text-wine-800">Гласная</span>
-                            </div>
-                            <span id="detail-counter" class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-stone-600">Буква 1 из 33</span>
-                        </div>
-                        <div class="text-base text-stone-700">
-                            Звук: <strong id="detail-sound" class="text-wine-800 text-lg">[а]</strong>
-                            <span class="text-stone-300 mx-2.5">•</span>
-                            Латиница: <span id="detail-latin" class="font-mono font-semibold text-stone-800">a</span>
-                        </div>
-                        <p id="detail-tip" class="text-sm text-stone-600 leading-relaxed min-h-[2.75rem]">
-                            Чистый открытый звук [а].
-                        </p>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-5 border-t border-black/[0.06] flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="flex items-baseline gap-2.5 min-w-0 flex-1">
-                        <span class="text-[11px] uppercase tracking-wider font-bold text-stone-400 shrink-0">Пример:</span>
-                        <span id="detail-ex-geo" class="font-geo text-xl font-bold text-wine-900 shrink-0">არა</span>
-                        <span id="detail-ex-trans" class="text-sm text-stone-500 truncate">[а́ра] — нет</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                        <button onclick="prevLetter()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 active:scale-95 text-stone-700 text-sm font-semibold transition">
-                            ← Назад
-                        </button>
-                        <button onclick="speakCurrentLetter()" class="px-4 py-2.5 rounded-full bg-wine-800 hover:bg-wine-900 active:scale-95 text-white text-sm font-semibold transition flex items-center gap-2 shadow-xs">
-                            <span>🔊</span> Название и звук
-                        </button>
-                        <button onclick="speakExampleWord()" class="px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 active:scale-95 text-wine-900 text-sm font-semibold transition">
-                            Пример
-                        </button>
-                        <button onclick="nextLetter()" class="px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-sm font-semibold transition shadow-xs">
-                            Далее →
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06]">
-                <div id="alphabet-grid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5 sm:gap-3"></div>
-            </div>
-
-            <div class="bg-gradient-to-br from-wine-900 to-wine-800 text-white p-6 sm:p-7 rounded-3xl shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-center md:text-left space-y-2 md:max-w-xs">
-                    <div class="flex items-center justify-center md:justify-start gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-wine-200">Мини-тренажёр букв</span>
-                    </div>
-                    <p class="text-sm text-wine-100/90 leading-relaxed">Проверьте себя после просмотра алфавита: выберите звук для показанной буквы.</p>
-                </div>
-
-                <div class="text-center">
-                    <div id="mini-quiz-char" onclick="speakMiniQuizLetter()" title="Нажмите, чтобы прослушать название и звук буквы" class="font-geo text-6xl font-bold text-white drop-shadow-sm cursor-pointer hover:scale-105 transition inline-block">მ</div>
-                </div>
-
-                <div id="mini-quiz-options" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2.5 w-full md:w-72 shrink-0"></div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- ГЛАВНЫЙ РАЗДЕЛ: ПУТЬ ОБУЧЕНИЯ (A0 → C1)                   -->
-        <!-- ========================================================= -->
-        <section id="section-roadmap" class="space-y-6">
-            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                <div class="lg:col-span-7 space-y-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="roadmap-current-badge" class="px-3 py-1 rounded-full bg-wine-800 text-white text-xs font-bold">Уровень A0 — Новичок</span>
-                        <span class="text-xs font-semibold text-stone-500">Знак ударения <strong>а́ / о́ / е́</strong> отмечен во всех словах</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-stone-900 tracking-tight">Интерактивный курс грузинского языка</h2>
-                    <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden p-0.5">
-                        <div id="roadmap-main-bar" class="h-full bg-gradient-to-r from-wine-800 via-wine-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                    <div class="flex justify-between text-[11px] font-bold text-stone-400">
-                        <span>A0 Алфавит</span>
-                        <span>A1 База</span>
-                        <span>A2 Быт</span>
-                        <span>B1 Общение</span>
-                        <span>B2–C1 Мастер</span>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 bg-cream-50 border border-cream-200 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1 min-w-0">
-                        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 flex items-center gap-1.5">
-                            <span class="inline-block animate-float-slow">⚡</span> Дневная цель
-                        </div>
-                        <div class="text-lg font-extrabold text-stone-900" id="daily-goal-text">0 / 50 XP</div>
-                        <div class="w-full sm:w-44 h-2 bg-cream-200 rounded-full overflow-hidden">
-                            <div id="daily-goal-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <button onclick="startSmartPracticeLesson()" class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-gradient-to-b from-wine-700 to-wine-900 hover:from-wine-800 hover:to-wine-950 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md transition shrink-0 text-center flex items-center justify-center gap-2.5">
-                        <span class="text-xl animate-float-slow">🎯</span>
-                        <div class="text-left leading-tight">
-                            <div>Быстрый</div>
-                            <div>урок</div>
-                        </div>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Памятка про ударение в грузинском -->
-            <div class="mac-surface bg-white p-4 sm:p-5 rounded-3xl border border-amber-500/25 flex items-start gap-3">
-                <span class="text-xl shrink-0">💡</span>
-                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    <strong>Как ставить ударение в грузинском:</strong> оно слабое и почти всегда падает на <strong>первый слог</strong> в двусложных словах (например: <em>п’у́ри, ма́ма, к’а́ци</em>) и на <strong>третий слог с конца</strong> в длинных словах (например: <em>гама́рджоба, нахва́мдис</em>). Во всех карточках и тестах ударная гласная отмечена знаком <strong>́</strong>.
-                </p>
-            </div>
-
-            <div id="roadmap-stages-container" class="max-w-3xl mx-auto space-y-4 pb-8"></div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- РАЗДЕЛ 2: СЛОВАРЬ И КАРТОЧКИ                              -->
-        <!-- ========================================================= -->
-        <section id="section-cards" class="hidden space-y-6">
-            <div id="category-tabs" class="flex flex-wrap gap-2"></div>
-
-            <div class="mac-surface bg-white p-4 sm:p-5 rounded-3xl border border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-stone-600">
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" id="hide-learned-checkbox" checked onchange="reshuffleDeck(false)" class="rounded text-wine-800 focus:ring-wine-700">
-                        <span>Скрывать «Я знаю»</span>
-                    </label>
-                    <button onclick="reshuffleDeck(true)" class="px-3.5 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-800 transition">
-                        🔀 Перемешать
-                    </button>
-                </div>
-            </div>
-
-            <div id="flashcard-area" class="max-w-2xl mx-auto space-y-4">
-                <div class="flex items-center justify-between text-xs font-semibold text-stone-500 px-1">
-                    <span id="card-counter">Карточка 1 из 10</span>
-                    <button id="card-bookmark-btn" onclick="toggleCurrentWordRepeat()" class="px-3 py-1 rounded-full bg-cream-100 hover:bg-cream-200 text-stone-700 transition">
-                        🔖 В повторение
-                    </button>
-                </div>
-
-                <div class="perspective-1000">
-                    <div id="flashcard-inner" onclick="advanceCardReveal()" class="relative w-full min-h-[260px] sm:min-h-[290px] transform-style-3d cursor-pointer select-none">
-                        <div class="backface-hidden absolute inset-0 mac-surface bg-white rounded-3xl border border-black/[0.06] p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-sm">
-                            <span id="card-front-badge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cream-100 text-stone-500">Слово</span>
-
-                            <div class="space-y-3 my-auto py-3">
-                                <div id="card-front-geo" class="font-geo text-3xl sm:text-5xl font-bold text-wine-900">გამარჯობა</div>
-                                <div id="card-front-revealed-box" class="hidden space-y-1.5 pt-2">
-                                    <div id="card-front-trans" class="text-lg sm:text-xl font-bold text-wine-700">[гама́рджоба]</div>
-                                    <div id="card-front-ru" class="text-xl sm:text-2xl font-bold text-stone-900">Здравствуйте / Привет</div>
-                                </div>
-                                <p id="card-tap-hint" class="text-xs text-stone-400 pt-2">Нажмите на карточку, чтобы открыть чтение с ударением и перевод</p>
-                            </div>
-
-                            <button type="button" onclick="event.stopPropagation(); speakCurrentCard();" class="px-5 py-2.5 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-sm font-semibold transition flex items-center gap-2 shadow-xs">
-                                <span>🔊</span> Прослушать
-                            </button>
-                        </div>
-
-                        <div class="backface-hidden rotate-y-180 absolute inset-0 mac-surface bg-cream-50 rounded-3xl border border-black/[0.06] p-6 sm:p-8 flex flex-col items-center justify-between text-center shadow-sm">
-                            <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-wine-100 text-wine-800">Подробно о слове</span>
-                            <div class="space-y-2 my-auto">
-                                <div id="card-back-ru" class="text-2xl font-bold text-stone-900">Здравствуйте</div>
-                                <div id="card-back-geo" class="font-geo text-2xl font-bold text-wine-800">გამარჯობა</div>
-                                <div id="card-back-trans" class="text-sm font-semibold text-stone-500">[гама́рджоба]</div>
-                                <p id="card-back-note" class="text-sm text-stone-600 max-w-md mx-auto pt-2 leading-relaxed">Пояснение</p>
-                            </div>
-                            <span class="text-xs text-stone-400">Нажмите ещё раз, чтобы скрыть подсказки</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-4 gap-2.5 pt-2">
-                    <button onclick="prevCard()" class="py-3 rounded-2xl bg-white hover:bg-cream-100 border border-black/[0.06] text-stone-700 font-bold text-sm transition">
-                        ← Назад
-                    </button>
-                    <button onclick="markCardRepeat()" class="py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 font-bold text-sm transition">
-                        🔄 Повторить
-                    </button>
-                    <button onclick="markCardLearned()" class="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-xs">
-                        ✓ Знаю
-                    </button>
-                    <button onclick="nextCard()" class="py-3 rounded-2xl bg-white hover:bg-cream-100 border border-black/[0.06] text-stone-700 font-bold text-sm transition">
-                        Далее →
-                    </button>
-                </div>
-            </div>
-
-            <div id="empty-deck-box" class="hidden mac-surface bg-white p-8 rounded-3xl border border-black/[0.06] text-center space-y-3 max-w-xl mx-auto">
-                <div class="text-4xl">🎉</div>
-                <h3 class="text-xl font-bold text-stone-900">Все карточки в этой теме освоены!</h3>
-                <p class="text-sm text-stone-500">Вы отметили все слова как изученные. Можете перейти к следующей теме или повторить слова заново.</p>
-                <button onclick="document.getElementById('hide-learned-checkbox').checked = false; reshuffleDeck(true);" class="px-5 py-2.5 rounded-full bg-wine-800 text-white text-sm font-semibold">
-                    Показать все слова темы
-                </button>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- РАЗДЕЛ 3: ТРЕНАЖЕР И МИНИ-ИГРЫ                            -->
-        <!-- ========================================================= -->
-        <section id="section-quiz" class="hidden space-y-6">
-            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-xl font-bold text-stone-900">Свободный тренажёр и мини-игры</h2>
-                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Выбирайте удобный формат тренировки слов, аудирования и сборки букв.</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="setQuizMode('geo-to-ru')" id="qmode-geo-to-ru" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-wine-800 text-white transition">🇬🇪 → 🇷🇺 Перевод</button>
-                    <button onclick="setQuizMode('ru-to-geo')" id="qmode-ru-to-geo" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🇷🇺 → 🇬🇪 Написание</button>
-                    <button onclick="setQuizMode('read')" id="qmode-read" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">📖 Чтение</button>
-                    <button onclick="setQuizMode('listen')" id="qmode-listen" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🎧 На слух</button>
-                    <button onclick="setQuizMode('match')" id="qmode-match" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🔗 Соедини пары</button>
-                    <button onclick="setQuizMode('builder')" id="qmode-builder" class="qmode-btn px-3 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-stone-700 hover:bg-cream-200 transition">🧩 Собери слово</button>
-                </div>
-            </div>
-
-            <div id="quiz-standard-card" class="max-w-2xl mx-auto mac-surface bg-white p-4 sm:p-8 rounded-3xl border border-black/[0.06] space-y-5 sm:space-y-6 w-full overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                    <span id="quiz-mode-label" class="text-wine-800 uppercase tracking-wider leading-tight">Выберите правильный перевод</span>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <span class="text-emerald-600">✓ <span id="quiz-score-correct">0</span></span>
-                        <span class="text-rose-600">✕ <span id="quiz-score-wrong">0</span></span>
-                    </div>
-                </div>
-
-                <div class="text-center space-y-3 py-2 sm:py-3">
-                    <div id="quiz-question-main" class="font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug px-1 break-words">გამარჯობა</div>
-                    <p id="quiz-question-sub" class="text-xs text-stone-500">Нажмите «Озвучить», чтобы прослушать</p>
-                    <button id="quiz-speak-btn" onclick="speakQuizQuestion()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-wine-900 text-xs font-bold inline-flex items-center gap-1.5 transition">
-                        <span>🔊</span> Озвучить
-                    </button>
-                </div>
-
-                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
-
-                <div id="quiz-feedback" class="hidden p-4 rounded-2xl flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <span id="quiz-feedback-icon" class="text-2xl">🎉</span>
-                        <div>
-                            <div id="quiz-feedback-title" class="font-bold text-sm">Правильно!</div>
-                            <div id="quiz-feedback-desc" class="text-xs opacity-90">Пояснение</div>
-                        </div>
-                    </div>
-                    <button onclick="generateQuizQuestion()" class="px-4 py-2 rounded-xl bg-wine-800 text-white text-xs font-bold shrink-0">
-                        Дальше →
-                    </button>
-                </div>
-            </div>
-
-            <div id="quiz-match-card" class="hidden max-w-3xl mx-auto mac-surface bg-white p-6 sm:p-8 rounded-3xl border border-black/[0.06] space-y-5">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-bold text-stone-900">🔗 Соедини пары</h3>
-                        <p class="text-xs text-stone-500">Нажимайте по очереди на грузинское слово слева и его перевод справа.</p>
-                    </div>
-                    <span id="match-progress-badge" class="px-3 py-1 rounded-full bg-cream-100 text-xs font-bold text-wine-900">Найдено: 0 / 5</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 sm:gap-5">
-                    <div id="match-col-geo" class="space-y-2.5"></div>
-                    <div id="match-col-ru" class="space-y-2.5"></div>
-                </div>
-
-                <div id="match-complete-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <div class="font-bold text-emerald-900 text-sm">🎉 Отлично! +25 XP за сборку пар</div>
-                        <div id="match-summary-text" class="text-xs text-emerald-700"></div>
-                    </div>
-                    <button onclick="initMatchGame()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Новый раунд</button>
-                </div>
-            </div>
-
-            <div id="quiz-builder-card" class="hidden max-w-2xl mx-auto mac-surface bg-white p-6 sm:p-8 rounded-3xl border border-black/[0.06] space-y-6 text-center">
-                <div class="space-y-1">
-                    <span class="text-xs font-bold uppercase tracking-wider text-wine-700">🧩 Конструктор слова</span>
-                    <h3 id="builder-target-ru" class="text-2xl font-bold text-stone-900">Вода</h3>
-                    <p id="builder-target-trans" class="text-xs text-stone-500">Произношение: [ц’къ’а́ли]</p>
-                </div>
-
-                <div id="builder-slots" class="flex flex-wrap justify-center gap-2 py-2"></div>
-                <div id="builder-bank" class="flex flex-wrap justify-center gap-2 pt-2"></div>
-
-                <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-                    <button onclick="speakBuilderWord()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-bold text-stone-700">🔊 Озвучить</button>
-                    <button onclick="giveBuilderHint()" class="px-4 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-xs font-bold text-amber-800">💡 Подсказать букву</button>
-                    <button onclick="clearBuilderInput()" class="px-4 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-bold text-stone-700">↺ Очистить</button>
-                </div>
-
-                <div id="builder-feedback" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-left">
-                    <div>
-                        <div class="font-bold text-emerald-900 text-sm">🎉 Слово собрано верно! +15 XP</div>
-                        <div id="builder-feedback-desc" class="text-xs text-emerald-800"></div>
-                    </div>
-                    <button onclick="initBuilderGame()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shrink-0">Следующее слово →</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- РАЗДЕЛ 4: ВИРТУАЛЬНАЯ КЛАВИАТУРА                          -->
-        <!-- ========================================================= -->
-        <section id="section-keyboard" class="hidden space-y-6">
-            <div class="mac-surface bg-white p-5 sm:p-6 rounded-3xl border border-black/[0.06] space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-xl font-bold text-stone-900">Виртуальная клавиатура Мхедрули</h2>
-                        <p class="text-xs sm:text-sm text-stone-500">Набирайте грузинский текст с мгновенной русской транслитерацией и озвучкой.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="insertSampleText('გამარჯობა, მე მქვია...')" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-stone-700">Пример 1</button>
-                        <button onclick="insertSampleText('დიდი მადლობა, ძალიან გემრიელია!')" class="px-3 py-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-stone-700">Пример 2</button>
-                    </div>
-                </div>
-
-                <textarea id="geo-textarea" rows="3" oninput="updateTransliteration()" placeholder="Нажмите на кнопки клавиатуры ниже или вставьте грузинский текст..." class="w-full p-4 rounded-2xl bg-cream-50 border border-cream-300 font-geo text-2xl text-wine-950 focus:outline-none focus:ring-2 focus:ring-wine-700"></textarea>
-
-                <div class="p-3.5 rounded-2xl bg-cream-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="text-sm">
-                        <span class="text-xs font-bold uppercase text-stone-400 mr-2">Транскрипция:</span>
-                        <span id="live-translit" class="font-semibold text-stone-800">...</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2 shrink-0">
-                        <button onclick="speakKeyboardText()" class="px-4 py-2 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold transition">🔊 Озвучить</button>
-                        <button onclick="copyKeyboardText()" class="px-4 py-2 rounded-full bg-white hover:bg-cream-50 border border-cream-300 text-stone-700 text-xs font-bold transition">📋 Копировать</button>
-                        <button onclick="clearKeyboardText()" class="px-4 py-2 rounded-full bg-white hover:bg-rose-50 border border-cream-300 text-rose-700 text-xs font-bold transition">Очистить</button>
-                    </div>
-                </div>
-
-                <div id="virtual-keys-container" class="space-y-1.5 pt-2"></div>
-            </div>
-        </section>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <button class="brand" type="button" data-nav="path" aria-label="На главную">
+        <span class="brand-mark" lang="ka">ქ</span>
+        <span><strong>ქართული</strong><small>Грузинский язык</small></span>
+      </button>
+      <nav class="nav" id="desktop-nav" aria-label="Разделы"></nav>
+      <p class="side-note">Учитесь в своём темпе.<br>Занятия доступны без регистрации.</p>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <span class="top-title" id="top-title">Учебный путь</span>
+        <div class="top-actions"><button type="button" class="icon-btn" data-action="theme" id="theme-button" aria-label="Переключить тему"></button></div>
+      </header>
+      <div class="content" id="content"></div>
     </main>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Разделы"></nav>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </div>
+  <script>
+    const COURSE = {"stages":[{"title":"Первые шаги","units":[{"title":"Знакомство","words":[{"g":"გამარჯობათ","r":"Здравствуйте (вежливо)"},{"g":"დილა მშვიდობისა","r":"Доброе утро"},{"g":"საღამო მშვიდობისა","r":"Добрый вечер"},{"g":"ღამე მშვიდობისა","r":"Спокойной ночи"},{"g":"რა გქვია?","r":"Как тебя зовут?"},{"g":"რა გქვიათ?","r":"Как вас зовут?"},{"g":"მე მქვია","r":"Меня зовут"},{"g":"საიდან ხარ?","r":"Откуда ты?"},{"g":"მე საქართველოდან ვარ","r":"Я из Грузии"},{"g":"სასიამოვნოა თქვენი გაცნობა","r":"Приятно с вами познакомиться"},{"g":"როგორ ხართ?","r":"Как вы поживаете?"},{"g":"კარგად ვარ, მადლობა","r":"Хорошо, спасибо"},{"g":"გამარჯობა","r":"Здравствуйте / Привет"},{"g":"გაგიმარჯოს","r":"Здравствуй (в ответ)"},{"g":"მადლობა","r":"Спасибо"},{"g":"არაფრის","r":"Не за что / Пожалуйста"},{"g":"ბოდიში","r":"Извините / Простите"},{"g":"როგორ ხარ?","r":"Как дела? (Как ты?)"},{"g":"კარგად","r":"Хорошо"},{"g":"ნახვამდის","r":"До свидания"},{"g":"დიახ / კი","r":"Да"},{"g":"არა","r":"Нет"}],"scene":{"prompt":"Вы знакомитесь с человеком на вы. Как спросить его имя?","g":"რა გქვიათ?","r":"Как вас зовут?"}},{"title":"Вежливые просьбы","words":[{"g":"გთხოვთ","r":"Пожалуйста (при просьбе)"},{"g":"ბოდიშს გიხდით","r":"Прошу прощения"},{"g":"შეიძლება შემოვიდე?","r":"Можно войти?"},{"g":"გაიმეორეთ, გთხოვთ","r":"Повторите, пожалуйста"},{"g":"ნელა ილაპარაკეთ","r":"Говорите медленнее"},{"g":"არ მესმის","r":"Я не понимаю"},{"g":"არ ვიცი","r":"Я не знаю"},{"g":"დიდი მადლობა","r":"Большое спасибо"},{"g":"არ ინერვიულოთ","r":"Не волнуйтесь"},{"g":"რა თქმა უნდა","r":"Конечно"},{"g":"კარგად იყავით","r":"Всего доброго"},{"g":"წარმატებებს გისურვებთ","r":"Желаю вам успеха"}],"scene":{"prompt":"Вы не расслышали собеседника. О чём попросить?","g":"გაიმეორეთ, გთხოვთ","r":"Повторите, пожалуйста"}},{"title":"Люди и семья","words":[{"g":"ოჯახი","r":"Семья"},{"g":"დედა","r":"Мама"},{"g":"მამა","r":"Папа"},{"g":"და","r":"Сестра"},{"g":"ძმა","r":"Брат"},{"g":"მეგობარი","r":"Друг"},{"g":"შვილი","r":"Ребёнок (сын или дочь)"},{"g":"ბებია","r":"Бабушка"},{"g":"ბაბუა","r":"Дедушка"},{"g":"ეს ჩემი მეგობარია","r":"Это мой друг"},{"g":"რამდენი წლის ხარ?","r":"Сколько тебе лет?"},{"g":"ჩემი ოჯახი დიდია","r":"У меня большая семья"}],"scene":{"prompt":"Вы показываете фотографию друга. Что сказать?","g":"ეს ჩემი მეგობარია","r":"Это мой друг"}},{"title":"Дни и месяцы","words":[{"g":"ორშაბათი","r":"Понедельник"},{"g":"სამშაბათი","r":"Вторник"},{"g":"ოთხშაბათი","r":"Среда"},{"g":"ხუთშაბათი","r":"Четверг"},{"g":"პარასკევი","r":"Пятница"},{"g":"შაბათი","r":"Суббота"},{"g":"კვირა","r":"Воскресенье / неделя"},{"g":"იანვარი","r":"Январь"},{"g":"თებერვალი","r":"Февраль"},{"g":"მარტი","r":"Март"},{"g":"აპრილი","r":"Апрель"},{"g":"მაისი","r":"Май"},{"g":"ივნისი","r":"Июнь"},{"g":"ივლისი","r":"Июль"},{"g":"აგვისტო","r":"Август"},{"g":"სექტემბერი","r":"Сентябрь"},{"g":"ოქტომბერი","r":"Октябрь"},{"g":"ნოემბერი","r":"Ноябрь"},{"g":"დეკემბერი","r":"Декабрь"}],"scene":{"prompt":"Вы договариваетесь о дате. Как сказать «понедельник»?","g":"ორშაბათი","r":"Понедельник"}},{"title":"Числа и время","words":[{"g":"ექვსი","r":"Шесть"},{"g":"შვიდი","r":"Семь"},{"g":"რვა","r":"Восемь"},{"g":"ცხრა","r":"Девять"},{"g":"თხუთმეტი","r":"Пятнадцать"},{"g":"ოცდაათი","r":"Тридцать"},{"g":"ორმოცი","r":"Сорок"},{"g":"ორმოცდაათი","r":"Пятьдесят"},{"g":"გუშინ","r":"Вчера"},{"g":"ზეგ","r":"Послезавтра"},{"g":"რომელი საათია?","r":"Который час?"},{"g":"სამი საათია","r":"Сейчас три часа"},{"g":"ერთი","r":"Один (1)"},{"g":"ორი","r":"Два (2)"},{"g":"სამი","r":"Три (3)"},{"g":"ოთხი","r":"Четыре (4)"},{"g":"ხუთი","r":"Пять (5)"},{"g":"ათი","r":"Десять (10)"},{"g":"ოცი","r":"Двадцать (20)"},{"g":"ასი","r":"Сто (100)"},{"g":"დღეს","r":"Сегодня"},{"g":"ხვალ","r":"Завтра"}],"scene":{"prompt":"Вы хотите узнать время. Что спросить?","g":"რომელი საათია?","r":"Который час?"}},{"title":"Цвета и признаки","words":[{"g":"თეთრი","r":"Белый"},{"g":"შავი","r":"Чёрный"},{"g":"წითელი","r":"Красный"},{"g":"ლურჯი","r":"Синий"},{"g":"მწვანე","r":"Зелёный"},{"g":"ყვითელი","r":"Жёлтый"},{"g":"ნარინჯისფერი","r":"Оранжевый"},{"g":"ვარდისფერი","r":"Розовый"},{"g":"ყავისფერი","r":"Коричневый"},{"g":"ნაცრისფერი","r":"Серый"},{"g":"ღია ფერი","r":"Светлый цвет"},{"g":"მუქი ფერი","r":"Тёмный цвет"},{"g":"რომელი ფერი მოგწონს?","r":"Какой цвет тебе нравится?"}],"scene":{"prompt":"Вам нравится зелёный цвет. Как назвать его?","g":"მწვანე","r":"Зелёный"}},{"title":"Родственники","words":[{"g":"მშობლები","r":"Родители"},{"g":"შვილიშვილი","r":"Внук или внучка"},{"g":"ბიძა","r":"Дядя"},{"g":"დეიდა","r":"Тётя по матери"},{"g":"მამიდა","r":"Тётя по отцу"},{"g":"ბიძაშვილი","r":"Двоюродный брат или сестра"},{"g":"ქმარი","r":"Муж"},{"g":"ცოლი","r":"Жена"},{"g":"შვილები","r":"Дети"},{"g":"ნათესავი","r":"Родственник"},{"g":"ჩემი და ექიმია","r":"Моя сестра врач"},{"g":"ჩემი ძმა სტუდენტია","r":"Мой брат студент"},{"g":"ოჯახთან ერთად","r":"Вместе с семьёй"}],"scene":{"prompt":"Вы говорите о родителях. Как назвать их?","g":"მშობლები","r":"Родители"}},{"title":"Дом и вещи","words":[{"g":"ოთახი","r":"Комната"},{"g":"სამზარეულო","r":"Кухня"},{"g":"საძინებელი","r":"Спальня"},{"g":"კარი","r":"Дверь"},{"g":"ფანჯარა","r":"Окно"},{"g":"მაგიდა","r":"Стол"},{"g":"სკამი","r":"Стул"},{"g":"გასაღები","r":"Ключ"},{"g":"შუქი","r":"Свет"},{"g":"წიგნი","r":"Книга"},{"g":"სად არის გასაღები?","r":"Где ключ?"},{"g":"ფანჯარა გააღე","r":"Открой окно"}],"scene":{"prompt":"Вы ищете ключ дома. Как спросить?","g":"სად არის გასაღები?","r":"Где ключ?"}}]},{"title":"Каждый день","units":[{"title":"Продукты","words":[{"g":"ვაშლი","r":"Яблоко"},{"g":"ბანანი","r":"Банан"},{"g":"ყურძენი","r":"Виноград"},{"g":"პომიდორი","r":"Помидор"},{"g":"კარტოფილი","r":"Картофель"},{"g":"ხახვი","r":"Лук"},{"g":"კვერცხი","r":"Яйцо"},{"g":"რძე","r":"Молоко"},{"g":"ხორცი","r":"Мясо"},{"g":"თევზი","r":"Рыба"},{"g":"ბრინჯი","r":"Рис"},{"g":"მარილი","r":"Соль"},{"g":"წყალი","r":"Вода"},{"g":"ღვინო","r":"Вино"},{"g":"პური","r":"Хлеб"},{"g":"ყველი","r":"Сыр"},{"g":"ყავა","r":"Кофе"},{"g":"ჩაი","r":"Чай"},{"g":"ხინკალი","r":"Хинкали"},{"g":"გემრიელია","r":"Вкусно!"},{"g":"გაუმარჯოს!","r":"За здоровье! / Ура! (тост)"},{"g":"ანგარიში, თუ შეიძლება","r":"Счёт, пожалуйста"}],"scene":{"prompt":"Вам нужно назвать рыбу в меню. Какое слово выбрать?","g":"თევზი","r":"Рыба"}},{"title":"В кафе и ресторане","words":[{"g":"მენიუ","r":"Меню"},{"g":"ჩანგალი","r":"Вилка"},{"g":"დანა","r":"Нож"},{"g":"კოვზი","r":"Ложка"},{"g":"თეფში","r":"Тарелка"},{"g":"ჭიქა","r":"Стакан или чашка"},{"g":"ერთი ყავა, თუ შეიძლება","r":"Один кофе, пожалуйста"},{"g":"წყალი მომიტანეთ, გთხოვთ","r":"Принесите воды, пожалуйста"},{"g":"რას გვირჩევთ?","r":"Что вы порекомендуете?"},{"g":"ძალიან გემრიელია","r":"Очень вкусно"},{"g":"კიდევ პური, თუ შეიძლება","r":"Ещё хлеба, пожалуйста"},{"g":"ანგარიში მომიტანეთ","r":"Принесите счёт"}],"scene":{"prompt":"Вы закончили обед и хотите расплатиться. Что попросить?","g":"ანგარიში მომიტანეთ","r":"Принесите счёт"}},{"title":"Готовим еду","words":[{"g":"ვჭრი ბოსტნეულს","r":"Я режу овощи"},{"g":"ვადუღებ წყალს","r":"Я кипячу воду"},{"g":"ვაცხობ პურს","r":"Я пеку хлеб"},{"g":"ვხარშავ ბრინჯს","r":"Я варю рис"},{"g":"ვწვავ კარტოფილს","r":"Я жарю картофель"},{"g":"ზეთი","r":"Масло растительное"},{"g":"კარაქი","r":"Сливочное масло"},{"g":"ფქვილი","r":"Мука"},{"g":"შაქარი","r":"Сахар"},{"g":"წიწაკა","r":"Перец"},{"g":"სოუსი","r":"Соус"},{"g":"რეცეპტი","r":"Рецепт"},{"g":"მარილი დაამატე","r":"Добавь соль"}],"scene":{"prompt":"Вы кипятите воду. Как сказать об этом?","g":"ვადუღებ წყალს","r":"Я кипячу воду"}},{"title":"Питание и предпочтения","words":[{"g":"ხორცის გარეშე","r":"Без мяса"},{"g":"შაქრის გარეშე","r":"Без сахара"},{"g":"რძის გარეშე","r":"Без молока"},{"g":"ცხარეა?","r":"Это острое?"},{"g":"ვეგეტარიანული კერძი გაქვთ?","r":"Есть вегетарианское блюдо?"},{"g":"თხილზე ალერგია მაქვს","r":"У меня аллергия на орехи"},{"g":"ცოტა მარილი","r":"Немного соли"},{"g":"ცივი წყალი","r":"Холодная вода"},{"g":"ცხელი ჩაი","r":"Горячий чай"},{"g":"ჯერ არ ვიცი","r":"Пока не знаю"},{"g":"იგივე მინდა","r":"Я хочу то же самое"},{"g":"ცალკე ანგარიში, გთხოვთ","r":"Отдельный счёт, пожалуйста"}],"scene":{"prompt":"Вы хотите узнать, есть ли вегетарианское блюдо. Что спросить?","g":"ვეგეტარიანული კერძი გაქვთ?","r":"Есть вегетарианское блюдо?"}},{"title":"Магазин и покупки","words":[{"g":"ფასი","r":"Цена"},{"g":"ფული","r":"Деньги"},{"g":"ნაღდი ფული","r":"Наличные"},{"g":"ბარათი","r":"Карта"},{"g":"ქვითარი","r":"Чек"},{"g":"ბაზარი","r":"Рынок"},{"g":"იაფი","r":"Дешёвый"},{"g":"ძვირი","r":"Дорогой"},{"g":"რა ღირს ეს?","r":"Сколько это стоит?"},{"g":"ბარათით გადავიხდი","r":"Я заплачу картой"},{"g":"სხვა ზომა გაქვთ?","r":"Есть другой размер?"},{"g":"ეს მინდა","r":"Я хочу это"}],"scene":{"prompt":"Вы хотите оплатить покупку картой. Что сказать?","g":"ბარათით გადავიხდი","r":"Я заплачу картой"}},{"title":"Одежда","words":[{"g":"პერანგი","r":"Рубашка"},{"g":"შარვალი","r":"Брюки"},{"g":"კაბა","r":"Платье"},{"g":"ქვედაბოლო","r":"Юбка"},{"g":"ქურთუკი","r":"Куртка"},{"g":"პალტო","r":"Пальто"},{"g":"ფეხსაცმელი","r":"Обувь"},{"g":"წინდები","r":"Носки"},{"g":"ქუდი","r":"Шапка"},{"g":"ხელთათმანი","r":"Перчатка"},{"g":"ჩანთა","r":"Сумка"},{"g":"ზომა","r":"Размер"},{"g":"ეს კაბა მომწონს","r":"Мне нравится это платье"},{"g":"სად არის გასახდელი?","r":"Где примерочная?"}],"scene":{"prompt":"В магазине вы ищете примерочную. Что спросить?","g":"სად არის გასახდელი?","r":"Где примерочная?"}},{"title":"Оплата и покупки","words":[{"g":"სალარო","r":"Касса"},{"g":"ფასდაკლება","r":"Скидка"},{"g":"ქულები","r":"Баллы"},{"g":"ყიდვა","r":"Покупка"},{"g":"გაცვლა","r":"Обмен"},{"g":"დაბრუნება","r":"Возврат"},{"g":"ბარათით შეიძლება?","r":"Можно картой?"},{"g":"ხურდა არ მაქვს","r":"У меня нет сдачи"},{"g":"სხვა ფერი გაქვთ?","r":"Есть другой цвет?"},{"g":"ეს ძალიან ძვირია","r":"Это очень дорого"},{"g":"ვიყიდი","r":"Я куплю"},{"g":"ქვითარი მჭირდება","r":"Мне нужен чек"}],"scene":{"prompt":"Вы хотите узнать, можно ли оплатить картой. Что спросить?","g":"ბარათით შეიძლება?","r":"Можно картой?"}},{"title":"Домашние дела","words":[{"g":"ვაწესრიგებ ოთახს","r":"Я убираю комнату"},{"g":"ვხეხავ იატაკს","r":"Я мою пол"},{"g":"ჭურჭელს ვრეცხავ","r":"Я мою посуду"},{"g":"ტანსაცმელს ვრეცხავ","r":"Я стираю одежду"},{"g":"სარეცხი მანქანა","r":"Стиральная машина"},{"g":"მაცივარი","r":"Холодильник"},{"g":"ღუმელი","r":"Духовка"},{"g":"სარეცხი","r":"Стирка / бельё"},{"g":"ნაგავი","r":"Мусор"},{"g":"შუქი გამორთე","r":"Выключи свет"},{"g":"კარი ჩაკეტე","r":"Закрой дверь на замок"},{"g":"სახლში ვარ","r":"Я дома"}],"scene":{"prompt":"Вы моете посуду. Что сказать?","g":"ჭურჭელს ვრეცხავ","r":"Я мою посуду"}},{"title":"Повседневные действия","words":[{"g":"ვიღვიძებ","r":"Я просыпаюсь"},{"g":"ვდგები","r":"Я встаю"},{"g":"ვიბან","r":"Я умываюсь"},{"g":"ვჭამ","r":"Я ем"},{"g":"ვსვამ","r":"Я пью"},{"g":"ვმუშაობ","r":"Я работаю"},{"g":"ვსწავლობ","r":"Я учусь"},{"g":"ვკითხულობ","r":"Я читаю"},{"g":"ვწერ","r":"Я пишу"},{"g":"ვისვენებ","r":"Я отдыхаю"},{"g":"ვიძინებ","r":"Я засыпаю"},{"g":"სახლში მივდივარ","r":"Я иду домой"},{"g":"მინდა","r":"Я хочу"},{"g":"მიყვარს","r":"Я люблю / Мне нравится"},{"g":"ვიცი","r":"Я знаю"},{"g":"მესმის","r":"Я понимаю / Я слышу"},{"g":"ვარ","r":"Я есть (являюсь)"},{"g":"მაქვს","r":"У меня есть (о предметах)"},{"g":"შეიძლება","r":"Можно / Возможно"},{"g":"მივდივარ","r":"Я иду / Я еду (туда)"}],"scene":{"prompt":"Вы хотите сказать, что идёте домой. Как сказать?","g":"სახლში მივდივარ","r":"Я иду домой"}}]},{"title":"В городе и в пути","units":[{"title":"Ориентирование в городе","words":[{"g":"მოედანი","r":"Площадь"},{"g":"ხიდი","r":"Мост"},{"g":"პარკი","r":"Парк"},{"g":"მუზეუმი","r":"Музей"},{"g":"აფთიაქი","r":"Аптека"},{"g":"ბანკი","r":"Банк"},{"g":"სასტუმრო","r":"Гостиница"},{"g":"პირდაპირ","r":"Прямо"},{"g":"მარცხნივ","r":"Налево"},{"g":"მარჯვნივ","r":"Направо"},{"g":"აქვეა","r":"Это здесь рядом"},{"g":"როგორ მივიდე მეტრომდე?","r":"Как пройти до метро?"},{"g":"ქალაქი","r":"Город"},{"g":"ქუჩა","r":"Улица"},{"g":"სახლი","r":"Дом"},{"g":"მაღაზია","r":"Магазин"},{"g":"სად არის...?","r":"Где находится...?"},{"g":"რა ღირს?","r":"Сколько стоит?"}],"scene":{"prompt":"Вы спрашиваете дорогу до метро. Что сказать?","g":"როგორ მივიდე მეტრომდე?","r":"Как пройти до метро?"}},{"title":"Транспорт","words":[{"g":"ავტობუსი","r":"Автобус"},{"g":"მეტრო","r":"Метро"},{"g":"მატარებელი","r":"Поезд"},{"g":"ტაქსი","r":"Такси"},{"g":"ველოსიპედი","r":"Велосипед"},{"g":"ბილეთი","r":"Билет"},{"g":"გაჩერება","r":"Остановка"},{"g":"სადგური","r":"Станция"},{"g":"ერთი ბილეთი მინდა","r":"Мне нужен один билет"},{"g":"სად არის გაჩერება?","r":"Где остановка?"},{"g":"რომელი ავტობუსი მიდის ცენტრში?","r":"Какой автобус идёт в центр?"},{"g":"აქ გააჩერეთ, გთხოვთ","r":"Остановите здесь, пожалуйста"}],"scene":{"prompt":"Вам нужен один билет. Как сказать?","g":"ერთი ბილეთი მინდა","r":"Мне нужен один билет"}},{"title":"Общественный транспорт","words":[{"g":"მარშრუტი","r":"Маршрут"},{"g":"გადასაჯდომი ადგილი","r":"Место для пересадки"},{"g":"ბოლო გაჩერება","r":"Последняя остановка"},{"g":"გადასვლა","r":"Пересадка"},{"g":"შემდეგი გაჩერება","r":"Следующая остановка"},{"g":"ავტობუსის ბილეთი","r":"Автобусный билет"},{"g":"მეტროთი მივდივარ","r":"Я еду на метро"},{"g":"აქ უნდა ჩამოვიდე","r":"Мне нужно выйти здесь"},{"g":"რამდენი გაჩერებაა?","r":"Сколько остановок?"},{"g":"ამ ადგილას ვინმე ზის?","r":"Здесь кто-нибудь сидит?"},{"g":"ადგილი თავისუფალია","r":"Место свободно"},{"g":"გთხოვთ, გამატარეთ","r":"Пропустите, пожалуйста"}],"scene":{"prompt":"Вам нужно выйти на этой остановке. Что сказать?","g":"აქ უნდა ჩამოვიდე","r":"Мне нужно выйти здесь"}},{"title":"За рулём","words":[{"g":"მანქანა","r":"Машина"},{"g":"გზა","r":"Дорога"},{"g":"საწვავი","r":"Топливо"},{"g":"ბენზინგასამართი სადგური","r":"Заправка"},{"g":"სადგომი","r":"Стоянка"},{"g":"მარჯვენა მხარეს","r":"Справа"},{"g":"მარცხენა მხარეს","r":"Слева"},{"g":"გზაჯვარედინი","r":"Перекрёсток"},{"g":"შუქნიშანი","r":"Светофор"},{"g":"მანქანა გავაჩერე","r":"Я припарковал машину"},{"g":"გზა დაკეტილია","r":"Дорога закрыта"},{"g":"რამდენი კილომეტრია?","r":"Сколько километров?"}],"scene":{"prompt":"Вы видите закрытую дорогу. Что сказать?","g":"გზა დაკეტილია","r":"Дорога закрыта"}},{"title":"В аэропорту","words":[{"g":"რეისი","r":"Рейс"},{"g":"ჩასხდომა","r":"Посадка"},{"g":"ჩასხდომის ბარათი","r":"Посадочный талон"},{"g":"გასასვლელი","r":"Выход"},{"g":"ბარგის მიღება","r":"Получение багажа"},{"g":"დაგვიანება","r":"Задержка"},{"g":"რეისი გადაიდო","r":"Рейс перенесли"},{"g":"ჩემი რეისი","r":"Мой рейс"},{"g":"სად არის გასასვლელი?","r":"Где выход?"},{"g":"ბარგი დავკარგე","r":"Я потерял багаж"},{"g":"როდის იწყება ჩასხდომა?","r":"Когда начинается посадка?"},{"g":"ფანჯარასთან ადგილი მინდა","r":"Мне нужно место у окна"}],"scene":{"prompt":"Вы хотите узнать, когда начинается посадка. Что спросить?","g":"როდის იწყება ჩასხდომა?","r":"Когда начинается посадка?"}},{"title":"Поездка","words":[{"g":"მოგზაურობა","r":"Путешествие"},{"g":"პასპორტი","r":"Паспорт"},{"g":"აეროპორტი","r":"Аэропорт"},{"g":"თვითმფრინავი","r":"Самолёт"},{"g":"ბარგი","r":"Багаж"},{"g":"ჩემოდანი","r":"Чемодан"},{"g":"გამგზავრება","r":"Отправление"},{"g":"ჩამოსვლა","r":"Прибытие"},{"g":"როდის გადის მატარებელი?","r":"Когда отправляется поезд?"},{"g":"ორმხრივი ბილეთი მინდა","r":"Мне нужен билет туда и обратно"},{"g":"სად ვიყიდო ბილეთი?","r":"Где купить билет?"},{"g":"დავიკარგე","r":"Я заблудился"}],"scene":{"prompt":"Вы заблудились в поездке. Что сказать?","g":"დავიკარგე","r":"Я заблудился"}},{"title":"В гостинице","words":[{"g":"ჯავშანი","r":"Бронирование"},{"g":"მიღება","r":"Приёмная стойка"},{"g":"ნომერი","r":"Номер (в гостинице)"},{"g":"ერთადგილიანი ნომერი","r":"Одноместный номер"},{"g":"ორადგილიანი ნომერი","r":"Двухместный номер"},{"g":"საუზმე","r":"Завтрак"},{"g":"ლიფტი","r":"Лифт"},{"g":"ჯავშანი მაქვს","r":"У меня есть бронь"},{"g":"რამდენი ღირს ერთი ღამე?","r":"Сколько стоит одна ночь?"},{"g":"ინტერნეტი გაქვთ?","r":"У вас есть интернет?"},{"g":"რომელ საათზეა საუზმე?","r":"Во сколько завтрак?"},{"g":"გასაღები დამავიწყდა","r":"Я забыл ключ"}],"scene":{"prompt":"Вы приехали в гостиницу с бронью. Что сказать?","g":"ჯავშანი მაქვს","r":"У меня есть бронь"}},{"title":"Гостиничные вопросы","words":[{"g":"ღამე","r":"Ночь"},{"g":"სუფთა","r":"Чистый"},{"g":"ჭუჭყიანი","r":"Грязный"},{"g":"პირსახოცი","r":"Полотенце"},{"g":"საბანი","r":"Одеяло"},{"g":"ბალიში","r":"Подушка"},{"g":"ცხელი წყალი არ არის","r":"Нет горячей воды"},{"g":"სხვა ნომერი გაქვთ?","r":"Есть другой номер?"},{"g":"ოთახის შეცვლა მინდა","r":"Я хочу сменить номер"},{"g":"როდის უნდა გავიდე?","r":"Когда нужно выехать?"},{"g":"ბარგის დატოვება შეიძლება?","r":"Можно оставить багаж?"},{"g":"გმადლობთ მომსახურებისთვის","r":"Спасибо за обслуживание"}],"scene":{"prompt":"В гостинице нет горячей воды. Что сказать?","g":"ცხელი წყალი არ არის","r":"Нет горячей воды"}},{"title":"Срочная помощь","words":[{"g":"დახმარება მჭირდება","r":"Мне нужна помощь"},{"g":"სასწრაფო დახმარება გამოიძახეთ","r":"Вызовите скорую помощь"},{"g":"პოლიცია გამოიძახეთ","r":"Вызовите полицию"},{"g":"სად ვარ?","r":"Где я нахожусь?"},{"g":"ტელეფონი დავკარგე","r":"Я потерял телефон"},{"g":"საფულე დავკარგე","r":"Я потерял кошелёк"},{"g":"მისამართი","r":"Адрес"},{"g":"სასწრაფოდ","r":"Срочно"},{"g":"საშიშია","r":"Это опасно"},{"g":"აქ დარჩით","r":"Оставайтесь здесь"},{"g":"მე კარგად ვარ","r":"Со мной всё хорошо"},{"g":"შეგიძლიათ დამეხმაროთ?","r":"Можете мне помочь?"}],"scene":{"prompt":"Вам нужна помощь. Что сказать?","g":"დახმარება მჭირდება","r":"Мне нужна помощь"}},{"title":"Здоровье","words":[{"g":"ექიმი","r":"Врач"},{"g":"საავადმყოფო","r":"Больница"},{"g":"წამალი","r":"Лекарство"},{"g":"თავი","r":"Голова"},{"g":"ხელი","r":"Рука"},{"g":"ფეხი","r":"Нога"},{"g":"ტკივილი","r":"Боль"},{"g":"თავი მტკივა","r":"У меня болит голова"},{"g":"ცუდად ვარ","r":"Я плохо себя чувствую"},{"g":"ექიმი მჭირდება","r":"Мне нужен врач"},{"g":"სად არის უახლოესი აფთიაქი?","r":"Где ближайшая аптека?"}],"scene":{"prompt":"Вы плохо себя чувствуете и нужен врач. Что сказать?","g":"ექიმი მჭირდება","r":"Мне нужен врач"}},{"title":"Тело и самочувствие","words":[{"g":"თვალი","r":"Глаз"},{"g":"ყური","r":"Ухо"},{"g":"ცხვირი","r":"Нос"},{"g":"პირი","r":"Рот"},{"g":"კბილი","r":"Зуб"},{"g":"ყელი","r":"Горло"},{"g":"ზურგი","r":"Спина"},{"g":"მუცელი","r":"Живот"},{"g":"მუხლი","r":"Колено"},{"g":"თითი","r":"Палец"},{"g":"გული","r":"Сердце"},{"g":"სიცხე მაქვს","r":"У меня температура"},{"g":"ყელი მტკივა","r":"У меня болит горло"},{"g":"უკეთ ვარ","r":"Мне лучше"}],"scene":{"prompt":"У вас болит горло. Что сказать?","g":"ყელი მტკივა","r":"У меня болит горло"}},{"title":"У врача","words":[{"g":"ვიზიტი","r":"Приём"},{"g":"სიმპტომი","r":"Симптом"},{"g":"ხველა","r":"Кашель"},{"g":"გაციება","r":"Простуда"},{"g":"რეცეპტი წამალზე","r":"Рецепт на лекарство"},{"g":"რამდენი დღეა?","r":"Сколько дней?"},{"g":"სამი დღეა მტკივა","r":"У меня болит уже три дня"},{"g":"აქ მტკივა","r":"У меня болит здесь"},{"g":"დილით უფრო მტკივა","r":"Утром болит сильнее"},{"g":"ეს წამალი როგორ მივიღო?","r":"Как принимать это лекарство?"},{"g":"ექიმთან ჩაწერა მინდა","r":"Я хочу записаться к врачу"},{"g":"როდის მოვიდე?","r":"Когда прийти?"}],"scene":{"prompt":"Вы хотите записаться к врачу. Что сказать?","g":"ექიმთან ჩაწერა მინდა","r":"Я хочу записаться к врачу"}}]},{"title":"Общение и учёба","units":[{"title":"Глаголы в разговоре","words":[{"g":"ვხედავ","r":"Я вижу"},{"g":"ვუსმენ","r":"Я слушаю"},{"g":"ვლაპარაკობ","r":"Я говорю"},{"g":"ვეძებ","r":"Я ищу"},{"g":"ველოდები","r":"Я жду"},{"g":"ვყიდულობ","r":"Я покупаю"},{"g":"ვაძლევ","r":"Я даю"},{"g":"ვიღებ","r":"Я беру"},{"g":"ვხსნი","r":"Я открываю"},{"g":"ვკეტავ","r":"Я закрываю"},{"g":"ვიხდი","r":"Я плачу"}],"scene":{"prompt":"Вы ищете ключи. Как сказать «я ищу»?","g":"ვეძებ","r":"Я ищу"}},{"title":"Учёба","words":[{"g":"სკოლა","r":"Школа"},{"g":"უნივერსიტეტი","r":"Университет"},{"g":"მასწავლებელი","r":"Учитель"},{"g":"მოსწავლე","r":"Ученик"},{"g":"სტუდენტი","r":"Студент"},{"g":"გაკვეთილი","r":"Урок"},{"g":"დავალება","r":"Задание"},{"g":"გამოცდა","r":"Экзамен"},{"g":"კითხვა","r":"Вопрос"},{"g":"პასუხი","r":"Ответ"},{"g":"ეს არ მესმის","r":"Я этого не понимаю"},{"g":"შეგიძლიათ ახსნათ?","r":"Можете объяснить?"}],"scene":{"prompt":"Вы не понимаете материал на занятии. Что сказать?","g":"ეს არ მესმის","r":"Я этого не понимаю"}},{"title":"На занятиях","words":[{"g":"ლექსიკონი","r":"Словарь"},{"g":"წინადადება","r":"Предложение"},{"g":"ასო","r":"Буква"},{"g":"ბგერა","r":"Звук"},{"g":"თარგმანი","r":"Перевод"},{"g":"გამოთქმა","r":"Произношение"},{"g":"როგორ იწერება?","r":"Как это пишется?"},{"g":"რას ნიშნავს?","r":"Что это значит?"},{"g":"მაგალითი მომეცით","r":"Приведите пример"},{"g":"შეცდომა დავუშვი","r":"Я допустил ошибку"},{"g":"კიდევ ერთხელ","r":"Ещё раз"},{"g":"ახლა გავიგე","r":"Теперь я понял"}],"scene":{"prompt":"Вы хотите узнать значение слова. Что спросить?","g":"რას ნიშნავს?","r":"Что это значит?"}},{"title":"Работа и встречи","words":[{"g":"სამსახური","r":"Работа"},{"g":"თანამშრომელი","r":"Коллега"},{"g":"შეხვედრა","r":"Встреча"},{"g":"ოფისი","r":"Офис"},{"g":"პროექტი","r":"Проект"},{"g":"გეგმა","r":"План"},{"g":"განრიგი","r":"Расписание"},{"g":"წერილი","r":"Письмо"},{"g":"შეხვედრაზე მივდივარ","r":"Я иду на встречу"},{"g":"დღეს დაკავებული ვარ","r":"Сегодня я занят"},{"g":"წერილს გამოგიგზავნით","r":"Я отправлю вам письмо"},{"g":"მოდით ხვალ შევხვდეთ","r":"Давайте встретимся завтра"},{"g":"საინტერესო","r":"Интересный"},{"g":"გადაწყვეტილება","r":"Решение"},{"g":"გამოცდილება","r":"Опыт"},{"g":"ურთიერთობა","r":"Отношения / Общение"},{"g":"წარმატება","r":"Успех / Удача"}],"scene":{"prompt":"Вы предлагаете встретиться завтра. Что сказать?","g":"მოდით ხვალ შევხვდეთ","r":"Давайте встретимся завтра"}},{"title":"Рабочая переписка","words":[{"g":"ელფოსტა","r":"Электронная почта"},{"g":"წერილი მივიღე","r":"Я получил письмо"},{"g":"ფაილი მიმაგრებულია","r":"Файл прикреплён"},{"g":"გთხოვთ, მიპასუხოთ","r":"Пожалуйста, ответьте мне"},{"g":"გმადლობთ პასუხისთვის","r":"Спасибо за ответ"},{"g":"დოკუმენტი","r":"Документ"},{"g":"ვადა","r":"Срок"},{"g":"შეთავაზება","r":"Предложение"},{"g":"შეგიძლიათ გადაამოწმოთ?","r":"Можете проверить?"},{"g":"დეტალებს გამოგიგზავნით","r":"Я пришлю подробности"},{"g":"პასუხს ველოდები","r":"Жду ответа"},{"g":"პატივისცემით","r":"С уважением"}],"scene":{"prompt":"Вы отправляете письмо с файлом. Как сообщить о вложении?","g":"ფაილი მიმაგრებულია","r":"Файл прикреплён"}},{"title":"На совещании","words":[{"g":"დღის წესრიგი","r":"Повестка дня"},{"g":"განხილვა","r":"Обсуждение"},{"g":"ანგარიში","r":"Отчёт"},{"g":"ბიუჯეტი","r":"Бюджет"},{"g":"პასუხისმგებლობა","r":"Ответственность"},{"g":"კოლეგები","r":"Коллеги"},{"g":"დავიწყოთ","r":"Давайте начнём"},{"g":"ერთი შეკითხვა მაქვს","r":"У меня один вопрос"},{"g":"გავაგრძელოთ","r":"Давайте продолжим"},{"g":"ეს საკითხი მნიშვნელოვანია","r":"Этот вопрос важен"},{"g":"ვინ არის პასუხისმგებელი?","r":"Кто отвечает?"},{"g":"შემდეგ შეხვედრამდე","r":"До следующей встречи"}],"scene":{"prompt":"У вас есть вопрос на совещании. Что сказать?","g":"ერთი შეკითხვა მაქვს","r":"У меня один вопрос"}},{"title":"Увлечения","words":[{"g":"მუსიკა","r":"Музыка"},{"g":"ფილმი","r":"Фильм"},{"g":"სპორტი","r":"Спорт"},{"g":"ფეხბურთი","r":"Футбол"},{"g":"ცურვა","r":"Плавание"},{"g":"ფოტოგრაფია","r":"Фотография"},{"g":"ხატვა","r":"Рисование"},{"g":"სეირნობა","r":"Прогулка"},{"g":"მუსიკა მიყვარს","r":"Я люблю музыку"},{"g":"რას აკეთებ თავისუფალ დროს?","r":"Что ты делаешь в свободное время?"},{"g":"კინო ვნახოთ","r":"Давай посмотрим фильм"},{"g":"პარკში გავისეირნოთ","r":"Давай прогуляемся в парке"}],"scene":{"prompt":"Вы предлагаете прогуляться в парке. Что сказать?","g":"პარკში გავისეირნოთ","r":"Давай прогуляемся в парке"}},{"title":"Свободное время","words":[{"g":"კონცერტი","r":"Концерт"},{"g":"გამოფენა","r":"Выставка"},{"g":"თეატრი","r":"Театр"},{"g":"ბიბლიოთეკა","r":"Библиотека"},{"g":"ცეკვა","r":"Танец"},{"g":"სურათი","r":"Картина / фотография"},{"g":"ფესტივალი","r":"Фестиваль"},{"g":"კონცერტზე მივდივარ","r":"Я иду на концерт"},{"g":"წიგნის კითხვა მიყვარს","r":"Я люблю читать книги"},{"g":"შაბათ-კვირას რას აკეთებ?","r":"Что делаешь в выходные?"},{"g":"ერთად ვითამაშოთ","r":"Давай поиграем вместе"},{"g":"კარგ დროს ვატარებ","r":"Я хорошо провожу время"}],"scene":{"prompt":"Вы собираетесь на концерт. Что сказать?","g":"კონცერტზე მივდივარ","r":"Я иду на концерт"}},{"title":"Погода и природа","words":[{"g":"ამინდი","r":"Погода"},{"g":"მზე","r":"Солнце"},{"g":"წვიმა","r":"Дождь"},{"g":"თოვლი","r":"Снег"},{"g":"ქარი","r":"Ветер"},{"g":"ღრუბელი","r":"Облако"},{"g":"მთა","r":"Гора"},{"g":"ზღვა","r":"Море"},{"g":"მდინარე","r":"Река"},{"g":"დღეს ცხელა","r":"Сегодня жарко"},{"g":"ხვალ იწვიმებს","r":"Завтра будет дождь"},{"g":"გარეთ ცივა","r":"На улице холодно"}],"scene":{"prompt":"На улице холодно. Что сказать?","g":"გარეთ ცივა","r":"На улице холодно"}},{"title":"Природа и прогулки","words":[{"g":"ტყე","r":"Лес"},{"g":"ბილიკი","r":"Тропинка"},{"g":"ჩანჩქერი","r":"Водопад"},{"g":"ტბა","r":"Озеро"},{"g":"ველი","r":"Долина / поле"},{"g":"მწვერვალი","r":"Вершина"},{"g":"მზე ამოდის","r":"Солнце восходит"},{"g":"მზე ჩადის","r":"Солнце садится"},{"g":"სასიამოვნო ამინდია","r":"Приятная погода"},{"g":"წვიმას ელოდებიან","r":"Ожидается дождь"},{"g":"ლაშქრობაში მივდივართ","r":"Мы идём в поход"},{"g":"აქ ლამაზი ხედია","r":"Здесь красивый вид"}],"scene":{"prompt":"Вы идёте в поход. Как сказать об этом?","g":"ლაშქრობაში მივდივართ","r":"Мы идём в поход"}},{"title":"Чувства и общение","words":[{"g":"ბედნიერი","r":"Счастливый"},{"g":"სევდიანი","r":"Грустный"},{"g":"დაღლილი","r":"Уставший"},{"g":"გაკვირვებული","r":"Удивлённый"},{"g":"ნერვიულობა","r":"Волнение"},{"g":"სიხარული","r":"Радость"},{"g":"იმედი","r":"Надежда"},{"g":"მიხარია","r":"Я рад"},{"g":"დავიღალე","r":"Я устал"},{"g":"მენატრები","r":"Я скучаю по тебе"},{"g":"არ მეწყინა","r":"Я не обиделся"},{"g":"როგორ გრძნობ თავს?","r":"Как ты себя чувствуешь?"}],"scene":{"prompt":"Вы хотите сказать, что устали. Как сказать?","g":"დავიღალე","r":"Я устал"}},{"title":"Эмоции в разговоре","words":[{"g":"გაოცებული ვარ","r":"Я удивлён"},{"g":"მიხარია შენი ნახვა","r":"Рад тебя видеть"},{"g":"ვნერვიულობ","r":"Я волнуюсь"},{"g":"მეშინია","r":"Мне страшно"},{"g":"იმედგაცრუებული ვარ","r":"Я разочарован"},{"g":"მშვიდად იყავი","r":"Будь спокоен"},{"g":"შენზე ვდარდობ","r":"Я беспокоюсь о тебе"},{"g":"არ იდარდო","r":"Не переживай"},{"g":"მადლობელი ვარ","r":"Я благодарен"},{"g":"ვერ ვიჯერებ","r":"Не могу поверить"},{"g":"ძალიან გამიხარდა","r":"Я очень обрадовался"},{"g":"ყველაფერი კარგად იქნება","r":"Всё будет хорошо"}],"scene":{"prompt":"Вы волнуетесь. Что сказать?","g":"ვნერვიულობ","r":"Я волнуюсь"}},{"title":"Телефон и сообщения","words":[{"g":"ტელეფონი","r":"Телефон"},{"g":"ზარი","r":"Звонок"},{"g":"შეტყობინება","r":"Сообщение"},{"g":"პაროლი","r":"Пароль"},{"g":"ინტერნეტი","r":"Интернет"},{"g":"ხმოვანი შეტყობინება","r":"Голосовое сообщение"},{"g":"დამირეკე","r":"Позвони мне"},{"g":"ხმა არ ისმის","r":"Не слышно звука"},{"g":"ცოტა ხნით მოიცადე","r":"Подожди немного"},{"g":"შეტყობინება მივიღე","r":"Я получил сообщение"},{"g":"მოგვიანებით დაგირეკავ","r":"Я позвоню позже"},{"g":"კავშირი გაწყდა","r":"Связь прервалась"}],"scene":{"prompt":"Связь прервалась. Что сказать?","g":"კავშირი გაწყდა","r":"Связь прервалась"}},{"title":"Планы и приглашения","words":[{"g":"მინდა წავიდე","r":"Я хочу поехать"},{"g":"ხვალ თავისუფალი ვარ","r":"Завтра я свободен"},{"g":"შაბათს შევხვდეთ","r":"Давай встретимся в субботу"},{"g":"ერთად წავიდეთ","r":"Давай пойдём вместе"},{"g":"მოდი ჩემთან","r":"Приходи ко мне"},{"g":"რა გეგმები გაქვს?","r":"Какие у тебя планы?"},{"g":"როდის გაქვს დრო?","r":"Когда у тебя есть время?"},{"g":"სიამოვნებით","r":"С удовольствием"},{"g":"ვერ მოვალ","r":"Я не смогу прийти"},{"g":"სხვა დროს","r":"В другой раз"},{"g":"მომავალ კვირას","r":"На следующей неделе"},{"g":"მალე შევხვდებით","r":"Скоро увидимся"}],"scene":{"prompt":"Вы предлагаете встретиться в субботу. Что сказать?","g":"შაბათს შევხვდეთ","r":"Давай встретимся в субботу"}},{"title":"О прошлом","words":[{"g":"გუშინ სახლში ვიყავი","r":"Вчера я был дома"},{"g":"დილით ადრე გავიღვიძე","r":"Утром я рано проснулся"},{"g":"წიგნი წავიკითხე","r":"Я прочитал книгу"},{"g":"ფილმი ვნახე","r":"Я посмотрел фильм"},{"g":"მეგობარს შევხვდი","r":"Я встретился с другом"},{"g":"წერილი დავწერე","r":"Я написал письмо"},{"g":"ბილეთი ვიყიდე","r":"Я купил билет"},{"g":"ყავა დავლიე","r":"Я выпил кофе"},{"g":"სად იყავი?","r":"Где ты был?"},{"g":"რა მოხდა?","r":"Что случилось?"},{"g":"კარგი დღე იყო","r":"Это был хороший день"},{"g":"უკვე დავასრულე","r":"Я уже закончил"}],"scene":{"prompt":"Вы рассказываете, что купили билет. Что сказать?","g":"ბილეთი ვიყიდე","r":"Я купил билет"}}]},{"title":"Выразительная речь","units":[{"title":"Мнения и выбор","words":[{"g":"ჩემი აზრით","r":"По моему мнению"},{"g":"ვეთანხმები","r":"Я согласен"},{"g":"არ ვეთანხმები","r":"Я не согласен"},{"g":"შესაძლებელია","r":"Возможно"},{"g":"ალბათ","r":"Наверное"},{"g":"ნამდვილად","r":"Действительно"},{"g":"მაგალითად","r":"Например"},{"g":"მეორე მხრივ","r":"С другой стороны"},{"g":"რას ფიქრობ ამაზე?","r":"Что ты об этом думаешь?"},{"g":"მე მირჩევნია","r":"Я предпочитаю"},{"g":"ეს კარგი იდეაა","r":"Это хорошая идея"},{"g":"რთული არჩევანია","r":"Это трудный выбор"}],"scene":{"prompt":"Вы хотите высказать своё мнение. С чего начать?","g":"ჩემი აზრით","r":"По моему мнению"}},{"title":"Мнение и аргументы","words":[{"g":"ჩემი გამოცდილებით","r":"По моему опыту"},{"g":"მე ვფიქრობ, რომ","r":"Я думаю, что"},{"g":"ვერ დაგეთანხმებით","r":"Не могу с вами согласиться"},{"g":"ნაწილობრივ ვეთანხმები","r":"Я частично согласен"},{"g":"მიზეზი ის არის, რომ","r":"Причина в том, что"},{"g":"ამის მიუხედავად","r":"Несмотря на это"},{"g":"შედეგად","r":"В результате"},{"g":"შევადაროთ","r":"Давайте сравним"},{"g":"რას გულისხმობთ?","r":"Что вы имеете в виду?"},{"g":"არგუმენტი","r":"Аргумент"},{"g":"დასკვნა","r":"Вывод"},{"g":"სხვა მაგალითი","r":"Другой пример"}],"scene":{"prompt":"Вы хотите сравнить два варианта. Что сказать?","g":"შევადაროთ","r":"Давайте сравним"}},{"title":"Грузия и традиции","words":[{"g":"საქართველო","r":"Грузия"},{"g":"თბილისი","r":"Тбилиси"},{"g":"ქართული ენა","r":"Грузинский язык"},{"g":"სუფრა","r":"Праздничное застолье"},{"g":"თამადა","r":"Ведущий застолья"},{"g":"სადღეგრძელო","r":"Тост"},{"g":"ხაჭაპური","r":"Хачапури"},{"g":"მთაწმინდა","r":"Мтацминда"},{"g":"ძველი ქალაქი","r":"Старый город"},{"g":"გილოცავთ","r":"Поздравляю вас"},{"g":"ბედნიერებას გისურვებთ","r":"Желаю вам счастья"},{"g":"გაუმარჯოს საქართველოს","r":"Да здравствует Грузия"},{"g":"მშვიდობა","r":"Мир / Спокойствие"},{"g":"თავისუფლება","r":"Свобода"},{"g":"სტუმართმოყვარეობა","r":"Гостеприимство"},{"g":"შესაძლებლობა","r":"Возможность / Потенциал"},{"g":"განვითარება","r":"Развитие / Эволюция"},{"g":"შთაბეჭდილება","r":"Впечатление"},{"g":"რაც მთავარია","r":"Что самое главное"},{"g":"სჯობს გვიან, ვიდრე არასდროს","r":"Лучше поздно, чем никогда"}],"scene":{"prompt":"Вы поздравляете человека. Что сказать?","g":"გილოცავთ","r":"Поздравляю вас"}},{"title":"Культура и вежливость","words":[{"g":"სტუმარი","r":"Гость"},{"g":"მასპინძელი","r":"Хозяин / принимающая сторона"},{"g":"სადღესასწაულო","r":"Праздничный"},{"g":"დღესასწაული","r":"Праздник"},{"g":"მილოცვა","r":"Поздравление"},{"g":"მოგესალმებით","r":"Приветствую вас"},{"g":"კეთილი იყოს თქვენი მობრძანება","r":"Добро пожаловать"},{"g":"გაუმარჯოს მეგობრობას","r":"За дружбу"},{"g":"გილოცავთ დაბადების დღეს","r":"Поздравляю с днём рождения"},{"g":"ჯანმრთელობას გისურვებთ","r":"Желаю вам здоровья"},{"g":"დიდი პატივია","r":"Это большая честь"},{"g":"გმადლობთ სტუმართმოყვარეობისთვის","r":"Спасибо за гостеприимство"}],"scene":{"prompt":"Вы желаете гостю здоровья. Что сказать?","g":"ჯანმრთელობას გისურვებთ","r":"Желаю вам здоровья"}},{"title":"Связная речь","words":[{"g":"უპირველეს ყოვლისა","r":"Прежде всего"},{"g":"ამის გარდა","r":"Кроме того"},{"g":"თუმცა","r":"Однако"},{"g":"ამიტომ","r":"Поэтому"},{"g":"მაგრამ","r":"Но"},{"g":"მიუხედავად ამისა","r":"Несмотря на это"},{"g":"საბოლოოდ","r":"В итоге"},{"g":"სხვა სიტყვებით","r":"Другими словами"},{"g":"რაც შეეხება","r":"Что касается"},{"g":"იმის გამო, რომ","r":"Из-за того что"},{"g":"იმ შემთხვევაში, თუ","r":"В том случае если"},{"g":"სწორედ ამიტომ","r":"Именно поэтому"}],"scene":{"prompt":"Вы хотите переформулировать мысль. Как начать?","g":"სხვა სიტყვებით","r":"Другими словами"}},{"title":"Новости и связная речь","words":[{"g":"სიახლე","r":"Новость"},{"g":"წყარო","r":"Источник"},{"g":"ინფორმაცია","r":"Информация"},{"g":"განცხადება","r":"Заявление"},{"g":"მიმოხილვა","r":"Обзор"},{"g":"მთავარი საკითხი","r":"Главный вопрос"},{"g":"როგორც ჩანს","r":"По всей видимости"},{"g":"როგორც ცნობილია","r":"Как известно"},{"g":"ამ საკითხთან დაკავშირებით","r":"По этому вопросу"},{"g":"აღსანიშნავია, რომ","r":"Стоит отметить, что"},{"g":"მოკლედ რომ ვთქვათ","r":"Коротко говоря"},{"g":"შეჯამების სახით","r":"В качестве итога"}],"scene":{"prompt":"Вы хотите подвести итог. С чего начать?","g":"შეჯამების სახით","r":"В качестве итога"}}]}],"letters":[{"g":"ა","name":"Ани","sound":"[а]","example":"არა","meaning":"нет"},{"g":"ბ","name":"Бани","sound":"[б]","example":"ბავშვი","meaning":"ребёнок"},{"g":"გ","name":"Гани","sound":"[г]","example":"გული","meaning":"сердце"},{"g":"დ","name":"Дони","sound":"[д]","example":"დედა","meaning":"мама"},{"g":"ე","name":"Эни","sound":"[э]","example":"ენა","meaning":"язык"},{"g":"ვ","name":"Вини","sound":"[в]","example":"ვაშლი","meaning":"яблоко"},{"g":"ზ","name":"Зени","sound":"[з]","example":"ზღვა","meaning":"море"},{"g":"თ","name":"Тани","sound":"[тʰ]","example":"თვალი","meaning":"глаз"},{"g":"ი","name":"Ини","sound":"[и]","example":"ია","meaning":"фиалка"},{"g":"კ","name":"Кани","sound":"[к’]","example":"კაცი","meaning":"мужчина / человек"},{"g":"ლ","name":"Ласи","sound":"[л]","example":"ლამაზი","meaning":"красивый"},{"g":"მ","name":"Мани","sound":"[м]","example":"მამა","meaning":"папа"},{"g":"ნ","name":"Нари","sound":"[н]","example":"ნავი","meaning":"лодка"},{"g":"ო","name":"Они","sound":"[о]","example":"ორი","meaning":"два"},{"g":"პ","name":"Пари","sound":"[п’]","example":"პური","meaning":"хлеб"},{"g":"ჟ","name":"Жани","sound":"[ж]","example":"ჟურნალი","meaning":"журнал"},{"g":"რ","name":"Раэ","sound":"[р]","example":"რძე","meaning":"молоко"},{"g":"ს","name":"Сани","sound":"[с]","example":"სახლი","meaning":"дом"},{"g":"ტ","name":"Тари","sound":"[т’]","example":"ტბა","meaning":"озеро"},{"g":"უ","name":"Уни","sound":"[у]","example":"უბანი","meaning":"район / квартал"},{"g":"ფ","name":"Пари (придых.)","sound":"[пʰ]","example":"ფული","meaning":"деньги"},{"g":"ქ","name":"Кани (придых.)","sound":"[кʰ]","example":"ქალაქი","meaning":"город"},{"g":"ღ","name":"Гхани","sound":"[ɣ / гх]","example":"ღვინო","meaning":"вино"},{"g":"ყ","name":"Къари","sound":"[къ’]","example":"ყავა","meaning":"кофе"},{"g":"შ","name":"Шини","sound":"[ш]","example":"შვილი","meaning":"ребёнок / дитя"},{"g":"ჩ","name":"Чини","sound":"[чʰ]","example":"ჩაი","meaning":"чай"},{"g":"ც","name":"Цани","sound":"[цʰ]","example":"ცა","meaning":"небо"},{"g":"ძ","name":"Дзили","sound":"[дз]","example":"ძაღლი","meaning":"собака"},{"g":"წ","name":"Цили","sound":"[ц’]","example":"წყალი","meaning":"вода"},{"g":"ჭ","name":"Чари","sound":"[ч’]","example":"ჭიქა","meaning":"стакан / бокал"},{"g":"ხ","name":"Хани","sound":"[х]","example":"ხაჭაპური","meaning":"хачапури"},{"g":"ჯ","name":"Джани","sound":"[дж]","example":"ჯიბე","meaning":"карман"},{"g":"ჰ","name":"Хаэ","sound":"[h]","example":"ჰაერი","meaning":"воздух"}]};
+    (() => {
+  'use strict';
+  const icons = {
+    path:'<path d="M4 19c4 0 3-7 8-7s4-7 8-7"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/>',
+    book:'<path d="M3 5.5c4-1.6 7-1 9 1.5 2-2.5 5-3.1 9-1.5v13c-4-1.6-7-1-9 1.5-2-2.5-5-3.1-9-1.5zM12 7v13"/>',
+    practice:'<path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="16" r="2.5" fill="currentColor" stroke="none"/>',
+    letters:'<path d="M3 19 9 5l6 14M5.5 14h7M16 11c4-2 5 1 5 3v5m0-4c-4-1-6 0-6 2 0 2 3 3 6 0"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',
+    moon:'<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/>',
+    arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    back:'<path d="M19 12H5m6-6-6 6 6 6"/>',
+    chevron:'<path d="m9 6 6 6-6 6"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    sound:'<path d="M4 9h4l5-4v14l-5-4H4zM16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/>',
+    layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+    chat:'<path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h5"/>',
+    spark:'<path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+    repeat:'<path d="M4 10a8 8 0 0 1 14-4l2 2m0-5v5h-5m5 6a8 8 0 0 1-14 4l-2-2m0 5v-5h5"/>'
+  };
+  const ico=(name,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(icons[name]||'')+'</svg>';
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+  const nav=[['path','Учёба','path'],['dictionary','Словарь','book'],['practice','Практика','practice'],['alphabet','Алфавит','letters']];
+  const units=COURSE.stages.flatMap((s,si)=>s.units.map((u,ui)=>({...u,si,ui,id:si+'-'+ui})));
+  const wordMap=new Map();
+  units.forEach(u=>u.words.forEach((w,i)=>{w.id=u.id+'-'+i;w.unit=u.id;wordMap.set(w.id,w);}));
+  const words=[...wordMap.values()];
+  const lessons=[];
+  units.forEach((u,index)=>{
+    u.lessons=[];
+    const n=Math.ceil(u.words.length/6), size=Math.ceil(u.words.length/n);
+    for(let i=0;i<u.words.length;i+=size){
+      const l={id:u.id+'-l'+u.lessons.length,unit:u,title:u.title,words:u.words.slice(i,i+size),review:false};
+      u.lessons.push(l);lessons.push(l);
+    }
+    const previous=index?units[index-1].words.slice(0,2):[];
+    const l={id:u.id+'-review',unit:u,title:u.title,words:[...u.words.slice(-5),...previous],review:true};
+    u.lessons.push(l);lessons.push(l);
+  });
+  const lessonMap=new Map(lessons.map(l=>[l.id,l]));
+  const state={page:'path',stage:0,expanded:units[0]?.id,done:new Set(),mistakes:new Set(),session:null,
+    letter:0,letterQuiz:null,dictQuery:'',dictStage:'all',dictLimit:50,practiceMode:'mixed',practiceStage:'all'};
+  const content=document.getElementById('content');
+  const topTitle=document.getElementById('top-title');
+  const meter=(n,max)=>'<div class="meter" role="progressbar" aria-label="Прогресс занятия" aria-valuenow="'+n+'" aria-valuemax="'+max+'" aria-valuemin="0"><i style="width:'+(max?Math.min(100,n*100/max):0)+'%"></i></div>';
+  const button=(label,action,cls='plain',extra='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" '+extra+'>'+label+'</button>';
+  const art='<svg viewBox="0 0 250 220" aria-hidden="true"><defs><linearGradient id="tileA" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5d5ff"/></linearGradient><linearGradient id="tileB" x2="1" y2="1"><stop stop-color="#b9ddff"/><stop offset="1" stop-color="#91a9ff"/></linearGradient></defs><circle cx="130" cy="109" r="88" fill="#ffffff" opacity=".12"/><g transform="translate(24 43) rotate(-13 55 55)"><rect width="105" height="105" rx="27" fill="url(#tileB)"/><text x="52" y="71" text-anchor="middle" font-size="61" font-weight="700" fill="#365bd1">ა</text></g><g transform="translate(111 76) rotate(12 55 55)"><rect width="108" height="108" rx="28" fill="url(#tileA)"/><text x="54" y="73" text-anchor="middle" font-size="62" font-weight="700" fill="#405bd0">ქ</text></g><path d="M204 31v15m-7-7h14M42 163v12m-6-6h12" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>';
+  function renderNav(){
+    const active=state.page==='session'?'path':state.page;
+    const markup=nav.map(([id,label,icon])=>'<button type="button" class="nav-btn '+(active===id?'active':'')+'" data-nav="'+id+'" '+(active===id?'aria-current="page"':'')+'>'+ico(icon)+'<span>'+label+'</span></button>').join('');
+    document.getElementById('desktop-nav').innerHTML=markup;
+    document.getElementById('mobile-nav').innerHTML=markup;
+    topTitle.textContent=state.page==='session'?'Занятие':({path:'Учебный путь',dictionary:'Словарь',practice:'Практика',alphabet:'Алфавит'}[state.page]);
+  }
+  function theme(){
+    const root=document.documentElement;
+    if(!root.dataset.theme) root.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    const b=document.getElementById('theme-button');
+    b.innerHTML=ico(root.dataset.theme==='dark'?'sun':'moon');
+    b.setAttribute('aria-label',root.dataset.theme==='dark'?'Включить светлую тему':'Включить тёмную тему');
+  }
+  const nextLesson=()=>lessons.find(l=>!state.done.has(l.id));
+  function renderPath(){
+    const next=nextLesson(), stage=COURSE.stages[state.stage];
+    content.innerHTML='<div class="stack">'+
+      '<section class="hero"><div class="hero-copy"><span class="eyebrow">ქართული · Учебный путь</span><h1>Грузинский каждый день</h1><p>Короткие уроки, живые фразы и практика по ситуациям. Начните с любого раздела.</p>'+
+      button((next?(state.done.size?'Следующий урок':'Начать учиться'):'Повторить курс')+ico('arrow',18),'continue','primary')+'</div><div class="hero-art" aria-hidden="true">'+art+'</div></section>'+
+      '<div class="summary-grid"><div class="stat"><span class="stat-icon">'+ico('layers')+'</span><span><strong>'+units.length+'</strong><small>Тем курса</small></span></div>'+
+      '<div class="stat"><span class="stat-icon">'+ico('path')+'</span><span><strong>'+lessons.length+'</strong><small>Занятий</small></span></div>'+
+      '<div class="stat"><span class="stat-icon">'+ico('book')+'</span><span><strong>'+words.length+'</strong><small>Слов и фраз</small></span></div></div>'+
+      '<div class="row between"><h2 class="section-title">Учебные разделы</h2><span class="sub">В этой сессии · '+state.done.size+' / '+lessons.length+'</span></div>'+
+      '<div class="stage-tabs" aria-label="Разделы курса">'+COURSE.stages.map((s,i)=>'<button type="button" class="chip '+(i===state.stage?'active':'')+'" data-stage="'+i+'" aria-pressed="'+(i===state.stage)+'">'+(i+1)+'. '+esc(s.title)+'</button>').join('')+'</div>'+
+      '<div class="list">'+units.filter(u=>u.si===state.stage).map(u=>{
+        const open=state.expanded===u.id, count=u.lessons.filter(l=>state.done.has(l.id)).length;
+        const tones=[['#e6efff','#2464cf'],['#e8f7ef','#19764c'],['#fff0dc','#a35a00'],['#f1eaff','#7445bf'],['#ffe9ef','#a72e56']];
+        const tone=tones[u.si];
+        return '<article class="card unit '+(open?'open':'')+'"><button type="button" class="unit-head" data-unit="'+u.id+'" aria-expanded="'+open+'">'+
+          '<span class="unit-icon" style="--tint:'+tone[0]+';--tone:'+tone[1]+'">'+ico(u.si===0?'spark':u.si===2?'path':u.si===3?'chat':u.si===4?'layers':'book',23)+'</span>'+
+          '<span class="unit-title"><strong>'+esc(u.title)+'</strong><span class="sub">'+u.lessons.length+' занятий · '+u.words.length+' слов и фраз'+(count?' · пройдено '+count:'')+'</span></span>'+
+          '<span class="chev">'+ico('chevron')+'</span></button>'+
+          (open?'<div class="unit-body">'+u.lessons.map((l,i)=>'<button type="button" class="lesson-row" data-lesson="'+l.id+'"><span class="lesson-num '+(state.done.has(l.id)?'done':'')+'">'+(state.done.has(l.id)?ico('check',18):l.review?ico('repeat',18):i+1)+'</span><span class="lesson-text"><strong>'+(l.review?'Закрепление темы':'Урок '+(i+1))+'</strong><small>'+(l.review?'Повторение и диалог':l.words.length+' слов и фраз')+'</small></span>'+ico('chevron',18)+'</button>').join('')+'</div>':'')+'</article>';
+      }).join('')+'</div><p class="footer">Прогресс действует только пока открыта страница.</p></div>';
+  }
+  function speak(g){
+    if(!('speechSynthesis' in window)){toast('Озвучка не поддерживается браузером.');return;}
+    try{
+      window.speechSynthesis.cancel();
+      const utter=new SpeechSynthesisUtterance(g);
+      const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ka')&&v.localService);
+      if(voice)utter.voice=voice;
+      utter.lang='ka-GE';utter.rate=1;window.speechSynthesis.speak(utter);
+    }catch{toast('Не удалось запустить озвучку.');}
+  }
+  let toastTimer;
+  function toast(message){const t=document.getElementById('toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},2800);}
+  function question(w,kind,pool,scene){
+    const key=kind==='ru'?'r':'g', seen=new Set([w[key]]), choices=[w];
+    for(const x of [...shuffle(pool),...shuffle(words)]){
+      if(!seen.has(x[key])){seen.add(x[key]);choices.push(x);}
+      if(choices.length===4)break;
+    }
+    const tokens=w.g.includes(' ')?w.g.split(/\s+/):Array.from(w.g);
+    return {word:w,kind,choices:shuffle(choices),tokens,order:shuffle(tokens.map((_,i)=>i)),scene};
+  }
+  function beginLesson(id){
+    const l=lessonMap.get(id);if(!l)return;
+    const pool=l.words;
+    const queue=shuffle(pool).map((w,i)=>question(w,['ru','geo','build'][i%3],pool));
+    if(l.review&&l.unit.scene){
+      const sc=l.unit.scene;
+      const w=words.find(x=>x.g.replace(/[?!.,…]/g,'').trim()===sc.g.replace(/[?!.,…]/g,'').trim());
+      if(w)queue.push(question(w,'scene',pool,sc.prompt));
+    }
+    state.session={id:l.id,title:l.unit.title+(l.review?' · Закрепление':''),intro:l.review?[]:pool,queue,phase:l.review?'quiz':'intro',pos:0,answer:null,picked:[],correct:0,wrong:0};
+    state.page='session';render();window.scrollTo(0,0);
+  }
+  function beginPractice(){
+    let pool=state.practiceStage==='mistakes'?[...state.mistakes].map(id=>wordMap.get(id)).filter(Boolean):
+      state.practiceStage==='all'?words:units.filter(u=>u.si===Number(state.practiceStage)).flatMap(u=>u.words);
+    if(!pool.length){toast('Пока нет слов для повторения.');return;}
+    pool=shuffle(pool).slice(0,8);
+    const kinds=state.practiceMode==='mixed'?['ru','geo','build']:[state.practiceMode];
+    state.session={id:null,title:'Свободная практика',intro:[],queue:pool.map((w,i)=>question(w,kinds[i%kinds.length],pool)),phase:'quiz',pos:0,answer:null,picked:[],correct:0,wrong:0};
+    state.page='session';render();window.scrollTo(0,0);
+  }
+  function submit(id){
+    const s=state.session,q=s?.queue[s.pos];if(!q||s.answer)return;
+    const correct=q.kind==='build'?s.picked.map(i=>q.tokens[i]).join(q.word.g.includes(' ')?' ':'')===q.word.g:id===q.word.id;
+    s.answer={id,correct};
+    if(correct){s.correct++;state.mistakes.delete(q.word.id);}
+    else{s.wrong++;state.mistakes.add(q.word.id);s.queue.push({...q,order:shuffle(q.order)});}
+    renderSession();
+  }
+  function advance(){
+    const s=state.session;if(!s)return;
+    if(s.phase==='intro'){
+      if(++s.pos>=s.intro.length){s.phase='quiz';s.pos=0;}
+    }else if(s.phase==='quiz'&&s.answer){
+      s.pos++;s.answer=null;s.picked=[];
+      if(s.pos>=s.queue.length){s.phase='done';if(s.id)state.done.add(s.id);}
+    }else return;
+    renderSession();window.scrollTo(0,0);
+  }
+  function renderSession(){
+    const s=state.session;if(!s){go('path');return;}
+    const back=button(ico('back',17)+' К разделам','exit','plain');
+    if(s.phase==='done'){
+      content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack center"><span class="stat-icon" style="margin:auto">'+ico('check',25)+'</span><span class="eyebrow">Занятие завершено</span><h1 class="section-title">Отличная работа!</h1><p class="hint">Верных ответов: '+s.correct+' · Ошибок: '+s.wrong+'</p>'+
+        '<div class="row" style="justify-content:center">'+button('К учебному пути','exit','primary')+(s.id?button('Следующий урок '+ico('arrow',17),'next','plain'):'')+'</div></section></div>';return;
+    }
+    const intro=s.phase==='intro',q=intro?null:s.queue[s.pos],w=intro?s.intro[s.pos]:q?.word;
+    if(!w){go('path');return;}
+    const length=intro?s.intro.length:s.queue.length;
+    let body;
+    if(intro){
+      body='<div class="card pad exercise center"><span class="eyebrow">Новая фраза</span><div class="georgian big-word" lang="ka">'+esc(w.g)+'</div><div class="translation">'+esc(w.r)+'</div>'+
+        '<div class="row" style="justify-content:center">'+button(ico('sound',18)+' Прослушать','speak')+'</div></div>'+
+        '<div class="action-row">'+button(s.pos+1===length?'К заданиям '+ico('arrow',18):'Дальше '+ico('arrow',18),'advance','primary')+'</div>';
+    }else{
+      const prompt=q.kind==='ru'?'Выберите перевод':q.kind==='geo'?'Выберите грузинскую фразу':q.kind==='scene'?'Диалог · выберите реплику':'Соберите фразу';
+      const questionText=q.kind==='scene'?q.scene:q.kind==='ru'?w.g:w.r;
+      const opts=q.kind==='build'?
+        '<div class="answer-line georgian" lang="ka">'+esc(s.picked.map(i=>q.tokens[i]).join(w.g.includes(' ')?' ':''))+'</div><div class="tiles">'+q.order.map(i=>'<button type="button" class="tile georgian" data-tile="'+i+'" '+(s.answer||s.picked.includes(i)?'disabled':'')+'>'+esc(q.tokens[i])+'</button>').join('')+'</div>'+
+        '<div class="row">'+button('Очистить','clear','plain',s.answer?'disabled':'')+button('Проверить','check','primary',s.answer?'disabled':'')+'</div>':
+        '<div class="options">'+q.choices.map(x=>'<button type="button" class="option '+(s.answer?(x.id===w.id?'good':x.id===s.answer.id?'bad':''):'')+'" data-option="'+x.id+'" '+(s.answer?'disabled':'')+'>'+esc(q.kind==='ru'?x.r:x.g)+'</button>').join('')+'</div>';
+      body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'">'+esc(questionText)+'</div></div>'+opts+
+        (s.answer?'<div class="feedback '+(s.answer.correct?'good':'bad')+'" role="status"><strong>'+(s.answer.correct?'Верно!':'Повторим эту фразу позже')+'</strong><span>'+esc(w.g)+' — '+esc(w.r)+'</span></div><div class="action-row">'+button('Дальше '+ico('arrow',18),'advance','primary')+'</div>':'')+'</div>';
+    }
+    content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(intro?'Знакомство':'Практика')+' · '+(s.pos+1)+' / '+length+'</span></div>'+
+      '<h2 class="section-title">'+esc(s.title)+'</h2>'+meter(s.pos+(s.answer?1:0),length)+'</section>'+body+'</div>';
+  }
+  function renderDictionary(){
+    content.innerHTML='<div class="stack"><header class="page-head"><span class="eyebrow">Справочник</span><h1>Словарь</h1><p class="hint">Ищите по-русски или по-грузински и прослушивайте слова.</p></header>'+
+      '<div class="fields"><input class="field" id="dict-search" type="search" placeholder="Поиск слова или фразы" aria-label="Поиск в словаре" value="'+esc(state.dictQuery)+'">'+
+      '<select class="field" id="dict-stage" aria-label="Раздел словаря">'+stageOptions(state.dictStage,false)+'</select></div>'+
+      '<div class="row between"><span class="sub" id="dict-count"></span></div><div class="list" id="dict-list"></div></div>';
+    renderDictionaryList();
+  }
+  function stageOptions(selected,practice){
+    return '<option value="all" '+(selected==='all'?'selected':'')+'>Все разделы</option>'+
+      (practice?'<option value="mistakes" '+(selected==='mistakes'?'selected':'')+'>Ошибки этой сессии</option>':'')+
+      COURSE.stages.map((s,i)=>'<option value="'+i+'" '+(String(i)===String(selected)?'selected':'')+'>'+esc(s.title)+'</option>').join('');
+  }
+  function renderDictionaryList(){
+    const list=document.getElementById('dict-list'),count=document.getElementById('dict-count');if(!list||!count)return;
+    const query=state.dictQuery.trim().toLocaleLowerCase();
+    const filtered=words.filter(w=>(state.dictStage==='all'||units.find(u=>u.id===w.unit)?.si===Number(state.dictStage))&&
+      (!query||w.g.toLocaleLowerCase().includes(query)||w.r.toLocaleLowerCase().includes(query)));
+    count.textContent='Найдено · '+filtered.length;
+    list.innerHTML=filtered.slice(0,state.dictLimit).map(w=>'<div class="word-row"><div><strong class="georgian" lang="ka">'+esc(w.g)+'</strong><small>'+esc(w.r)+'</small></div>'+
+      button(ico('sound',19),'say','icon-btn','data-word="'+w.id+'" aria-label="Прослушать"')+'</div>').join('')+
+      (filtered.length>state.dictLimit?button('Показать ещё','more','plain wide'):'')+
+      (!filtered.length?'<p class="card pad hint">Ничего не найдено. Попробуйте другое слово.</p>':'');
+  }
+  function renderPractice(){
+    content.innerHTML='<div class="stack"><header class="page-head"><span class="eyebrow">Тренажёр</span><h1>Практика</h1><p class="hint">Выберите формат и пройдите короткую серию заданий.</p></header>'+
+      '<section class="card pad stack"><div class="stat-icon">'+ico('practice')+'</div><h2 class="section-title">Свободная тренировка</h2>'+
+      '<label class="stack"><strong>Формат</strong><select class="field" id="practice-mode">'+
+      [['mixed','Смешанные задания'],['ru','Перевод на русский'],['geo','Выбор грузинской фразы'],['build','Сборка слова или фразы']].map(([v,n])=>'<option value="'+v+'" '+(v===state.practiceMode?'selected':'')+'>'+n+'</option>').join('')+
+      '</select></label><label class="stack"><strong>Материал</strong><select class="field" id="practice-stage">'+stageOptions(state.practiceStage,true)+'</select></label>'+
+      button(ico('arrow',18)+' Начать тренировку','practice-start','primary')+'</section>'+
+      '<section class="card pad stack"><h2 class="section-title">Как проходит занятие</h2><p class="hint">Выберите ответ или соберите грузинскую фразу из частей. После ошибки правильный вариант появится сразу, а задание вернётся в конце серии.</p></section></div>';
+  }
+  function newLetterQuiz(){
+    const idx=Math.floor(Math.random()*COURSE.letters.length),target=COURSE.letters[idx];
+    state.letterQuiz={idx,choices:shuffle([idx,...shuffle(COURSE.letters.map((_,i)=>i).filter(i=>i!==idx)).slice(0,3)]),answer:null};
+  }
+  function renderAlphabet(){
+    const l=COURSE.letters[state.letter],q=state.letterQuiz;
+    content.innerHTML='<div class="stack"><header class="page-head"><span class="eyebrow">Письмо</span><h1>Грузинский алфавит</h1><p class="hint">33 буквы. Выберите букву, чтобы изучить её и пример слова.</p></header>'+
+      '<section class="card pad stack"><div class="row between"><span class="eyebrow">Буква '+(state.letter+1)+' / 33</span><div class="row">'+
+      button(ico('back',17),'letter-prev','icon-btn','aria-label="Предыдущая буква"')+button(ico('arrow',17),'letter-next','icon-btn','aria-label="Следующая буква"')+'</div></div>'+
+      '<div class="center stack"><div class="georgian big-word" lang="ka">'+esc(l.g)+'</div><h2 class="translation">'+esc(l.name)+'</h2><p class="hint">Звук '+esc(l.sound)+'</p>'+
+      '<p><span class="georgian" lang="ka">'+esc(l.example)+'</span> · '+esc(l.meaning)+'</p><div>'+button(ico('sound',18)+' Пример','letter-speak','plain')+'</div></div></section>'+
+      '<div class="letters">'+COURSE.letters.map((x,i)=>'<button type="button" class="letter georgian '+(i===state.letter?'active':'')+'" data-letter="'+i+'" aria-pressed="'+(i===state.letter)+'">'+esc(x.g)+'</button>').join('')+'</div>'+
+      '<section class="card pad stack"><h2 class="section-title">Проверка букв</h2>'+
+      (q?'<div class="center stack"><span class="hint">Как называется буква?</span><div class="georgian big-word">'+esc(COURSE.letters[q.idx].g)+'</div></div><div class="options">'+
+        q.choices.map(i=>button(esc(COURSE.letters[i].name),'letter-answer','option','data-index="'+i+'" '+(q.answer!==null?'disabled':''))).join('')+'</div>'+
+        (q.answer!==null?'<div class="feedback '+(q.answer===q.idx?'good':'bad')+'" role="status">'+(q.answer===q.idx?'Верно!':'Правильный ответ · '+esc(COURSE.letters[q.idx].name))+'</div>'+button('Следующая буква','letter-quiz','primary'):''):
+        button('Начать проверку','letter-quiz','primary'))+'</section></div>';
+  }
+  function render(){
+    renderNav();
+    if(state.page==='path')renderPath();
+    else if(state.page==='session')renderSession();
+    else if(state.page==='dictionary')renderDictionary();
+    else if(state.page==='practice')renderPractice();
+    else if(state.page==='alphabet')renderAlphabet();
+  }
+  function go(page){
+    state.page=page;if(page!=='session')state.session=null;
+    render();window.scrollTo(0,0);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.nav){go(d.nav);return;}
+    if(d.stage!==undefined){state.stage=Number(d.stage);state.expanded=null;renderPath();return;}
+    if(d.unit){state.expanded=state.expanded===d.unit?null:d.unit;renderPath();return;}
+    if(d.lesson){beginLesson(d.lesson);return;}
+    if(d.option){submit(d.option);return;}
+    if(d.tile!==undefined){
+      const s=state.session,i=Number(d.tile);if(s&&!s.answer&&!s.picked.includes(i)){s.picked.push(i);renderSession();}return;
+    }
+    if(d.letter!==undefined){state.letter=Number(d.letter);renderAlphabet();return;}
+    switch(d.action){
+      case 'theme':document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';theme();break;
+      case 'continue':{
+        const l=nextLesson()||lessons[0];if(l)beginLesson(l.id);break;
+      }
+      case 'exit':go('path');break;
+      case 'next':{
+        const current=lessonMap.get(state.session?.id),idx=lessons.indexOf(current);
+        const l=lessons[idx+1]||nextLesson();
+        if(l){state.stage=l.unit.si;state.expanded=l.unit.id;beginLesson(l.id);}else go('path');break;
+      }
+      case 'advance':advance();break;
+      case 'clear':if(state.session){state.session.picked=[];renderSession();}break;
+      case 'check':{
+        const q=state.session?.queue[state.session.pos];
+        if(q&&state.session.picked.length===q.tokens.length)submit('build');
+        else toast('Сначала выберите все части фразы.');break;
+      }
+      case 'speak':{const s=state.session;const w=s?.phase==='intro'?s.intro[s.pos]:s?.queue[s.pos]?.word;if(w)speak(w.g);break;}
+      case 'say':{const w=wordMap.get(d.word);if(w)speak(w.g);break;}
+      case 'more':state.dictLimit+=50;renderDictionaryList();break;
+      case 'practice-start':beginPractice();break;
+      case 'letter-prev':state.letter=(state.letter+COURSE.letters.length-1)%COURSE.letters.length;renderAlphabet();break;
+      case 'letter-next':state.letter=(state.letter+1)%COURSE.letters.length;renderAlphabet();break;
+      case 'letter-speak':speak(COURSE.letters[state.letter].example);break;
+      case 'letter-quiz':newLetterQuiz();renderAlphabet();break;
+      case 'letter-answer':if(state.letterQuiz&&state.letterQuiz.answer===null){state.letterQuiz.answer=Number(d.index);renderAlphabet();}break;
+    }
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id==='dict-search'){state.dictQuery=e.target.value;state.dictLimit=50;renderDictionaryList();}
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.id==='dict-stage'){state.dictStage=e.target.value;state.dictLimit=50;renderDictionaryList();}
+    if(e.target.id==='practice-mode')state.practiceMode=e.target.value;
+    if(e.target.id==='practice-stage')state.practiceStage=e.target.value;
+  });
+  theme();render();
+})();
 
-    <!-- Модальное окно настроек -->
-    <div id="settings-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
-        <div class="mac-surface bg-white max-w-md w-full rounded-3xl p-6 space-y-5 border border-black/10 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-stone-900">Настройки самоучителя</h3>
-                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 flex items-center justify-center text-stone-600 font-bold">✕</button>
-            </div>
-                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2.5">
-                    <div class="font-semibold text-stone-800">Сохранение прогресса (для Google Sites)</div>
-                    <p id="autosave-status-text" class="text-xs text-stone-500 leading-relaxed">
-                        Внутри Google Sites браузер сбрасывает локальную память при перезагрузке. Используйте «Код прогресса» или файл ниже:
-                    </p>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="copyProgressCode()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                            📋 Скопировать код
-                        </button>
-                        <button type="button" onclick="exportProgressFile()" class="px-3.5 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 text-stone-800 text-xs font-bold transition">
-                            💾 Скачать файл
-                        </button>
-                    </div>
-                    <div class="flex gap-2 pt-1">
-                        <input id="progress-code-input" type="text" placeholder="Вставьте код прогресса сюда..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-cream-300 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-wine-700">
-                        <button type="button" onclick="importProgressCode()" class="px-3.5 py-2 rounded-xl bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold shrink-0 transition">
-                            Загрузить
-                        </button>
-                    </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200 space-y-1.5">
-                    <div class="font-semibold text-stone-800">Синтез речи (TTS)</div>
-                    <p id="tts-status-text" class="text-xs text-stone-500 leading-relaxed">Проверка доступных голосов...</p>
-                    <a class="text-xs underline text-stone-500" href="https://huggingface.co/NMikka/CSM-1B-Georgian" target="_blank" rel="noopener noreferrer">Голос CSM-1B-Georgian · Apache 2.0</a>
-                </div>
-            </div>
-
-            <div class="pt-2 border-t border-cream-200 flex items-center justify-between gap-3">
-                <button id="btn-reset-progress" onclick="confirmResetProgress()" class="px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition">
-                    Сбросить весь прогресс
-                </button>
-                <button onclick="closeSettingsModal()" class="px-5 py-2.5 rounded-xl bg-stone-800 text-white text-xs font-bold">
-                    Готово
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const ALPHABET_DATA = [
-            { char: 'ა', name: 'Ани', geoName: 'ანი', sound: '[а]', ttsSound: 'а', lat: 'a', typeLabel: 'Гласная', tip: 'Чистый звук [а]. В грузинском безударные гласные не меняют звучания.', exGeo: 'არა', exTrans: 'а́ра', exRu: 'нет' },
-            { char: 'ბ', name: 'Бани', geoName: 'ბანი', sound: '[б]', ttsSound: 'б', lat: 'b', typeLabel: 'Звонкая согласная', tip: 'Произносится как обычный русский [б]. В конце слов не оглушается!', exGeo: 'ბავშვი', exTrans: 'ба́вшви', exRu: 'ребёнок' },
-            { char: 'გ', name: 'Гани', geoName: 'განი', sound: '[г]', ttsSound: 'г', lat: 'g', typeLabel: 'Звонкая согласная', tip: 'Взрывной звук [г], как в слове «гора».', exGeo: 'გული', exTrans: 'гу́ли', exRu: 'сердце' },
-            { char: 'დ', name: 'Дони', geoName: 'დონი', sound: '[д]', ttsSound: 'д', lat: 'd', typeLabel: 'Звонкая согласная', tip: 'Чёткий звук [д], не оглушается на конце слов.', exGeo: 'დედა', exTrans: 'де́да', exRu: 'мама' },
-            { char: 'ე', name: 'Эни', geoName: 'ენი', sound: '[э]', ttsSound: 'э', lat: 'e', typeLabel: 'Гласная', tip: 'Средний звук между русским [э] и [е], без йотирования.', exGeo: 'ენა', exTrans: 'э́на', exRu: 'язык' },
-            { char: 'ვ', name: 'Вини', geoName: 'ვინი', sound: '[в]', ttsSound: 'в', lat: 'v', typeLabel: 'Согласная', tip: 'Звук [в].', exGeo: 'ვაშლი', exTrans: 'ва́шли', exRu: 'яблоко' },
-            { char: 'ზ', name: 'Зени', geoName: 'ზენი', sound: '[з]', ttsSound: 'з', lat: 'z', typeLabel: 'Звонкая согласная', tip: 'Обычный звонкий [з].', exGeo: 'ზღვა', exTrans: 'згхва́', exRu: 'море' },
-            { char: 'თ', name: 'Тани', geoName: 'თანი', sound: '[тʰ]', ttsSound: 'т с придыханием', lat: 't', typeLabel: 'Придыхательная', tip: 'С лёгким придыханием, как английское [t] в «time».', exGeo: 'თვალი', exTrans: 'тва́ли', exRu: 'глаз' },
-            { char: 'ი', name: 'Ини', geoName: 'ინი', sound: '[и]', ttsSound: 'и', lat: 'i', typeLabel: 'Гласная', tip: 'Чёткий звук [и].', exGeo: 'ია', exTrans: 'и́а', exRu: 'фиалка' },
-            { char: 'კ', name: 'Кани', geoName: 'კანი', sound: '[к’]', ttsSound: 'резкий к', lat: 'kʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Смычно-гортанный резкий [к’] без выдоха.', exGeo: 'კაცი', exTrans: 'к’а́ци', exRu: 'мужчина / человек' },
-            { char: 'ლ', name: 'Ласи', geoName: 'ლასი', sound: '[л]', ttsSound: 'л', lat: 'l', typeLabel: 'Согласная', tip: 'Средний европейский [л].', exGeo: 'ლამაზი', exTrans: 'лама́зи', exRu: 'красивый' },
-            { char: 'მ', name: 'Мани', geoName: 'მანი', sound: '[м]', ttsSound: 'м', lat: 'm', typeLabel: 'Согласная', tip: 'Обычный звук [м].', exGeo: 'მამა', exTrans: 'ма́ма', exRu: 'папа' },
-            { char: 'ნ', name: 'Нари', geoName: 'ნარი', sound: '[н]', ttsSound: 'н', lat: 'n', typeLabel: 'Согласная', tip: 'Обычный звук [н].', exGeo: 'ნავი', exTrans: 'на́ви', exRu: 'лодка' },
-            { char: 'ო', name: 'Они', geoName: 'ონი', sound: '[о]', ttsSound: 'о', lat: 'o', typeLabel: 'Гласная', tip: 'Всегда чёткий [о], не превращается в [а].', exGeo: 'ორი', exTrans: 'о́ри', exRu: 'два' },
-            { char: 'პ', name: 'Пари', geoName: 'პარი', sound: '[п’]', ttsSound: 'резкий п', lat: 'pʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий смычно-гортанный [п’] без выдоха.', exGeo: 'პური', exTrans: 'п’у́ри', exRu: 'хлеб' },
-            { char: 'ჟ', name: 'Жани', geoName: 'ჟანი', sound: '[ж]', ttsSound: 'ж', lat: 'zh', typeLabel: 'Согласная', tip: 'Звонкий [ж].', exGeo: 'ჟურნალი', exTrans: 'журна́ли', exRu: 'журнал' },
-            { char: 'რ', name: 'Раэ', geoName: 'რაე', sound: '[р]', ttsSound: 'р', lat: 'r', typeLabel: 'Согласная', tip: 'Вибрирующий переднеязычный [р].', exGeo: 'რძე', exTrans: 'рдзе́', exRu: 'молоко' },
-            { char: 'ს', name: 'Сани', geoName: 'სანი', sound: '[с]', ttsSound: 'с', lat: 's', typeLabel: 'Согласная', tip: 'Обычный глухой [с].', exGeo: 'სახლი', exTrans: 'са́хли', exRu: 'дом' },
-            { char: 'ტ', name: 'Тари', geoName: 'ტარი', sound: '[т’]', ttsSound: 'резкий т', lat: 'tʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [т’] без придыхания.', exGeo: 'ტბა', exTrans: 'т’ба́', exRu: 'озеро' },
-            { char: 'უ', name: 'Уни', geoName: 'უნი', sound: '[у]', ttsSound: 'у', lat: 'u', typeLabel: 'Гласная', tip: 'Чёткий звук [у].', exGeo: 'უბანი', exTrans: 'уба́ни', exRu: 'район / квартал' },
-            { char: 'ფ', name: 'Пари (придых.)', geoName: 'ფარი', sound: '[пʰ]', ttsSound: 'п с придыханием', lat: 'p', typeLabel: 'Придыхательная', tip: 'Придыхательный [п] с сильным выдохом.', exGeo: 'ფული', exTrans: 'пху́ли', exRu: 'деньги' },
-            { char: 'ქ', name: 'Кани (придых.)', geoName: 'ქანი', sound: '[кʰ]', ttsSound: 'к с придыханием', lat: 'k', typeLabel: 'Придыхательная', tip: 'Придыхательный [к] с выдохом воздуха.', exGeo: 'ქალაქი', exTrans: 'кха́лакхи', exRu: 'город' },
-            { char: 'ღ', name: 'Гхани', geoName: 'ღანი', sound: '[ɣ / гх]', ttsSound: 'гх', lat: 'gh', typeLabel: 'Гортанная звонкая', tip: 'Звонкий щелевой звук, как южнорусское «г».', exGeo: 'ღვინო', exTrans: 'гхви́но', exRu: 'вино' },
-            { char: 'ყ', name: 'Къари', geoName: 'ყარი', sound: '[къ’]', ttsSound: 'глубокий къ', lat: 'qʼ', typeLabel: 'Абруптивная (глубокая)', tip: 'Глубокий увулярный смычный [къ’].', exGeo: 'ყავა', exTrans: 'къ’а́ва', exRu: 'кофе' },
-            { char: 'შ', name: 'Шини', geoName: 'შინი', sound: '[ш]', ttsSound: 'ш', lat: 'sh', typeLabel: 'Согласная', tip: 'Звук [ш], чуть мягче русского.', exGeo: 'შვილი', exTrans: 'шви́ли', exRu: 'ребёнок / дитя' },
-            { char: 'ჩ', name: 'Чини', geoName: 'ჩინი', sound: '[чʰ]', ttsSound: 'ч', lat: 'ch', typeLabel: 'Придыхательная', tip: 'Придыхательный [ч].', exGeo: 'ჩაი', exTrans: 'ча́и', exRu: 'чай' },
-            { char: 'ც', name: 'Цани', geoName: 'ცანი', sound: '[цʰ]', ttsSound: 'ц', lat: 'ts', typeLabel: 'Придыхательная', tip: 'Придыхательный [ц] с выдохом.', exGeo: 'ცა', exTrans: 'ца́', exRu: 'небо' },
-            { char: 'ძ', name: 'Дзили', geoName: 'ძილი', sound: '[дз]', ttsSound: 'дз', lat: 'dz', typeLabel: 'Звонкая аффриката', tip: 'Слитный звонкий звук [дз].', exGeo: 'ძაღლი', exTrans: 'дза́гхли', exRu: 'собака' },
-            { char: 'წ', name: 'Цили', geoName: 'წილი', sound: '[ц’]', ttsSound: 'резкий ц', lat: 'tsʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [ц’] без выдоха.', exGeo: 'წყალი', exTrans: 'ц’къ’а́ли', exRu: 'вода' },
-            { char: 'ჭ', name: 'Чари', geoName: 'ჭარი', sound: '[ч’]', ttsSound: 'резкий ч', lat: 'chʼ', typeLabel: 'Абруптивная (резкая)', tip: 'Резкий гортанный [ч’] без придыхания.', exGeo: 'ჭიქა', exTrans: 'ч’и́к’а', exRu: 'стакан / бокал' },
-            { char: 'ხ', name: 'Хани', geoName: 'ხანი', sound: '[х]', ttsSound: 'х', lat: 'kh', typeLabel: 'Согласная', tip: 'Энергичный заднеязычный [х].', exGeo: 'ხაჭაპური', exTrans: 'хач’ап’у́ри', exRu: 'хачапури' },
-            { char: 'ჯ', name: 'Джани', geoName: 'ჯანი', sound: '[дж]', ttsSound: 'дж', lat: 'j', typeLabel: 'Звонкая аффриката', tip: 'Слитный звонкий звук [дж].', exGeo: 'ჯიბე', exTrans: 'джи́бе', exRu: 'карман' },
-            { char: 'ჰ', name: 'Хаэ', geoName: 'ჰაე', sound: '[h]', ttsSound: 'лёгкий выдох х', lat: 'h', typeLabel: 'Гортанный выдох', tip: 'Лёгкий выдох, как английское [h] в «hello».', exGeo: 'ჰაერი', exTrans: 'хаэ́ри', exRu: 'воздух' }
-        ];
-
-        // СЛОВАРЬ С ПРОСТАВЛЕННЫМИ УДАРЕНИЯМИ (´)
-        const VOCABULARY_DATA = [
-            { id: 'v1', cat: 'greetings', geo: 'გამარჯობა', trans: 'гама́рджоба', ru: 'Здравствуйте / Привет', note: 'Универсальное приветствие. Буквально: «победы тебе!»' },
-            { id: 'v2', cat: 'greetings', geo: 'გაგიმარჯოს', trans: 'гагима́рджос', ru: 'Здравствуй (в ответ)', note: 'Традиционный ответ на «гама́рджоба».' },
-            { id: 'v3', cat: 'greetings', geo: 'მადლობა', trans: 'ма́длоба', ru: 'Спасибо', note: 'Большое спасибо — დიდი მადლობა (ди́ди ма́длоба).' },
-            { id: 'v4', cat: 'greetings', geo: 'არაფრის', trans: 'ара́пхрис', ru: 'Не за что / Пожалуйста', note: 'Используется в ответ на благодарность.' },
-            { id: 'v5', cat: 'greetings', geo: 'ბოდიში', trans: 'бо́диши', ru: 'Извините / Простите', note: 'Употребляется при извинении и чтобы привлечь внимание.' },
-            { id: 'v6', cat: 'greetings', geo: 'როგორ ხარ?', trans: 'ро́гор хар?', ru: 'Как дела? (Как ты?)', note: 'На «Вы»: როგორ ხართ? (ро́гор харт?).' },
-            { id: 'v7', cat: 'greetings', geo: 'კარგად', trans: 'к’а́ргад', ru: 'Хорошо', note: 'Стандартный ответ на вопрос «как дела?».' },
-            { id: 'v8', cat: 'greetings', geo: 'ნახვამდის', trans: 'на́хвамдис', ru: 'До свидания', note: 'Буквально: «до следующего видения».' },
-            { id: 'v9', cat: 'greetings', geo: 'დიახ / კი', trans: 'ди́ах / к’и́', ru: 'Да', note: 'დიახ — вежливая форма, კი — разговорная.' },
-            { id: 'v10', cat: 'greetings', geo: 'არა', trans: 'а́ра', ru: 'Нет', note: 'Отрицательная частица и слово «нет».' },
-
-            { id: 'f1', cat: 'food', geo: 'წყალი', trans: 'ц’къ’а́ли', ru: 'Вода', note: 'Тренировка двух абруптивных звуков подряд.' },
-            { id: 'f2', cat: 'food', geo: 'ღვინო', trans: 'гхви́но', ru: 'Вино', note: 'Традиционный грузинский напиток.' },
-            { id: 'f3', cat: 'food', geo: 'პური', trans: 'п’у́ри', ru: 'Хлеб', note: 'Традиционный хлеб из печи тонэ — შოთის პური (шо́тис п’у́ри).' },
-            { id: 'f4', cat: 'food', geo: 'ყველი', trans: 'къ’ве́ли', ru: 'Сыр', note: 'Сулугуни или имеретинский сыр.' },
-            { id: 'f5', cat: 'food', geo: 'ყავა', trans: 'къ’а́ва', ru: 'Кофе', note: 'Кофе по-восточному или по-турецки.' },
-            { id: 'f6', cat: 'food', geo: 'ჩაი', trans: 'ча́и', ru: 'Чай', note: 'Две чёткие гласные [ча́-и].' },
-            { id: 'f7', cat: 'food', geo: 'ხინკალი', trans: 'хи́нк’али', ru: 'Хинкали', note: 'Едят руками, держа за хвостик.' },
-            { id: 'f8', cat: 'food', geo: 'გემრიელია', trans: 'гемриэли́а', ru: 'Вкусно!', note: 'От слова გემრიელი (вкусный) + связка -ა.' },
-            { id: 'f9', cat: 'food', geo: 'გაუმარჯოს!', trans: 'гаума́рджос!', ru: 'За здоровье! / Ура! (тост)', note: 'Главный грузинский тост.' },
-            { id: 'f10', cat: 'food', geo: 'ანგარიში, თუ შეიძლება', trans: 'анга́риши, ту́ ше́идзлеба', ru: 'Счёт, пожалуйста', note: 'თუ შეიძლება буквально значит «если можно».' },
-
-            { id: 'c1', cat: 'city', geo: 'ქალაქი', trans: 'кха́лакхи', ru: 'Город', note: 'Старый город — ძველი ქალაქი (дзве́ли кха́лакхи).' },
-            { id: 'c2', cat: 'city', geo: 'ქუჩა', trans: 'кху́ча', ru: 'Улица', note: 'Проспект — გამზირი (гамзи́ри).' },
-            { id: 'c3', cat: 'city', geo: 'სახლი', trans: 'са́хли', ru: 'Дом', note: 'Дома / в доме — სახლში (са́хлши).' },
-            { id: 'c4', cat: 'city', geo: 'მაღაზია', trans: 'магхази́а', ru: 'Магазин', note: 'Продуктовый магазин — სასურსათო მაღაზია.' },
-            { id: 'c5', cat: 'city', geo: 'სადგური', trans: 'са́дгури', ru: 'Станция / Вокзал', note: 'Станция метро — მეტროს სადგური.' },
-            { id: 'c6', cat: 'city', geo: 'აეროპორტი', trans: 'аэроп’о́рт’и', ru: 'Аэропорт', note: 'Международное слово с окончанием -ი.' },
-            { id: 'c7', cat: 'city', geo: 'მარცხნივ', trans: 'ма́рцхнив', ru: 'Налево', note: 'Удобно говорить водителю такси.' },
-            { id: 'c8', cat: 'city', geo: 'მარჯვნივ', trans: 'ма́рджвнив', ru: 'Направо', note: 'Прямо — პირდაპირ (пи́рдапир).' },
-            { id: 'c9', cat: 'city', geo: 'სად არის...?', trans: 'сад а́рис...?', ru: 'Где находится...?', note: 'Базовый вопрос для навигации в городе.' },
-            { id: 'c10', cat: 'city', geo: 'რა ღირს?', trans: 'ра гхи́рс?', ru: 'Сколько стоит?', note: 'Незаменимая фраза на рынке и в магазинах.' },
-
-            { id: 'n1', cat: 'numbers', geo: 'ერთი', trans: 'э́рти', ru: 'Один (1)', note: 'Используется также как «некий / один».' },
-            { id: 'n2', cat: 'numbers', geo: 'ორი', trans: 'о́ри', ru: 'Два (2)', note: 'Пара — წყვილი (ц’къви́ли).' },
-            { id: 'n3', cat: 'numbers', geo: 'სამი', trans: 'са́ми', ru: 'Три (3)', note: 'Созвучно русскому «сами».' },
-            { id: 'n4', cat: 'numbers', geo: 'ოთხი', trans: 'о́тхи', ru: 'Четыре (4)', note: 'Обратите внимание на придыхательное თ [тх].' },
-            { id: 'n5', cat: 'numbers', geo: 'ხუთი', trans: 'ху́ти', ru: 'Пять (5)', note: 'Пятёрка в школе — ხუთიანი (хутиа́ни).' },
-            { id: 'n6', cat: 'numbers', geo: 'ათი', trans: 'а́ти', ru: 'Десять (10)', note: 'Десять лари — ათი ლარი (а́ти ла́ри).' },
-            { id: 'n7', cat: 'numbers', geo: 'ოცი', trans: 'о́ци', ru: 'Двадцать (20)', note: 'Основа грузинского счёта.' },
-            { id: 'n8', cat: 'numbers', geo: 'ასი', trans: 'а́си', ru: 'Сто (100)', note: 'Сто процентов — ასი პროცენტი.' },
-            { id: 'n9', cat: 'numbers', geo: 'დღეს', trans: 'дгхе́с', ru: 'Сегодня', note: 'От слова დღე (дгхе́) — день.' },
-            { id: 'n10', cat: 'numbers', geo: 'ხვალ', trans: 'хва́л', ru: 'Завтра', note: 'Вчера — გუშინ (гу́шин).' },
-
-            { id: 'b1', cat: 'verbs', geo: 'მინდა', trans: 'ми́нда', ru: 'Я хочу', note: 'მინდა ყავა — я хочу кофе.' },
-            { id: 'b2', cat: 'verbs', geo: 'მიყვარს', trans: 'ми́къ’варс', ru: 'Я люблю / Мне нравится', note: 'მე შენ მიყვარხარ — Я тебя люблю.' },
-            { id: 'b3', cat: 'verbs', geo: 'ვიცი', trans: 'ви́ци', ru: 'Я знаю', note: 'Не знаю — არ ვიცი (ар ви́ци).' },
-            { id: 'b4', cat: 'verbs', geo: 'მესმის', trans: 'ме́смис', ru: 'Я понимаю / Я слышу', note: 'Не понимаю — არ მესმის (ар ме́смис).' },
-            { id: 'b5', cat: 'verbs', geo: 'ვარ', trans: 'ва́р', ru: 'Я есть (являюсь)', note: 'მე სტუდენტი ვარ — Я студент.' },
-            { id: 'b6', cat: 'verbs', geo: 'მაქვს', trans: 'ма́кхвс', ru: 'У меня есть (о предметах)', note: 'Для одушевлённых используется მყავს (мкъ’а́вс).' },
-            { id: 'b7', cat: 'verbs', geo: 'შეიძლება', trans: 'ше́идзлеба', ru: 'Можно / Возможно', note: 'Универсальное слово для вежливых просьб.' },
-            { id: 'b8', cat: 'verbs', geo: 'მივდივარ', trans: 'ми́вдивар', ru: 'Я иду / Я еду (туда)', note: 'Направление движения заложено в приставке მი-.' },
-
-            { id: 'm1', cat: 'intermediate', geo: 'სამსახური', trans: 'самса́хури', ru: 'Работа / Служба', note: 'Однокоренное со словом მსახური (служить).' },
-            { id: 'm2', cat: 'intermediate', geo: 'შეხვედრა', trans: 'ше́хведра', ru: 'Встреча', note: 'До встречи — შეხვედრამდე (шехведра́мде).' },
-            { id: 'm3', cat: 'intermediate', geo: 'ბედნიერი', trans: 'бедние́ри', ru: 'Счастливый', note: 'Счастье — ბედნიერება (бедниере́ба).' },
-            { id: 'm4', cat: 'intermediate', geo: 'საინტერესო', trans: 'саинтере́со', ru: 'Интересный', note: 'Приставка სა- и суффикс -ო.' },
-            { id: 'm5', cat: 'intermediate', geo: 'გადაწყვეტილება', trans: 'гадац’къ’вет’иле́ба', ru: 'Решение', note: 'Принять решение — გადაწყვეტილების მიღება.' },
-            { id: 'm6', cat: 'intermediate', geo: 'გამოცდილება', trans: 'гамоцдиле́ба', ru: 'Опыт', note: 'Опытный — გამოცდილი (гамоцди́ли).' },
-            { id: 'm7', cat: 'intermediate', geo: 'ურთიერთობა', trans: 'уртиерто́ба', ru: 'Отношения / Общение', note: 'От слова ერთი (один).' },
-            { id: 'm8', cat: 'intermediate', geo: 'წარმატება', trans: 'ц’армат’е́ба', ru: 'Успех / Удача', note: 'Желаю успехов! — წარმატებებს გისურვებთ!' },
-
-            { id: 'a1', cat: 'advanced', geo: 'მშვიდობა', trans: 'мшви́доба', ru: 'Мир / Спокойствие', note: 'Добрый день! — დღე მშვიდობისა!' },
-            { id: 'a2', cat: 'advanced', geo: 'თავისუფლება', trans: 'тависупле́ба', ru: 'Свобода', note: 'Буквально: «быть хозяином самому себе».' },
-            { id: 'a3', cat: 'advanced', geo: 'სტუმართმოყვარეობა', trans: 'ст’умартмокъ’варе́оба', ru: 'Гостеприимство', note: 'Из სტუმარი (гость) и მოყვარე (любящий).' },
-            { id: 'a4', cat: 'advanced', geo: 'შესაძლებლობა', trans: 'шесадзлебло́ба', ru: 'Возможность / Потенциал', note: 'По мере возможности — შესაძლებლობის ფარგლებში.' },
-            { id: 'a5', cat: 'advanced', geo: 'განვითარება', trans: 'ганвитаре́ба', ru: 'Развитие / Эволюция', note: 'Устойчивое развитие — მდგრადი განვითარება.' },
-            { id: 'a6', cat: 'advanced', geo: 'შთაბეჭდილება', trans: 'штабеч’диле́ба', ru: 'Впечатление', note: 'Произвести впечатление — შთაბეჭდილების მოხდენა.' },
-            { id: 'a7', cat: 'advanced', geo: 'რაც მთავარია', trans: 'рац мтава́риа', ru: 'Что самое главное', note: 'Вводная конструкция для связной речи.' },
-            { id: 'a8', cat: 'advanced', geo: 'სჯობს გვიან, ვიდრე არასდროს', trans: 'сджо́бс гви́ан, ви́дре ара́сдрос', ru: 'Лучше поздно, чем никогда', note: 'Классическая грузинская пословица.' }
-        ];
-
-        const CATEGORIES = [
-            { id: 'all', name: 'Все слова', icon: '📚' },
-            { id: 'repeat', name: 'На повторении', icon: '🔖' },
-            { id: 'greetings', name: 'Приветствия', icon: '👋' },
-            { id: 'numbers', name: 'Числа и время', icon: '🔢' },
-            { id: 'food', name: 'Еда и застолье', icon: '🍷' },
-            { id: 'city', name: 'В городе', icon: '🏛️' },
-            { id: 'verbs', name: 'Глаголы', icon: '⚡' },
-            { id: 'intermediate', name: 'Общение и работа', icon: '💼' },
-            { id: 'advanced', name: 'Культура и идиомы', icon: '🎓' }
-        ];
-
-        const ROADMAP_STAGES = [
-            { code: 'A0', title: 'Этап 1: Алфавит Мхедрули и фонетика', desc: 'Освоение 33 букв, умение отличать абруптивные и придыхательные согласные.', type: 'alphabet' },
-            { code: 'A1', title: 'Этап 2: Выживание и первые фразы', desc: 'Вежливое приветствие, благодарность, базовый счёт и время.', cats: ['greetings', 'numbers'] },
-            { code: 'A2', title: 'Этап 3: Повседневная жизнь и путешествия', desc: 'Заказ блюд в ресторане, покупки и навигация в городе.', cats: ['food', 'city'] },
-            { code: 'B1–B2', title: 'Этап 4: Свободное общение и работа', desc: 'Ключевые глаголы, обсуждение работы, планов и эмоций.', cats: ['verbs', 'intermediate'] },
-            { code: 'B2–C1', title: 'Этап 5: Культура и идиомы', desc: 'Сложные существительные, вводные обороты и пословицы.', cats: ['advanced'] }
-        ];
-
-        const STORAGE_KEY = 'georgian_tutor_state_v3';
-        let cloudUserId = null;
-        const DEFAULT_TUTOR_STATE = {
-            xp: 0,
-            dailyXp: 0,
-            hearts: 5,
-            streak: 0,
-            learnedIds: [],
-            repeatIds: [],
-            theme: 'dark',
-            accent: 'wine',
-            activeTab: 'roadmap',
-            activeCategory: 'all',
-            quizMode: 'geo-to-ru',
-            quizCorrect: 0,
-            quizWrong: 0,
-            activityHistory: []
-        };
-        let state = JSON.parse(JSON.stringify(DEFAULT_TUTOR_STATE));
-        function tutorStorageKey() { return cloudUserId ? STORAGE_KEY + ':' + cloudUserId : STORAGE_KEY; }
-
-        function saveState() {
-            window.recordTutorActivity?.();
-            try {
-                state.lastSavedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                localStorage.setItem(tutorStorageKey(), JSON.stringify(state));
-                const statusEl = document.getElementById('autosave-status-text');
-                if (statusEl) statusEl.textContent = `Последнее автосохранение в браузере: ${state.lastSavedAt}`;
-            } catch (e) {}
-            window.queueCloudSave?.();
-            updateHeaderStats();
-        }
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(tutorStorageKey());
-                if (raw) state = Object.assign({}, state, JSON.parse(raw));
-            } catch (e) {}
-            window.resetTutorActivityBaseline?.();
-        }
-        function applyThemeAndAccent() {
-            document.body.classList.remove('dark-theme', 'blue-theme');
-            if (state.theme === 'dark') {
-                document.body.classList.add('dark-theme');
-            } else if (state.theme === 'blue') {
-                document.body.classList.add('blue-theme');
-            }
-            document.documentElement.setAttribute('data-accent', state.accent || 'wine');
-            const btn = document.getElementById('theme-toggle-btn');
-            if (btn) {
-                btn.textContent = state.theme === 'dark' ? '🌙' : (state.theme === 'blue' ? '🔵' : '☀️');
-            }
-            const modalBtn = document.getElementById('modal-theme-btn');
-            if (modalBtn) {
-                modalBtn.textContent = state.theme === 'dark' ? 'Тёмная 🌙' : (state.theme === 'blue' ? 'Синяя 🔵' : 'Светлая ☀️');
-            }
-            document.querySelectorAll('[data-accent-btn]').forEach(el => {
-                const isActive = el.getAttribute('data-accent-btn') === (state.accent || 'wine');
-                el.classList.toggle('opacity-100', isActive);
-                el.classList.toggle('opacity-60', !isActive);
-                el.classList.toggle('ring-2', isActive);
-                el.classList.toggle('ring-offset-1', isActive);
-            });
-        }
-        function toggleTheme() {
-            if (state.theme === 'dark') state.theme = 'blue';
-            else if (state.theme === 'blue') state.theme = 'light';
-            else state.theme = 'dark';
-            applyThemeAndAccent();
-            saveState();
-        }
-        function setAccentColor(accent) {
-            state.accent = accent;
-            applyThemeAndAccent();
-            saveState();
-        }
-        function switchTab(tabId) {
-            state.activeTab = tabId;
-            ['roadmap', 'alphabet', 'cards', 'quiz', 'keyboard'].forEach(id => {
-                document.getElementById('section-' + id)?.classList.toggle('hidden', id !== tabId);
-                const btn = document.getElementById('tab-btn-' + id);
-                if (btn) {
-                    if (id === tabId) {
-                        btn.classList.add('bg-white', 'text-wine-900', 'shadow-xs');
-                        btn.classList.remove('text-stone-600');
-                    } else {
-                        btn.classList.remove('bg-white', 'text-wine-900', 'shadow-xs');
-                        btn.classList.add('text-stone-600');
-                    }
-                }
-            });
-            saveState();
-        }
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-        function updateHeaderStats() {
-            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-            set('stat-xp', `${state.dailyXp || 0} / 50 XP`);
-            set('stat-hearts', state.hearts ?? 5);
-            set('stat-streak', state.streak || 0);
-            set('daily-goal-text', `${state.dailyXp || 0} / 50 XP`);
-            const dailyBar = document.getElementById('daily-goal-bar');
-            if (dailyBar) dailyBar.style.width = `${Math.min(100, Math.round(((state.dailyXp || 0) / 50) * 100))}%`;
-        }
-        function refillHeartsPrompt() {
-            state.hearts = 5;
-            saveState();
-            showToast('Жизни полностью восстановлены!', '❤️');
-        }
-        function startSmartPracticeLesson() {
-            switchTab('quiz');
-            setQuizMode('geo-to-ru');
-        }
-
-        function initVoices() {
-            const statusEl = document.getElementById('tts-status-text');
-            if (!statusEl) return;
-            if ('speechSynthesis' in window) {
-                const voices = window.speechSynthesis.getVoices();
-                const hasKa = voices.some(v => v.lang && v.lang.toLowerCase().startsWith('ka'));
-                statusEl.textContent = hasKa
-                    ? 'Найден грузинский голос системы — озвучка работает отлично!'
-                    : 'Используется стандартный синтез речи браузера.';
-            } else {
-                statusEl.textContent = 'Синтез речи не поддерживается этим браузером.';
-            }
-        }
-        function speakGeorgian(geoText, fallbackTrans) {
-            if (!('speechSynthesis' in window)) return;
-            try {
-                window.speechSynthesis.cancel();
-                const voices = window.speechSynthesis.getVoices();
-                const kaVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ka'));
-                const utter = new SpeechSynthesisUtterance(geoText);
-                if (kaVoice) {
-                    utter.voice = kaVoice;
-                    utter.lang = kaVoice.lang;
-                } else {
-                    utter.lang = 'ka-GE';
-                }
-                utter.rate = 1;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
-        }
-        function playFeedbackSound(isCorrect) {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.type = isCorrect ? 'sine' : 'triangle';
-                osc.frequency.setValueAtTime(isCorrect ? 523.25 : 220, ctx.currentTime);
-                if (isCorrect) osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.08, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.25);
-            } catch (e) {}
-        }
-
-        const CHAR_TO_RU = {};
-        ALPHABET_DATA.forEach(a => { CHAR_TO_RU[a.char] = a.ttsSound.split(' ')[0]; });
-        function transliterateToRussian(text) {
-            return text.split('').map(ch => CHAR_TO_RU[ch] || ch).join('');
-        }
-
-        let currentLetterIdx = 0;
-        function selectLetter(idx, speak = true) {
-            currentLetterIdx = (idx + ALPHABET_DATA.length) % ALPHABET_DATA.length;
-            const l = ALPHABET_DATA[currentLetterIdx];
-            if (!l) return;
-            const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            set('detail-char', l.char);
-            set('detail-name', `${l.name} (${l.geoName})`);
-            set('detail-type', l.typeLabel);
-            set('detail-counter', `Буква ${currentLetterIdx + 1} из ${ALPHABET_DATA.length}`);
-            set('detail-sound', l.sound);
-            set('detail-latin', l.lat);
-            set('detail-tip', l.tip);
-            set('detail-ex-geo', l.exGeo);
-            set('detail-ex-trans', `[${l.exTrans}] — ${l.exRu}`);
-            renderAlphabetGrid();
-            if (speak) speakCurrentLetter();
-        }
-        function nextLetter() { selectLetter(currentLetterIdx + 1, true); }
-        function prevLetter() { selectLetter(currentLetterIdx - 1, true); }
-        function speakCurrentLetter() {
-            const l = ALPHABET_DATA[currentLetterIdx];
-            if (l) speakGeorgian(l.geoName, `Буква ${l.name}, звук ${l.ttsSound}`);
-        }
-        function speakExampleWord() {
-            const l = ALPHABET_DATA[currentLetterIdx];
-            if (l) speakGeorgian(l.exGeo, l.exTrans);
-        }
-        function renderAlphabetGrid() {
-            const grid = document.getElementById('alphabet-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            ALPHABET_DATA.forEach((l, i) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectLetter(i, true);
-                btn.className = `p-2.5 rounded-2xl border text-center transition ${
-                    i === currentLetterIdx
-                        ? 'bg-wine-800 text-white border-wine-900 shadow-sm'
-                        : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-stone-800'
-                }`;
-                btn.innerHTML = `<div class="font-geo text-2xl font-bold">${l.char}</div><div class="text-[10px] opacity-75">${l.sound}</div>`;
-                grid.appendChild(btn);
-            });
-        }
-        function generateMiniQuiz() {
-            const charEl = document.getElementById('mini-quiz-char');
-            const optsEl = document.getElementById('mini-quiz-options');
-            if (!charEl || !optsEl) return;
-            const target = ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)];
-            charEl.textContent = target.char;
-            const choices = shuffleArray([target, ...shuffleArray(ALPHABET_DATA.filter(x => x.char !== target.char)).slice(0, 3)]);
-            optsEl.innerHTML = '';
-            choices.forEach(c => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold transition';
-                b.textContent = c.sound;
-                b.onclick = () => {
-                    const ok = c.char === target.char;
-                    playFeedbackSound(ok);
-                    showToast(ok ? `Верно! ${target.name} ${target.sound}` : `Это ${target.name} ${target.sound}`, ok ? '🎉' : '💡');
-                    if (ok) { state.xp += 5; state.dailyXp += 5; saveState(); }
-                    generateMiniQuiz();
-                };
-                optsEl.appendChild(b);
-            });
-        }
-        function speakMiniQuizLetter() {
-            const ch = document.getElementById('mini-quiz-char')?.textContent;
-            const l = ALPHABET_DATA.find(x => x.char === ch);
-            if (l) speakGeorgian(l.geoName, `Буква ${l.name}, звук ${l.ttsSound}`);
-        }
-
-        function renderRoadmap() {
-            const cont = document.getElementById('roadmap-stages-container');
-            if (!cont) return;
-            cont.innerHTML = '';
-            ROADMAP_STAGES.forEach(st => {
-                const card = document.createElement('div');
-                card.className = 'mac-surface bg-white p-5 rounded-3xl border border-black/[0.06] space-y-2';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-0.5 rounded-full bg-wine-100 text-wine-800 text-xs font-bold">${st.code}</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-bold text-stone-900">${st.title}</h3>
-                    <p class="text-xs sm:text-sm text-stone-500">${st.desc}</p>
-                    <div class="pt-2">
-                        <button type="button" onclick="switchTab('${st.type === 'alphabet' ? 'alphabet' : 'cards'}')" class="px-4 py-2 rounded-full bg-wine-800 hover:bg-wine-900 text-white text-xs font-bold transition">
-                            Открыть раздел →
-                        </button>
-                    </div>
-                `;
-                cont.appendChild(card);
-            });
-        }
-
-        function renderCategoryTabs() {
-            const cont = document.getElementById('category-tabs');
-            if (!cont) return;
-            cont.innerHTML = '';
-            CATEGORIES.forEach(cat => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.onclick = () => { state.activeCategory = cat.id; renderCategoryTabs(); reshuffleDeck(true); };
-                b.className = `px-3 py-1.5 rounded-full text-xs font-semibold transition ${
-                    state.activeCategory === cat.id ? 'bg-wine-800 text-white' : 'bg-cream-100 text-stone-700 hover:bg-cream-200'
-                }`;
-                b.textContent = `${cat.icon} ${cat.name}`;
-                cont.appendChild(b);
-            });
-        }
-
-        let currentDeck = [];
-        let currentCardIdx = 0;
-        let currentQuizWord = null;
-        let quizAnswered = false;
-
-        function reshuffleDeck(showMsg) {
-            let list = VOCABULARY_DATA;
-            if (state.activeCategory === 'repeat') list = VOCABULARY_DATA.filter(w => state.repeatIds.includes(w.id));
-            else if (state.activeCategory !== 'all') list = VOCABULARY_DATA.filter(w => w.cat === state.activeCategory);
-            if (document.getElementById('hide-learned-checkbox')?.checked) {
-                list = list.filter(w => !state.learnedIds.includes(w.id));
-            }
-            currentDeck = shuffleArray(list);
-            currentCardIdx = 0;
-            renderFlashcardDeck();
-            if (showMsg) showToast('Карточки перемешаны', '🔀');
-        }
-        function renderFlashcardDeck() {
-            const area = document.getElementById('flashcard-area');
-            const empty = document.getElementById('empty-deck-box');
-            if (!area || !empty) return;
-            if (!currentDeck.length) {
-                area.classList.add('hidden');
-                empty.classList.remove('hidden');
-                return;
-            }
-            area.classList.remove('hidden');
-            empty.classList.add('hidden');
-            const w = currentDeck[currentCardIdx];
-            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-            set('card-counter', `Карточка ${currentCardIdx + 1} из ${currentDeck.length}`);
-            set('card-front-geo', w.geo);
-            set('card-front-trans', `[${w.trans}]`);
-            set('card-front-ru', w.ru);
-            set('card-back-ru', w.ru);
-            set('card-back-geo', w.geo);
-            set('card-back-trans', `[${w.trans}]`);
-            set('card-back-note', w.note || '');
-            document.getElementById('card-front-revealed-box')?.classList.add('hidden');
-            document.getElementById('flashcard-inner')?.classList.remove('rotate-y-180');
-        }
-        function advanceCardReveal() {
-            const rev = document.getElementById('card-front-revealed-box');
-            const inner = document.getElementById('flashcard-inner');
-            if (rev && rev.classList.contains('hidden')) {
-                rev.classList.remove('hidden');
-                speakCurrentCard();
-            } else if (inner) {
-                inner.classList.toggle('rotate-y-180');
-            }
-        }
-        function speakCurrentCard() {
-            const w = currentDeck[currentCardIdx];
-            if (w) speakGeorgian(w.geo, w.trans);
-        }
-        function nextCard() { if (currentDeck.length) { currentCardIdx = (currentCardIdx + 1) % currentDeck.length; renderFlashcardDeck(); } }
-        function prevCard() { if (currentDeck.length) { currentCardIdx = (currentCardIdx - 1 + currentDeck.length) % currentDeck.length; renderFlashcardDeck(); } }
-        function markCardLearned() {
-            const w = currentDeck[currentCardIdx];
-            if (!w) return;
-            if (!state.learnedIds.includes(w.id)) {
-                state.learnedIds.push(w.id);
-                state.xp += 10; state.dailyXp += 10;
-            }
-            saveState();
-            if (document.getElementById('hide-learned-checkbox')?.checked) reshuffleDeck(false);
-            else nextCard();
-        }
-        function markCardRepeat() {
-            const w = currentDeck[currentCardIdx];
-            if (w && !state.repeatIds.includes(w.id)) state.repeatIds.push(w.id);
-            saveState();
-            nextCard();
-            showToast('Добавлено в «На повторении»', '🔖');
-        }
-        function toggleCurrentWordRepeat() { markCardRepeat(); }
-
-        function setQuizMode(mode) {
-            state.quizMode = mode;
-            document.querySelectorAll('.qmode-btn').forEach(b => {
-                b.classList.remove('bg-wine-800', 'text-white');
-                b.classList.add('bg-cream-100', 'text-stone-700');
-            });
-            const activeBtn = document.getElementById('qmode-' + mode);
-            if (activeBtn) {
-                activeBtn.classList.add('bg-wine-800', 'text-white');
-                activeBtn.classList.remove('bg-cream-100', 'text-stone-700');
-            }
-            document.getElementById('quiz-standard-card')?.classList.toggle('hidden', mode === 'match' || mode === 'builder');
-            document.getElementById('quiz-match-card')?.classList.toggle('hidden', mode !== 'match');
-            document.getElementById('quiz-builder-card')?.classList.toggle('hidden', mode !== 'builder');
-            if (mode === 'match') initMatchGame();
-            else if (mode === 'builder') initBuilderGame();
-            else generateQuizQuestion();
-        }
-        function generateQuizQuestion() {
-            quizAnswered = false;
-            document.getElementById('quiz-feedback')?.classList.add('hidden');
-            const quizWords = window.getLessonQuizWords?.() || VOCABULARY_DATA;
-            currentQuizWord = quizWords[Math.floor(Math.random() * quizWords.length)];
-            const options = shuffleArray([
-                currentQuizWord,
-                ...shuffleArray(VOCABULARY_DATA.filter(w => w.id !== currentQuizWord.id)).slice(0, 3)
-            ]);
-            const labelEl = document.getElementById('quiz-mode-label');
-            const mainEl = document.getElementById('quiz-question-main');
-            const subEl = document.getElementById('quiz-question-sub');
-            const speakBtn = document.getElementById('quiz-speak-btn');
-            if (!labelEl || !mainEl || !subEl || !speakBtn) return;
-
-            if (state.quizMode === 'geo-to-ru') {
-                labelEl.textContent = 'Выберите правильный перевод';
-                mainEl.textContent = currentQuizWord.geo;
-                mainEl.className = 'font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug break-words px-1';
-                subEl.textContent = 'Нажмите «Озвучить», чтобы проверить себя на слух';
-                speakBtn.classList.remove('hidden');
-            } else if (state.quizMode === 'ru-to-geo') {
-                labelEl.textContent = 'Как это пишется по-грузински?';
-                mainEl.textContent = currentQuizWord.ru;
-                mainEl.className = 'text-xl sm:text-3xl font-bold text-wine-900 leading-snug break-words px-1';
-                subEl.textContent = 'Выберите соответствующее грузинское слово или фразу';
-                speakBtn.classList.add('hidden');
-            } else if (state.quizMode === 'listen') {
-                labelEl.textContent = '🎧 Аудирование: что произнёс диктор?';
-                mainEl.textContent = '🔊 Слушайте внимательно...';
-                mainEl.className = 'text-xl sm:text-2xl font-bold text-wine-800';
-                subEl.textContent = 'Определите слово на слух и выберите перевод';
-                speakBtn.classList.remove('hidden');
-                setTimeout(() => speakQuizQuestion(), 180);
-            } else {
-                labelEl.textContent = 'Тренажер чтения: как читается (с ударением)?';
-                mainEl.textContent = currentQuizWord.geo;
-                mainEl.className = 'font-geo text-2xl sm:text-4xl font-bold text-wine-900 leading-snug break-words px-1';
-                subEl.textContent = 'Прочитайте буквы Мхедрули и выберите правильную транскрипцию';
-                speakBtn.classList.remove('hidden');
-            }
-
-            const grid = document.getElementById('quiz-options-grid');
-            grid.innerHTML = '';
-            options.forEach(opt => {
-                const btn = document.createElement('button');
-                let label = opt.ru;
-                if (state.quizMode === 'ru-to-geo') label = opt.geo;
-                if (state.quizMode === 'read') label = `[${opt.trans}]`;
-                btn.className = `p-4 rounded-2xl border-2 border-cream-200 bg-cream-50 hover:bg-cream-100 text-stone-800 font-semibold text-sm sm:text-base transition text-center ${
-                    state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''
-                }`;
-                btn.textContent = label;
-                btn.onclick = () => handleQuizAnswer(btn, opt);
-                grid.appendChild(btn);
-            });
-        }
-        function speakQuizQuestion() {
-            if (currentQuizWord) speakGeorgian(currentQuizWord.geo, currentQuizWord.trans);
-        }
-        function handleQuizAnswer(btn, selectedOpt) {
-            if (quizAnswered) return;
-            quizAnswered = true;
-            const isCorrect = selectedOpt.id === currentQuizWord.id;
-            playFeedbackSound(isCorrect);
-            if (state.quizMode === 'listen') {
-                const mainEl = document.getElementById('quiz-question-main');
-                mainEl.textContent = currentQuizWord.geo;
-                mainEl.className = 'font-geo text-3xl sm:text-5xl font-bold text-wine-900';
-            }
-            const feedbackEl = document.getElementById('quiz-feedback');
-            feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
-            feedbackEl.classList.add('border');
-            if (isCorrect) {
-                window.recordLessonAnswer?.(currentQuizWord.id);
-                state.quizCorrect += 1; state.streak += 1; state.xp += 10; state.dailyXp += 10;
-                btn.className = `p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-600 text-white font-bold text-sm sm:text-base transition text-center ${state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''}`;
-                feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
-                document.getElementById('quiz-feedback-icon').textContent = '🎉';
-                document.getElementById('quiz-feedback-title').textContent = 'Правильно! +10 XP';
-            } else {
-                state.quizWrong += 1; state.streak = 0;
-                btn.className = `p-4 rounded-2xl border-2 border-rose-500 bg-rose-600 text-white font-bold text-sm sm:text-base transition text-center ${state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''}`;
-                feedbackEl.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-200');
-                document.getElementById('quiz-feedback-icon').textContent = '💡';
-                document.getElementById('quiz-feedback-title').textContent = 'Не совсем так';
-            }
-            document.getElementById('quiz-feedback-desc').textContent = `${currentQuizWord.geo} [${currentQuizWord.trans}] — ${currentQuizWord.ru}`;
-            document.getElementById('quiz-score-correct').textContent = state.quizCorrect;
-            document.getElementById('quiz-score-wrong').textContent = state.quizWrong;
-            speakGeorgian(currentQuizWord.geo, currentQuizWord.trans);
-            saveState();
-        }
-
-        let matchPairs = [], selectedGeoId = null, selectedRuId = null, matchedIds = new Set(), matchMistakes = 0;
-        function initMatchGame() {
-            selectedGeoId = null; selectedRuId = null; matchedIds = new Set(); matchMistakes = 0;
-            document.getElementById('match-complete-banner').classList.add('hidden');
-            document.getElementById('match-progress-badge').textContent = 'Найдено: 0 / 5';
-            matchPairs = shuffleArray(VOCABULARY_DATA).slice(0, 5);
-            renderMatchColumns();
-        }
-        function renderMatchColumns() {
-            const colGeo = document.getElementById('match-col-geo');
-            const colRu = document.getElementById('match-col-ru');
-            colGeo.innerHTML = ''; colRu.innerHTML = '';
-            matchPairs.forEach(item => {
-                const isMatched = matchedIds.has(item.id), isSelected = selectedGeoId === item.id;
-                const btn = document.createElement('button');
-                btn.disabled = isMatched;
-                btn.onclick = () => selectMatchCard('geo', item.id);
-                btn.className = `w-full p-3.5 sm:p-4 rounded-2xl border-2 text-center font-geo text-lg sm:text-xl font-bold transition ${
-                    isMatched ? 'bg-emerald-50 border-emerald-200 text-emerald-700 opacity-55 cursor-default'
-                    : isSelected ? 'bg-wine-800 border-wine-900 text-white shadow-md scale-[1.02]'
-                    : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-wine-900'
-                }`;
-                btn.textContent = item.geo;
-                colGeo.appendChild(btn);
-            });
-            [...matchPairs].sort((a, b) => a.ru.localeCompare(b.ru)).forEach(item => {
-                const isMatched = matchedIds.has(item.id), isSelected = selectedRuId === item.id;
-                const btn = document.createElement('button');
-                btn.disabled = isMatched;
-                btn.onclick = () => selectMatchCard('ru', item.id);
-                btn.className = `w-full p-3.5 sm:p-4 rounded-2xl border-2 text-center text-xs sm:text-sm font-semibold transition ${
-                    isMatched ? 'bg-emerald-50 border-emerald-200 text-emerald-700 opacity-55 cursor-default'
-                    : isSelected ? 'bg-wine-800 border-wine-900 text-white shadow-md scale-[1.02]'
-                    : 'bg-cream-50 hover:bg-cream-100 border-cream-200 text-stone-800'
-                }`;
-                btn.textContent = item.ru;
-                colRu.appendChild(btn);
-            });
-        }
-        function selectMatchCard(side, id) {
-            if (matchedIds.has(id)) return;
-            if (side === 'geo') {
-                selectedGeoId = (selectedGeoId === id) ? null : id;
-                const w = matchPairs.find(x => x.id === id);
-                if (w && selectedGeoId) speakGeorgian(w.geo, w.trans);
-            } else {
-                selectedRuId = (selectedRuId === id) ? null : id;
-            }
-            if (selectedGeoId && selectedRuId) {
-                if (selectedGeoId === selectedRuId) {
-                    playFeedbackSound(true);
-                    matchedIds.add(selectedGeoId);
-                    selectedGeoId = null; selectedRuId = null;
-                    document.getElementById('match-progress-badge').textContent = `Найдено: ${matchedIds.size} / ${matchPairs.length}`;
-                    if (matchedIds.size === matchPairs.length) {
-                        state.xp += 25; state.dailyXp += 25; state.streak += 1; saveState();
-                        document.getElementById('match-summary-text').textContent = matchMistakes === 0 ? 'Идеально, ни одной ошибки!' : `Ошибок при соединении: ${matchMistakes}`;
-                        document.getElementById('match-complete-banner').classList.remove('hidden');
-                    }
-                } else {
-                    playFeedbackSound(false); matchMistakes += 1;
-                    showToast('Неверная пара — попробуйте другое слово', '⚠️');
-                    selectedGeoId = null; selectedRuId = null;
-                }
-            }
-            renderMatchColumns();
-        }
-
-        let builderWord = null, builderTargetChars = [], builderTiles = [], builderChosenTileIds = [], builderCompleted = false;
-        function initBuilderGame() {
-            builderCompleted = false;
-            document.getElementById('builder-feedback').classList.add('hidden');
-            const candidates = VOCABULARY_DATA.filter(w => !w.geo.includes(' ') && !w.geo.includes('/') && w.geo.length >= 3 && w.geo.length <= 9);
-            builderWord = candidates[Math.floor(Math.random() * candidates.length)];
-            builderTargetChars = builderWord.geo.split('');
-            document.getElementById('builder-target-ru').textContent = builderWord.ru;
-            document.getElementById('builder-target-trans').textContent = `Произношение: [${builderWord.trans}]`;
-            const distractors = shuffleArray(ALPHABET_DATA).map(a => a.char).filter(ch => !builderTargetChars.includes(ch)).slice(0, 2);
-            builderTiles = shuffleArray([...builderTargetChars, ...distractors]).map((ch, idx) => ({ id: idx, char: ch, used: false }));
-            builderChosenTileIds = [];
-            renderBuilderUI();
-        }
-        function renderBuilderUI() {
-            const slotsEl = document.getElementById('builder-slots');
-            const bankEl = document.getElementById('builder-bank');
-            slotsEl.innerHTML = ''; bankEl.innerHTML = '';
-            for (let i = 0; i < builderTargetChars.length; i++) {
-                const tileId = builderChosenTileIds[i];
-                const tile = tileId !== undefined ? builderTiles.find(t => t.id === tileId) : null;
-                const slotBtn = document.createElement('button');
-                slotBtn.type = 'button';
-                if (tile) {
-                    slotBtn.onclick = () => removeBuilderTileAt(i);
-                    slotBtn.className = `w-11 h-12 sm:w-12 sm:h-14 rounded-2xl font-geo text-2xl sm:text-3xl font-bold shadow-xs transition flex items-center justify-center ${
-                        builderCompleted ? 'bg-emerald-600 text-white border-2 border-emerald-700' : 'bg-wine-800 hover:bg-wine-900 text-white border-2 border-wine-900'
-                    }`;
-                    slotBtn.textContent = tile.char;
-                } else {
-                    slotBtn.disabled = true;
-                    slotBtn.className = 'w-11 h-12 sm:w-12 sm:h-14 rounded-2xl bg-white/70 border-2 border-cream-300 text-stone-300 font-bold flex items-center justify-center';
-                    slotBtn.textContent = '•';
-                }
-                slotsEl.appendChild(slotBtn);
-            }
-            builderTiles.forEach(tile => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.disabled = tile.used || builderCompleted;
-                btn.onclick = () => pickBuilderTile(tile.id);
-                btn.className = `w-11 h-12 sm:w-12 sm:h-14 rounded-2xl font-geo text-2xl sm:text-3xl font-bold border-2 transition flex items-center justify-center ${
-                    tile.used ? 'bg-cream-200/50 border-cream-200 text-stone-300 opacity-40 cursor-default'
-                    : 'bg-white hover:bg-cream-100 active:scale-95 border-cream-300 text-wine-900 shadow-2xs'
-                }`;
-                btn.textContent = tile.char;
-                bankEl.appendChild(btn);
-            });
-        }
-        function pickBuilderTile(tileId) {
-            if (builderCompleted || builderChosenTileIds.length >= builderTargetChars.length) return;
-            const tile = builderTiles.find(t => t.id === tileId);
-            if (!tile || tile.used) return;
-            tile.used = true; builderChosenTileIds.push(tileId);
-            renderBuilderUI();
-            if (builderChosenTileIds.length === builderTargetChars.length) {
-                const assembled = builderChosenTileIds.map(id => builderTiles.find(t => t.id === id)?.char || '').join('');
-                if (assembled === builderWord.geo) {
-                    builderCompleted = true; playFeedbackSound(true);
-                    state.xp += 15; state.dailyXp += 15; state.streak += 1; saveState();
-                    renderBuilderUI();
-                    document.getElementById('builder-feedback-desc').textContent = `${builderWord.geo} [${builderWord.trans}] — ${builderWord.ru}`;
-                    document.getElementById('builder-feedback').classList.remove('hidden');
-                    speakGeorgian(builderWord.geo, builderWord.trans);
-                } else {
-                    playFeedbackSound(false);
-                    showToast('Порядок букв неверный — нажмите на букву вверху, чтобы убрать', '🔄');
-                }
-            }
-        }
-        function removeBuilderTileAt(i) {
-            if (builderCompleted) return;
-            const tileId = builderChosenTileIds[i];
-            if (tileId === undefined) return;
-            const tile = builderTiles.find(t => t.id === tileId);
-            if (tile) tile.used = false;
-            builderChosenTileIds.splice(i, 1);
-            renderBuilderUI();
-        }
-        function clearBuilderInput() {
-            if (builderCompleted) return;
-            builderTiles.forEach(t => t.used = false); builderChosenTileIds = []; renderBuilderUI();
-        }
-        function giveBuilderHint() {
-            if (builderCompleted) return;
-            let fixIndex = 0;
-            while (fixIndex < builderTargetChars.length) {
-                const t = builderChosenTileIds[fixIndex] !== undefined ? builderTiles.find(x => x.id === builderChosenTileIds[fixIndex]) : null;
-                if (!t || t.char !== builderTargetChars[fixIndex]) break;
-                fixIndex++;
-            }
-            while (builderChosenTileIds.length > fixIndex) {
-                const t = builderTiles.find(x => x.id === builderChosenTileIds.pop());
-                if (t) t.used = false;
-            }
-            const matching = builderTiles.find(t => !t.used && t.char === builderTargetChars[fixIndex]);
-            if (matching) pickBuilderTile(matching.id);
-        }
-        function speakBuilderWord() { if (builderWord) speakGeorgian(builderWord.geo, builderWord.trans); }
-
-        const KEYBOARD_ROWS = [
-            ['ქ', 'წ', 'ე', 'რ', 'ტ', 'ყ', 'უ', 'ი', 'ო', 'პ'],
-            ['ა', 'ს', 'დ', 'ფ', 'გ', 'ჰ', 'ჯ', 'კ', 'ლ'],
-            ['ზ', 'ხ', 'ც', 'ვ', 'ბ', 'ნ', 'მ', 'ღ', 'თ'],
-            ['შ', 'ჩ', 'ძ', 'ჭ', 'ჟ', '?', '!', ',', '.']
-        ];
-        function renderVirtualKeyboard() {
-            const container = document.getElementById('virtual-keys-container');
-            container.innerHTML = '';
-            KEYBOARD_ROWS.forEach(row => {
-                const rowDiv = document.createElement('div');
-                rowDiv.className = 'flex flex-wrap justify-center gap-1.5';
-                row.forEach(ch => {
-                    const keyBtn = document.createElement('button');
-                    keyBtn.type = 'button';
-                    keyBtn.onclick = () => insertGeoChar(ch);
-                    keyBtn.className = 'min-w-[2.4rem] sm:min-w-[2.8rem] py-2 px-1.5 rounded-xl bg-cream-100 hover:bg-wine-800 hover:text-white active:scale-95 border border-cream-300 transition flex flex-col items-center justify-center shadow-2xs group';
-                    keyBtn.innerHTML = `<span class="font-geo text-lg sm:text-xl font-bold leading-none">${ch}</span><span class="text-[10px] text-stone-400 group-hover:text-wine-200 mt-0.5">${CHAR_TO_RU[ch] || ''}</span>`;
-                    rowDiv.appendChild(keyBtn);
-                });
-                container.appendChild(rowDiv);
-            });
-            const bottomRow = document.createElement('div');
-            bottomRow.className = 'flex justify-center gap-2 pt-1';
-            bottomRow.innerHTML = `
-                <button type="button" onclick="insertGeoChar(' ')" class="flex-1 max-w-xs py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 border border-cream-300 text-xs font-semibold text-stone-700 transition">Пробел</button>
-                <button type="button" onclick="backspaceGeoChar()" class="py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-rose-100 hover:text-rose-800 border border-cream-300 text-xs font-semibold text-stone-700 transition">⌫ Удалить</button>
-            `;
-            container.appendChild(bottomRow);
-        }
-        function insertGeoChar(ch) {
-            const ta = document.getElementById('geo-textarea');
-            const s = ta.selectionStart, e = ta.selectionEnd;
-            ta.value = ta.value.substring(0, s) + ch + ta.value.substring(e);
-            ta.focus(); ta.selectionStart = ta.selectionEnd = s + ch.length;
-            updateTransliteration();
-        }
-        function backspaceGeoChar() {
-            const ta = document.getElementById('geo-textarea');
-            const s = ta.selectionStart, e = ta.selectionEnd;
-            if (s !== e) { ta.value = ta.value.substring(0, s) + ta.value.substring(e); ta.selectionStart = ta.selectionEnd = s; }
-            else if (s > 0) { ta.value = ta.value.substring(0, s - 1) + ta.value.substring(e); ta.selectionStart = ta.selectionEnd = s - 1; }
-            ta.focus(); updateTransliteration();
-        }
-        function insertSampleText(sample) { document.getElementById('geo-textarea').value = sample; updateTransliteration(); }
-        function clearKeyboardText() { document.getElementById('geo-textarea').value = ''; updateTransliteration(); }
-        function updateTransliteration() {
-            const text = document.getElementById('geo-textarea').value;
-            document.getElementById('live-translit').textContent = text.trim() ? transliterateToRussian(text) : '...';
-        }
-        function copyKeyboardText() {
-            const ta = document.getElementById('geo-textarea');
-            if (!ta.value.trim()) return showToast('Поле пустое', 'ℹ️');
-            ta.select();
-            try { document.execCommand('copy'); showToast('Скопировано!', '📋'); } catch (e) {}
-        }
-        function speakKeyboardText() {
-            const text = document.getElementById('geo-textarea').value.trim();
-            if (!text) return showToast('Введите грузинский текст', 'ℹ️');
-            speakGeorgian(text, transliterateToRussian(text));
-        }
-
-        let resetConfirmPending = false;
-        function openSettingsModal() {
-            initVoices();
-            resetConfirmPending = false;
-            const statusEl = document.getElementById('autosave-status-text');
-            if (statusEl && state.lastSavedAt) {
-                statusEl.textContent = `Последнее автосохранение в браузере: ${state.lastSavedAt}`;
-            }
-            const btn = document.getElementById('btn-reset-progress');
-            btn.textContent = 'Сбросить весь прогресс';
-            btn.className = 'px-4 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold transition';
-            const modal = document.getElementById('settings-modal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
-        }
-        function closeSettingsModal() {
-            const modal = document.getElementById('settings-modal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
-        }
-        function confirmResetProgress() {
-            const btn = document.getElementById('btn-reset-progress');
-            if (!resetConfirmPending) {
-                resetConfirmPending = true;
-                btn.textContent = 'Нажмите ещё раз для подтверждения!';
-                btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold transition';
-                return;
-            }
-            state.xp = 0; state.dailyXp = 0; state.streak = 0;
-            state.learnedIds = []; state.repeatIds = []; state.quizCorrect = 0; state.quizWrong = 0;
-            saveState(); renderCategoryTabs(); renderFlashcardDeck(); renderRoadmap(); closeSettingsModal();
-            showToast('Весь прогресс сброшен', '🗑️');
-        }
-
-        function copyProgressCode() {
-            try {
-                const payload = JSON.stringify({
-                    xp: state.xp || 0,
-                    dailyXp: state.dailyXp || 0,
-                    hearts: state.hearts ?? 5,
-                    streak: state.streak || 0,
-                    learnedIds: state.learnedIds || [],
-                    repeatIds: state.repeatIds || [],
-                    theme: state.theme || 'dark',
-                    accent: state.accent || 'wine',
-                    quizCorrect: state.quizCorrect || 0,
-                    quizWrong: state.quizWrong || 0
-                });
-                const code = btoa(unescape(encodeURIComponent(payload)));
-                const input = document.getElementById('progress-code-input');
-                if (input) {
-                    input.value = code;
-                    input.select();
-                    document.execCommand('copy');
-                }
-                showToast('Код прогресса скопирован! Сохраните его в заметки', '📋');
-            } catch (e) {
-                showToast('Не удалось создать код', '⚠️');
-            }
-        }
-
-        function importProgressCode() {
-            const input = document.getElementById('progress-code-input');
-            const code = (input?.value || '').trim();
-            if (!code) return showToast('Сначала вставьте код прогресса', 'ℹ️');
-            try {
-                const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
-                state = Object.assign({}, state, parsed);
-                saveState();
-                applyThemeAndAccent();
-                renderCategoryTabs();
-                renderFlashcardDeck();
-                renderRoadmap();
-                input.value = '';
-                showToast('Прогресс успешно загружен!', '🎉');
-            } catch (e) {
-                showToast('Неверный код прогресса', '⚠️');
-            }
-        }
-
-        function exportProgressFile() {
-            try {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'georgian_progress.json';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Файл прогресса сохранён', '💾');
-            } catch (e) {
-                showToast('Ошибка при сохранении файла', '⚠️');
-            }
-        }
-
-        let toastTimeout = null;
-        function showToast(message, icon = 'ℹ️') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            document.getElementById('toast-icon').textContent = icon;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
-        }
-
-        window.onload = function () {
-            loadState();
-            applyThemeAndAccent();
-            updateHeaderStats();
-            selectLetter(0, false);
-            generateMiniQuiz();
-            renderRoadmap();
-            renderCategoryTabs();
-            reshuffleDeck(false);
-            switchTab(state.activeTab || 'roadmap');
-            renderVirtualKeyboard();
-            initVoices();
-        };
-    </script>
-<script src="./learning.js"></script>
-<script src="./cloud.js"></script>
+  </script>
 </body>
 </html>
