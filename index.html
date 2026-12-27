@@ -985,14 +985,14 @@
                 window.speechSynthesis.cancel();
                 const voices = window.speechSynthesis.getVoices();
                 const kaVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ka'));
-                const utter = new SpeechSynthesisUtterance(kaVoice ? geoText : (fallbackTrans || geoText));
+                const utter = new SpeechSynthesisUtterance(geoText);
                 if (kaVoice) {
                     utter.voice = kaVoice;
                     utter.lang = kaVoice.lang;
                 } else {
-                    utter.lang = 'ru-RU';
+                    utter.lang = 'ka-GE';
                 }
-                utter.rate = 0.9;
+                utter.rate = 1;
                 window.speechSynthesis.speak(utter);
             } catch (e) {}
         }
@@ -1191,10 +1191,14 @@
         function prevCard() { if (currentDeck.length) { currentCardIdx = (currentCardIdx - 1 + currentDeck.length) % currentDeck.length; renderFlashcardDeck(); } }
         function markCardLearned() {
             const w = currentDeck[currentCardIdx];
-            if (w && !state.learnedIds.includes(w.id)) state.learnedIds.push(w.id);
-            state.xp += 10; state.dailyXp += 10;
+            if (!w) return;
+            if (!state.learnedIds.includes(w.id)) {
+                state.learnedIds.push(w.id);
+                state.xp += 10; state.dailyXp += 10;
+            }
             saveState();
-            reshuffleDeck(false);
+            if (document.getElementById('hide-learned-checkbox')?.checked) reshuffleDeck(false);
+            else nextCard();
         }
         function markCardRepeat() {
             const w = currentDeck[currentCardIdx];
@@ -1226,7 +1230,8 @@
         function generateQuizQuestion() {
             quizAnswered = false;
             document.getElementById('quiz-feedback')?.classList.add('hidden');
-            currentQuizWord = VOCABULARY_DATA[Math.floor(Math.random() * VOCABULARY_DATA.length)];
+            const quizWords = window.getLessonQuizWords?.() || VOCABULARY_DATA;
+            currentQuizWord = quizWords[Math.floor(Math.random() * quizWords.length)];
             const options = shuffleArray([
                 currentQuizWord,
                 ...shuffleArray(VOCABULARY_DATA.filter(w => w.id !== currentQuizWord.id)).slice(0, 3)
@@ -1296,6 +1301,7 @@
             feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-rose-50', 'text-rose-900', 'border-rose-200');
             feedbackEl.classList.add('border');
             if (isCorrect) {
+                window.recordLessonAnswer?.(currentQuizWord.id);
                 state.quizCorrect += 1; state.streak += 1; state.xp += 10; state.dailyXp += 10;
                 btn.className = `p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-600 text-white font-bold text-sm sm:text-base transition text-center ${state.quizMode === 'ru-to-geo' ? 'font-geo text-xl' : ''}`;
                 feedbackEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
@@ -1664,7 +1670,7 @@
             initVoices();
         };
     </script>
-<script src="./voice.js"></script>
+<script src="./learning.js"></script>
 <script src="./cloud.js"></script>
 </body>
 </html>
