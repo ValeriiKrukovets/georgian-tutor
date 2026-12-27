@@ -50,8 +50,9 @@ const VOICE_ALIASES = {"ა":"ანი","ბ":"ბანი","გ":"გან�
         };
         playPart(0);
     };
-    window.addEventListener('load', () => {
+    window.initVoices = function () {
         const status = document.getElementById('tts-status-text');
         if (status) status.textContent = 'Для букв и слов доступны сохранённые грузинские записи. Для других текстов используется грузинский голос устройства, если он установлен.';
-    });
+    };
+    window.initVoices();
 })();
