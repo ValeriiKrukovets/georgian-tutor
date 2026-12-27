@@ -353,8 +353,8 @@ function renderVirtualKeyboard(){}
   function progressPanel(){
     const p=progressInfo();
     const active=Object.values(state.sessions).find(s=>lessonMap.has(s.id)&&!state.done.has(s.id));
-    const steps=active?active.intro.length+active.queue.length:0;
-    const finished=active?(active.phase==='intro'?active.pos:active.intro.length+active.pos+(active.answer?1:0)):0;
+    const steps=active?(active.priorSteps||0)+active.intro.length+active.queue.length:0;
+    const finished=active?(active.priorSteps||0)+(active.phase==='intro'?active.pos:active.intro.length+active.pos+(active.answer?1:0)):0;
     return '<section class="card progress-panel" aria-label="Общий прогресс"><div class="row between"><div><span class="eyebrow">Учебный путь</span><h2 class="section-title">Общий прогресс</h2></div><strong class="progress-percent">'+p.percent+'%</strong></div>'+
       meter(p.done,p.total,'Общий прогресс')+'<div class="row between"><span class="sub">Пройдено '+p.done+' из '+p.total+' занятий</span><span class="sub">'+(p.active?'В процессе: '+p.active:'Осталось: '+(p.total-p.done))+'</span></div>'+
       (active?'<div class="active-progress"><div class="row between"><span class="sub">'+esc(active.title)+' · '+finished+' / '+steps+' шагов</span>'+button('Продолжить '+ico('arrow',16),'resume','plain','data-resume="'+active.id+'"')+'</div>'+meter(finished,steps,'Прогресс начатого занятия')+'</div>':'')+'</section>';
@@ -536,18 +536,37 @@ function renderVirtualKeyboard(){}
     }
     return q;
   }
+  function guidedSteps(pool){
+    return pool.flatMap(w=>[
+      {kind:'learn',word:w},question(w,'ru',pool),question(w,'geo',pool),question(w,'build',pool)
+    ]);
+  }
+  function prepareSavedLesson(s){
+    if(s.guided)return;
+    const remaining=s.phase==='intro'?s.queue:s.queue.slice(s.pos+(s.answer?.correct?1:0));
+    const scenes=remaining.filter(q=>q.kind==='scene');
+    const ids=new Set(),pool=[];
+    for(const entry of [...(s.phase==='intro'?s.intro.slice(s.pos):[]),...remaining.map(q=>q.word)]){
+      const w=wordMap.get(entry?.id);if(w&&!ids.has(w.id)){ids.add(w.id);pool.push(w);}
+    }
+    if(!pool.length)return; // A final answer can still be advanced normally.
+    const queue=guidedSteps(pool);
+    for(const q of scenes){const w=wordMap.get(q.word?.id);if(w)queue.push(question(w,'scene',pool,q.scene));}
+    const priorSteps=s.phase==='intro'?s.pos:s.intro.length+s.pos+(s.answer?.correct?1:0);
+    Object.assign(s,{intro:[],queue,phase:'quiz',pos:0,answer:null,picked:[],revealed:false,guided:true,priorSteps});
+    persist();
+  }
   function beginLesson(id){
     const l=lessonMap.get(id);if(!l)return;
     state.introFlipped=false;
     if(state.sessions[id]){
+      prepareSavedLesson(state.sessions[id]);
       state.introFlipped=!!state.sessions[id].revealed;
       state.session=state.sessions[id];state.page='session';render();window.scrollTo(0,0);return;
     }
     const pool=l.words;
     // Introduce each word, check recognition in both directions, then assemble it.
-    const queue=pool.flatMap(w=>[
-      {kind:'learn',word:w},question(w,'ru',pool),question(w,'geo',pool),question(w,'build',pool)
-    ]);
+    const queue=guidedSteps(pool);
     if(l.review&&l.unit.scene){
       const sc=l.unit.scene;
       const w=words.find(x=>x.g.replace(/[?!.,…]/g,'').trim()===sc.g.replace(/[?!.,…]/g,'').trim());
@@ -645,8 +664,9 @@ function renderVirtualKeyboard(){}
       body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'" '+(q.kind==='ru'?'lang="ka"':'')+'>'+(q.kind==='truth'?'<span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(q.statement):esc(questionText))+'</div></div>'+opts+
         (s.answer?'<div class="feedback '+(s.answer.correct?'good':'bad')+'" role="status"><strong>'+(s.answer.correct?'Верно!':'Неверно. Попробуем ещё раз')+'</strong><span><span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(w.r)+'</span><small>Транскрипция: '+esc(reading(w.g))+'</small>'+button(ico('sound',17)+' Прослушать слово','speak','plain')+'</div><div class="action-row">'+button('Дальше '+ico('arrow',18),'advance','primary')+'</div>':'')+'</div>';
     }
-    content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(learning?'Знакомство':'Практика')+' · '+(s.pos+1)+' / '+length+'</span></div>'+
-      '<h2 class="section-title">'+esc(s.title)+'</h2>'+meter(s.pos+(s.answer?1:0),length)+'</section>'+body+'</div>';
+    const offset=s.priorSteps||0;
+    content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(learning?'Знакомство':'Практика')+' · '+(offset+s.pos+1)+' / '+(offset+length)+'</span></div>'+
+      '<h2 class="section-title">'+esc(s.title)+'</h2>'+meter(offset+s.pos+(s.answer?1:0),offset+length)+'</section>'+body+'</div>';
   }
   function renderMatch(s,back){
     const item=(id,label,side)=>'<button type="button" class="option '+(side==='left'?'georgian ':'')+(s.matched.includes(id)?'matched':side==='left'&&s.left===id?'selected':'')+'" '+(side==='left'?'lang="ka" ':'')+'data-match="'+side+'" data-id="'+id+'" '+(s.matched.includes(id)?'disabled':'')+'>'+esc(label)+'</button>';
