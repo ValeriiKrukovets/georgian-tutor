@@ -209,6 +209,7 @@ html #tutor-account-dialog .account-muted{color:var(--muted)}
 .flash-large{max-width:560px;margin:0 auto}.flash-large .flash-inner{min-height:190px}.flash-large .flash-front strong{font-size:clamp(30px,5vw,47px)}
 .grid-wide{grid-column:1/-1}.exercise .flash-card:focus-visible{outline-offset:4px}
 .font-preview{font-size:clamp(13px,1.3vw,19px);max-width:100%;overflow-wrap:anywhere}
+.hero-art text{font-family:var(--geo-font)}
 :root[data-theme=dark]{--blue-text:color-mix(in srgb,var(--blue) 62%,white)}
 :root:not([data-theme=dark]){--blue-text:color-mix(in srgb,var(--blue) 78%,#10172c)}
 .flash-back strong,.progress-percent,.progress-pill,.nav-btn.active,.font-choice.selected,.setting-choice.selected{color:var(--blue-text)}
@@ -222,7 +223,7 @@ html #tutor-account-dialog .account-muted{color:var(--muted)}
     <aside class="sidebar">
       <button class="brand" type="button" data-nav="path" aria-label="На главную">
         <span class="brand-mark" lang="ka">ქ</span>
-        <span><strong>ქართული</strong><small>Грузинский язык</small></span>
+        <span><strong lang="ka">ქართული</strong><small>Грузинский язык</small></span>
       </button>
       <nav class="nav" id="desktop-nav" aria-label="Разделы"></nav>
       <div id="sidebar-progress"></div>
@@ -568,15 +569,15 @@ function renderVirtualKeyboard(){}
         '<div class="answer-line georgian" lang="ka">'+esc(s.picked.map(i=>q.tokens[i]).join(w.g.includes(' ')?' ':''))+'</div><div class="tiles">'+q.order.map(i=>'<button type="button" class="tile georgian" data-tile="'+i+'" '+(s.answer||s.picked.includes(i)?'disabled':'')+'>'+esc(q.tokens[i])+'</button>').join('')+'</div>'+
         '<div class="row">'+button('Очистить','clear','plain',s.answer?'disabled':'')+button('Проверить','check','primary',s.answer?'disabled':'')+'</div>':
         q.kind==='truth'?'<div class="options">'+[['true','Верно'],['false','Неверно']].map(([v,n])=>'<button type="button" class="option '+(s.answer?(String(q.truth)===v?'good':s.answer.id===v?'bad':''):'')+'" data-option="'+v+'" '+(s.answer?'disabled':'')+'>'+n+'</button>').join('')+'</div>':
-        '<div class="options">'+q.choices.map(x=>'<button type="button" class="option '+(s.answer?(x.id===w.id?'good':x.id===s.answer.id?'bad':''):'')+'" data-option="'+x.id+'" '+(s.answer?'disabled':'')+'>'+esc(q.kind==='ru'?x.r:x.g)+'</button>').join('')+'</div>';
-      body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'">'+esc(questionText)+'</div></div>'+opts+
+        '<div class="options">'+q.choices.map(x=>'<button type="button" class="option '+(q.kind!=='ru'?'georgian ':'')+(s.answer?(x.id===w.id?'good':x.id===s.answer.id?'bad':''):'')+'" '+(q.kind!=='ru'?'lang="ka" ':'')+'data-option="'+x.id+'" '+(s.answer?'disabled':'')+'>'+esc(q.kind==='ru'?x.r:x.g)+'</button>').join('')+'</div>';
+      body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'" '+(q.kind==='ru'?'lang="ka"':'')+'>'+(q.kind==='truth'?'<span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(q.statement):esc(questionText))+'</div></div>'+opts+
         (s.answer?'<div class="feedback '+(s.answer.correct?'good':'bad')+'" role="status"><strong>'+(s.answer.correct?'Верно!':'Повторим эту фразу позже')+'</strong><span><span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(w.r)+'</span><small>Как читается: '+esc(reading(w.g))+'</small></div><div class="action-row">'+button('Дальше '+ico('arrow',18),'advance','primary')+'</div>':'')+'</div>';
     }
     content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(intro?'Знакомство':'Практика')+' · '+(s.pos+1)+' / '+length+'</span></div>'+
       '<h2 class="section-title">'+esc(s.title)+'</h2>'+meter(s.pos+(s.answer?1:0),length)+'</section>'+body+'</div>';
   }
   function renderMatch(s,back){
-    const item=(id,label,side)=>'<button type="button" class="option '+(s.matched.includes(id)?'matched':side==='left'&&s.left===id?'selected':'')+'" data-match="'+side+'" data-id="'+id+'" '+(s.matched.includes(id)?'disabled':'')+'>'+esc(label)+'</button>';
+    const item=(id,label,side)=>'<button type="button" class="option '+(side==='left'?'georgian ':'')+(s.matched.includes(id)?'matched':side==='left'&&s.left===id?'selected':'')+'" '+(side==='left'?'lang="ka" ':'')+'data-match="'+side+'" data-id="'+id+'" '+(s.matched.includes(id)?'disabled':'')+'>'+esc(label)+'</button>';
     content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><span class="eyebrow">Игра · '+s.matched.length+' / '+s.pairs.length+' пар</span><h2 class="section-title">Найди пару</h2>'+meter(s.matched.length,s.pairs.length)+
       '<p class="hint">Выберите грузинское слово, затем его перевод.</p><div class="match-grid"><div class="match-column">'+s.pairs.map(w=>item(w.id,w.g,'left')).join('')+'</div>'+
       '<div class="match-column">'+s.right.map(id=>item(id,wordMap.get(id)?.r||'','right')).join('')+'</div></div>'+
