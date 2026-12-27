@@ -325,8 +325,8 @@ function renderVirtualKeyboard(){}
   });
   const lessonMap=new Map(lessons.map(l=>[l.id,l]));
   const state={page:'path',stage:0,expanded:units[0]?.id,done:new Set(),mistakes:new Set(),session:null,sessions:{},
-    prefs:{theme:'system',accent:'#1769e8',gradient:true,font:'sans'},
-    letter:0,letterQuiz:null,dictQuery:'',dictStage:'all',dictLimit:50,practiceMode:'mixed',practiceStage:'all',
+    prefs:{theme:'system',accent:'#1769e8',gradient:true,font:'sans',sound:true},
+    letter:0,letterQuiz:null,dictQuery:'',dictStage:'all',dictLimit:50,practiceMode:'mixed',practiceStage:'learned',
     flipped:new Set(),introFlipped:false};
   const content=document.getElementById('content');
   const topTitle=document.getElementById('top-title');
@@ -363,7 +363,7 @@ function renderVirtualKeyboard(){}
     const attr=context==='intro'?'data-action="flip-intro"':'data-flip="'+w.id+'"';
     return '<button type="button" class="flash-card '+(context==='intro'?'flash-large ':'')+(flipped?'flipped':'')+'" '+attr+' aria-pressed="'+flipped+'" aria-label="'+esc(flipped?w.g+'. '+reading(w.g)+'. '+w.r+'. Скрыть перевод':w.g+'. Показать чтение и перевод')+'">'+
       '<span class="flash-inner"><span class="flash-face flash-front" aria-hidden="'+flipped+'"><strong class="georgian" lang="ka">'+esc(w.g)+'</strong><small>Нажмите, чтобы перевернуть</small></span>'+
-      '<span class="flash-face flash-back" aria-hidden="'+(!flipped)+'"><small>Как читается</small><strong>'+esc(reading(w.g))+'</strong><span>'+esc(w.r)+'</span><small>Нажмите, чтобы скрыть</small></span></span></button>';
+      '<span class="flash-face flash-back" aria-hidden="'+(!flipped)+'"><small>Транскрипция · примерно</small><strong>'+esc(reading(w.g))+'</strong><span>'+esc(w.r)+'</span><small>Нажмите, чтобы перевернуть обратно</small></span></span></button>';
   }
   function renderNav(){
     const active=state.page==='session'?'path':state.page;
@@ -373,7 +373,7 @@ function renderVirtualKeyboard(){}
     topTitle.textContent=state.page==='session'?'Занятие':({path:'Учебный путь',dictionary:'Словарь',practice:'Практика',alphabet:'Алфавит'}[state.page]);
     updateProgressIndicators();
   }
-  const defaults={theme:'system',accent:'#1769e8',gradient:true,font:'sans'};
+  const defaults={theme:'system',accent:'#1769e8',gradient:true,font:'sans',sound:true};
   const palette=[['#1769e8','Синий'],['#16845b','Зелёный'],['#7854d4','Фиолетовый'],['#b95d17','Янтарный']];
   const media=window.matchMedia('(prefers-color-scheme: dark)');
   function applyPreferences(value){
@@ -381,7 +381,7 @@ function renderVirtualKeyboard(){}
     if(!['system','light','dark'].includes(p.theme))p.theme='system';
     if(!/^#[0-9a-f]{6}$/i.test(p.accent))p.accent=defaults.accent;
     if(!['sans','serif','system'].includes(p.font))p.font='sans';
-    p.gradient=!!p.gradient;state.prefs=p;
+    p.gradient=!!p.gradient;p.sound=p.sound!==false;state.prefs=p;
     const root=document.documentElement;
     root.dataset.theme=p.theme==='system'?(media.matches?'dark':'light'):p.theme;
     root.dataset.font=p.font;root.dataset.gradient=p.gradient?'on':'off';
@@ -423,7 +423,9 @@ function renderVirtualKeyboard(){}
       '<label class="custom-color">Свой цвет <input type="color" id="custom-color" value="'+p.accent+'" aria-label="Свой цвет акцента"></label></div>'+
       '<label class="toggle-row"><span><strong>Градиенты</strong><small>Плавные переходы цвета на карточках</small></span><input id="gradient-toggle" type="checkbox" '+(p.gradient?'checked':'')+'></label></section>'+
       '<section class="settings-group"><h3>Грузинский шрифт</h3><div class="font-choices">'+
-      [['sans','Noto Sans Georgian'],['serif','Noto Serif Georgian'],['system','Системный']].map(([v,n])=>button('<span class="font-preview font-'+v+'" lang="ka">გამარჯობა</span><small>'+n+'</small>','pref-font','font-choice '+(p.font===v?'selected':''),'data-value="'+v+'" aria-pressed="'+(p.font===v)+'"')).join('')+'</div></section>';
+      [['sans','Noto Sans Georgian'],['serif','Noto Serif Georgian'],['system','Системный']].map(([v,n])=>button('<span class="font-preview font-'+v+'" lang="ka">გამარჯობა</span><small>'+n+'</small>','pref-font','font-choice '+(p.font===v?'selected':''),'data-value="'+v+'" aria-pressed="'+(p.font===v)+'"')).join('')+'</div></section>'+
+      '<section class="settings-group"><h3>Звук</h3><label class="toggle-row"><span><strong>Звуки ответов</strong><small>Сигналы при верном и неверном ответе</small></span><input id="sound-toggle" type="checkbox" '+(p.sound?'checked':'')+'></label>'+
+      '<div class="row">'+button(ico('sound',18)+' Верный ответ','sound-test-good','plain')+button(ico('sound',18)+' Ошибка','sound-test-bad','plain')+'</div><p class="hint">'+esc(voiceDescription())+'</p></section>';
     if(!d.open)d.showModal();
   }
   function changePreference(key,value,refresh=true){
@@ -453,21 +455,76 @@ function renderVirtualKeyboard(){}
           (open?'<div class="unit-body">'+u.lessons.map((l,i)=>'<button type="button" class="lesson-row" data-lesson="'+l.id+'"><span class="lesson-num '+(state.done.has(l.id)?'done':'')+'">'+(state.done.has(l.id)?ico('check',18):l.review?ico('repeat',18):i+1)+'</span><span class="lesson-text"><strong>'+(l.review?'Закрепление темы':'Урок '+(i+1))+'</strong><small>'+(l.review?'Повторение и диалог':l.words.length+' слов и фраз')+'</small></span>'+ico('chevron',18)+'</button>').join('')+'</div>':'')+'</article>';
       }).join('')+'</div><p class="footer">'+(window.cloudUserId?'Прогресс связан с вашим кабинетом.':'Без входа прогресс хранится в этом браузере.')+'</p></div>';
   }
-  function speak(g){
-    if(!('speechSynthesis' in window)){toast('Озвучка не поддерживается браузером.');return;}
+  let audioContext=null,speechRequest=0,voicedFallbackNotice=false;
+  function playFeedback(correct,force=false){
+    if(!state.prefs.sound&&!force)return;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
     try{
-      window.speechSynthesis.cancel();
-      const utter=new SpeechSynthesisUtterance(g);
-      const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ka')&&v.localService);
-      if(voice)utter.voice=voice;
-      utter.lang='ka-GE';utter.rate=1;window.speechSynthesis.speak(utter);
-    }catch{toast('Не удалось запустить озвучку.');}
+      audioContext=audioContext||new Audio();
+      if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+      const start=audioContext.currentTime+.015;
+      const tones=correct?[520,730]:[320,220];
+      tones.forEach((frequency,i)=>{
+        const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),t=start+i*.095;
+        oscillator.type=correct?'sine':'triangle';oscillator.frequency.setValueAtTime(frequency,t);
+        gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.12,t+.012);
+        gain.gain.exponentialRampToValueAtTime(.001,t+.13);
+        oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(t);oscillator.stop(t+.14);
+      });
+    }catch{}
   }
+  function localVoices(){
+    try{return (window.speechSynthesis?.getVoices()||[]).filter(v=>v.localService!==false);}catch{return [];}
+  }
+  function voiceDescription(){
+    if(!window.speechSynthesis)return 'Этот браузер не поддерживает речевую озвучку.';
+    const voices=localVoices();
+    if(voices.some(v=>/^ka(?:-|$)/i.test(v.lang)))return 'Для слов используется грузинский голос устройства.';
+    return 'Если грузинского голоса нет, браузер попробует прочитать русскую транскрипцию.';
+  }
+  function speak(g){
+    const synth=window.speechSynthesis,Utter=window.SpeechSynthesisUtterance;
+    if(!synth||!Utter){toast('Озвучка не поддерживается этим браузером.');return;}
+    const request=++speechRequest,voices=localVoices();
+    let fallbackStarted=false,startTimer;
+    const georgian=voices.find(v=>/^ka(?:-|$)/i.test(v.lang));
+    const russian=voices.find(v=>/^ru(?:-|$)/i.test(v.lang));
+    function say(useGeorgian){
+      if(request!==speechRequest)return;
+      if(!useGeorgian){if(fallbackStarted)return;fallbackStarted=true;}
+      clearTimeout(startTimer);
+      try{
+        synth.cancel();
+        const u=new Utter(useGeorgian?g:reading(g).replace(/[\u0301ʼ’]/g,''));
+        u.lang=useGeorgian?'ka-GE':'ru-RU';u.rate=.9;
+        if(useGeorgian&&georgian)u.voice=georgian;
+        if(!useGeorgian&&russian)u.voice=russian;
+        u.onerror=()=>{
+          clearTimeout(startTimer);
+          if(request!==speechRequest)return;
+          if(useGeorgian&&!fallbackStarted)say(false);else if(!useGeorgian)toast('Не удалось воспроизвести речь. Проверьте голоса в настройках устройства.');
+        };
+        u.onstart=()=>{
+          clearTimeout(startTimer);
+          if(!useGeorgian&&!voicedFallbackNotice){voicedFallbackNotice=true;toast('Грузинский голос не найден. Читаю русскую транскрипцию.');}
+        };
+        u.onend=()=>clearTimeout(startTimer);
+        startTimer=setTimeout(()=>{
+          if(request!==speechRequest)return;
+          if(useGeorgian)say(false);else toast('Браузер не запустил речь. Проверьте голоса в настройках устройства.');
+        },3500);
+        synth.speak(u);
+      }catch{if(useGeorgian)say(false);else toast('Не удалось запустить озвучку.');}
+    }
+    say(!!georgian);
+  }
+  try{window.speechSynthesis?.getVoices();}catch{}
   let toastTimer;
   function toast(message){const t=document.getElementById('toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true;},2800);}
-  function question(w,kind,pool,scene){
+  function question(w,kind,pool,scene,distractors=words){
     const key=kind==='ru'?'r':'g', seen=new Set([w[key]]), choices=[w];
-    for(const x of [...shuffle(pool),...shuffle(words)]){
+    for(const x of [...shuffle(pool),...shuffle(distractors)]){
       if(!seen.has(x[key])){seen.add(x[key]);choices.push(x);}
       if(choices.length===4)break;
     }
@@ -483,58 +540,73 @@ function renderVirtualKeyboard(){}
     const l=lessonMap.get(id);if(!l)return;
     state.introFlipped=false;
     if(state.sessions[id]){
+      state.introFlipped=!!state.sessions[id].revealed;
       state.session=state.sessions[id];state.page='session';render();window.scrollTo(0,0);return;
     }
     const pool=l.words;
-    const queue=shuffle(pool).map((w,i)=>question(w,['ru','geo','build'][i%3],pool));
+    // Introduce each word, check recognition in both directions, then assemble it.
+    const queue=pool.flatMap(w=>[
+      {kind:'learn',word:w},question(w,'ru',pool),question(w,'geo',pool),question(w,'build',pool)
+    ]);
     if(l.review&&l.unit.scene){
       const sc=l.unit.scene;
       const w=words.find(x=>x.g.replace(/[?!.,…]/g,'').trim()===sc.g.replace(/[?!.,…]/g,'').trim());
-      if(w)queue.push(question(w,'scene',pool,sc.prompt));
+      if(w){if(!pool.some(x=>x.id===w.id))queue.push({kind:'learn',word:w});queue.push(question(w,'scene',pool,sc.prompt));}
     }
-    state.session={id:l.id,title:l.unit.title+(l.review?' · Закрепление':''),intro:l.review?[]:pool,queue,phase:l.review?'quiz':'intro',pos:0,answer:null,picked:[],correct:0,wrong:0};
+    state.session={id:l.id,title:l.unit.title+(l.review?' · Закрепление':''),intro:[],queue,phase:'quiz',pos:0,answer:null,picked:[],revealed:false,guided:true,correct:0,wrong:0};
     state.sessions[id]=state.session;persist();
     state.page='session';render();window.scrollTo(0,0);
   }
+  function learnedWords(){
+    const ids=new Set((window.state?.learnedIds||[]).filter(x=>x.startsWith('ios:')).map(x=>x.slice(4)));
+    for(const id of state.done)for(const w of lessonMap.get(id)?.words||[])ids.add(w.id);
+    return words.filter(w=>ids.has(w.id));
+  }
   function beginPractice(){
-    let pool=state.practiceStage==='mistakes'?[...state.mistakes].map(id=>wordMap.get(id)).filter(Boolean):
+    let pool=state.practiceStage==='learned'?learnedWords():state.practiceStage==='mistakes'?[...state.mistakes].map(id=>wordMap.get(id)).filter(Boolean):
       state.practiceStage==='all'?words:units.filter(u=>u.si===Number(state.practiceStage)).flatMap(u=>u.words);
-    if(!pool.length){toast('Пока нет слов для повторения.');return;}
+    if(!pool.length){toast(state.practiceStage==='learned'?'Сначала изучите слова в уроках.':'Пока нет слов для повторения.');return;}
     pool=shuffle(pool).slice(0,8);
     if(state.practiceMode==='match'){
       const pairs=[],seen=new Set();
-      for(const w of [...pool,...shuffle(words)])if(!seen.has(w.r)&&!pairs.some(x=>x.g===w.g)){
+      for(const w of [...pool,...shuffle(state.practiceStage==='learned'?pool:words)])if(!seen.has(w.r)&&!pairs.some(x=>x.g===w.g)){
         pairs.push(w);seen.add(w.r);if(pairs.length===4)break;
       }
+      if(pairs.length<2){toast('Для игры нужны хотя бы два изученных слова.');return;}
       state.session={id:null,title:'Найди пару',phase:'match',pairs,right:shuffle(pairs.map(w=>w.id)),
         matched:[],left:null,flash:null,correct:0,wrong:0};
       state.page='session';render();window.scrollTo(0,0);return;
     }
     const kinds=state.practiceMode==='mixed'?['ru','geo','build']:[state.practiceMode];
-    state.session={id:null,title:'Свободная практика',intro:[],queue:pool.map((w,i)=>question(w,kinds[i%kinds.length],pool)),phase:'quiz',pos:0,answer:null,picked:[],correct:0,wrong:0};
+    if(state.practiceStage==='learned'&&pool.length<2&&state.practiceMode!=='build'){toast('Сначала изучите хотя бы два слова.');return;}
+    state.session={id:null,title:'Свободная практика',intro:[],queue:pool.map((w,i)=>question(w,kinds[i%kinds.length],pool,undefined,state.practiceStage==='learned'?pool:words)),phase:'quiz',pos:0,answer:null,picked:[],correct:0,wrong:0};
     state.page='session';render();window.scrollTo(0,0);
   }
   function submit(id){
-    const s=state.session,q=s?.queue[s.pos];if(!q||s.answer)return;
+    const s=state.session,q=s?.queue[s.pos];if(!q||q.kind==='learn'||s.answer)return;
     const correct=q.kind==='build'?s.picked.map(i=>q.tokens[i]).join(q.word.g.includes(' ')?' ':'')===q.word.g:
       q.kind==='truth'?String(q.truth)===id:id===q.word.id;
     s.answer={id,correct};
+    playFeedback(correct);
     const remote=window.state;
     if(correct){
       s.correct++;state.mistakes.delete(q.word.id);
       if(remote){remote.quizCorrect++;const key='ios:'+q.word.id;if(!remote.learnedIds.includes(key))remote.learnedIds.push(key);}
     }
-    else{s.wrong++;state.mistakes.add(q.word.id);s.queue.push({...q,order:shuffle(q.order)});if(remote)remote.quizWrong++;}
+    else{s.wrong++;state.mistakes.add(q.word.id);
+      const retry={...q,order:shuffle(q.order)};
+      if(s.guided)s.queue.splice(s.pos+1,0,retry);else s.queue.push(retry);
+      if(remote)remote.quizWrong++;}
     persist();
     renderSession();
   }
   function advance(){
     const s=state.session;if(!s)return;
     if(s.phase==='intro'){
-      state.introFlipped=false;
+      state.introFlipped=false;s.revealed=false;
       if(++s.pos>=s.intro.length){s.phase='quiz';s.pos=0;}
-    }else if(s.phase==='quiz'&&s.answer){
-      s.pos++;s.answer=null;s.picked=[];
+    }else if(s.phase==='quiz'&&(s.answer||(s.queue[s.pos]?.kind==='learn'&&s.revealed))){
+      s.pos++;s.answer=null;s.picked=[];s.revealed=false;state.introFlipped=false;
       if(s.pos>=s.queue.length){
         s.phase='done';
         if(s.id){
@@ -556,12 +628,12 @@ function renderVirtualKeyboard(){}
     }
     const intro=s.phase==='intro',q=intro?null:s.queue[s.pos],w=intro?s.intro[s.pos]:q?.word;
     if(!w){go('path');return;}
-    const length=intro?s.intro.length:s.queue.length;
+    const length=intro?s.intro.length:s.queue.length,learning=intro||q?.kind==='learn';
     let body;
-    if(intro){
+    if(learning){
       body='<div class="card pad exercise center"><span class="eyebrow">Новая фраза</span>'+flashCard(w,state.introFlipped,'intro')+
         '<div class="row" style="justify-content:center">'+button(ico('sound',18)+' Прослушать','speak')+'</div></div>'+
-        '<div class="action-row">'+button(s.pos+1===length?'К заданиям '+ico('arrow',18):'Дальше '+ico('arrow',18),'advance','primary')+'</div>';
+        '<div class="action-row">'+(s.revealed?button('Проверить себя '+ico('arrow',18),'advance','primary'):button('Открыть карточку','flip-intro','primary'))+'</div>';
     }else{
       const prompt=q.kind==='ru'?'Выберите перевод':q.kind==='geo'?'Выберите грузинскую фразу':q.kind==='scene'?'Диалог · выберите реплику':q.kind==='truth'?'Верно или неверно?':'Соберите фразу';
       const questionText=q.kind==='scene'?q.scene:q.kind==='truth'?w.g+' — '+q.statement:q.kind==='ru'?w.g:w.r;
@@ -571,9 +643,9 @@ function renderVirtualKeyboard(){}
         q.kind==='truth'?'<div class="options">'+[['true','Верно'],['false','Неверно']].map(([v,n])=>'<button type="button" class="option '+(s.answer?(String(q.truth)===v?'good':s.answer.id===v?'bad':''):'')+'" data-option="'+v+'" '+(s.answer?'disabled':'')+'>'+n+'</button>').join('')+'</div>':
         '<div class="options">'+q.choices.map(x=>'<button type="button" class="option '+(q.kind!=='ru'?'georgian ':'')+(s.answer?(x.id===w.id?'good':x.id===s.answer.id?'bad':''):'')+'" '+(q.kind!=='ru'?'lang="ka" ':'')+'data-option="'+x.id+'" '+(s.answer?'disabled':'')+'>'+esc(q.kind==='ru'?x.r:x.g)+'</button>').join('')+'</div>';
       body='<div class="card pad stack"><div class="center stack"><span class="eyebrow">'+prompt+'</span><div class="translation '+(q.kind==='ru'?'georgian big-word':'')+'" '+(q.kind==='ru'?'lang="ka"':'')+'>'+(q.kind==='truth'?'<span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(q.statement):esc(questionText))+'</div></div>'+opts+
-        (s.answer?'<div class="feedback '+(s.answer.correct?'good':'bad')+'" role="status"><strong>'+(s.answer.correct?'Верно!':'Повторим эту фразу позже')+'</strong><span><span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(w.r)+'</span><small>Как читается: '+esc(reading(w.g))+'</small></div><div class="action-row">'+button('Дальше '+ico('arrow',18),'advance','primary')+'</div>':'')+'</div>';
+        (s.answer?'<div class="feedback '+(s.answer.correct?'good':'bad')+'" role="status"><strong>'+(s.answer.correct?'Верно!':'Неверно. Попробуем ещё раз')+'</strong><span><span class="georgian" lang="ka">'+esc(w.g)+'</span> — '+esc(w.r)+'</span><small>Транскрипция: '+esc(reading(w.g))+'</small>'+button(ico('sound',17)+' Прослушать слово','speak','plain')+'</div><div class="action-row">'+button('Дальше '+ico('arrow',18),'advance','primary')+'</div>':'')+'</div>';
     }
-    content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(intro?'Знакомство':'Практика')+' · '+(s.pos+1)+' / '+length+'</span></div>'+
+    content.innerHTML='<div class="session"><div class="row">'+back+'</div><section class="card pad stack"><div class="session-top"><span class="eyebrow">'+(learning?'Знакомство':'Практика')+' · '+(s.pos+1)+' / '+length+'</span></div>'+
       '<h2 class="section-title">'+esc(s.title)+'</h2>'+meter(s.pos+(s.answer?1:0),length)+'</section>'+body+'</div>';
   }
   function renderMatch(s,back){
@@ -589,10 +661,12 @@ function renderVirtualKeyboard(){}
     if(!s.left){s.flash='Сначала выберите слово слева.';renderSession();return;}
     const left=s.left;s.left=null;
     if(left===id){
+      playFeedback(true);
       s.matched.push(id);s.correct++;s.flash='Верно!';state.mistakes.delete(id);
       if(window.state){window.state.quizCorrect++;const key='ios:'+id;if(!window.state.learnedIds.includes(key))window.state.learnedIds.push(key);}
       if(s.matched.length===s.pairs.length)s.phase='done';
     }else{
+      playFeedback(false);
       s.wrong++;s.flash='Эта пара не совпала. Попробуйте ещё раз.';state.mistakes.add(left);if(window.state)window.state.quizWrong++;
     }
     persist();renderSession();
@@ -632,7 +706,7 @@ function renderVirtualKeyboard(){}
     content.innerHTML='<div class="stack"><header class="page-head"><span class="eyebrow">Тренажёр</span><h1>Практика</h1><p class="hint">Выберите упражнение или игру и начните короткую серию.</p></header>'+
       '<div class="practice-grid">'+modes.map(([id,icon,title,desc])=>'<button type="button" class="practice-card '+(state.practiceMode===id?'selected':'')+'" data-mode="'+id+'" aria-pressed="'+(state.practiceMode===id)+'"><span class="stat-icon">'+ico(icon,23)+'</span><strong>'+title+'</strong><small>'+desc+'</small></button>').join('')+'</div>'+
       '<section class="card pad stack"><h2 class="section-title">Материал</h2><div class="stage-tabs">'+
-      [['all','Все разделы'],...COURSE.stages.map((s,i)=>[String(i),s.title]),['mistakes','Мои ошибки']].map(([v,n])=>'<button type="button" class="chip '+(state.practiceStage===v?'active':'')+'" data-practice-stage="'+v+'" aria-pressed="'+(state.practiceStage===v)+'">'+esc(n)+'</button>').join('')+
+      [['learned','Изученные слова'],['all','Все разделы'],...COURSE.stages.map((s,i)=>[String(i),s.title]),['mistakes','Мои ошибки']].map(([v,n])=>'<button type="button" class="chip '+(state.practiceStage===v?'active':'')+'" data-practice-stage="'+v+'" aria-pressed="'+(state.practiceStage===v)+'">'+esc(n)+'</button>').join('')+
       '</div>'+button(ico('arrow',18)+' Начать тренировку','practice-start','primary')+'</section></div>';
   }
   function newLetterQuiz(){
@@ -692,7 +766,13 @@ function renderVirtualKeyboard(){}
     switch(d.action){
       case 'settings':settings();break;
       case 'show-progress':go('path');break;
-      case 'flip-intro':state.introFlipped=!state.introFlipped;renderSession();document.querySelector?.('[data-action="flip-intro"]')?.focus();break;
+      case 'flip-intro':{
+        state.introFlipped=!state.introFlipped;
+        const s=state.session;if(s&&state.introFlipped&&!s.revealed){s.revealed=true;if(s.id)persist();}
+        renderSession();document.querySelector?.('[data-action="flip-intro"]')?.focus();break;
+      }
+      case 'sound-test-good':playFeedback(true,true);break;
+      case 'sound-test-bad':playFeedback(false,true);break;
       case 'close-settings':document.getElementById('settings-dialog').close();break;
       case 'login':document.getElementById('tutor-account-btn')?.click();break;
       case 'continue':{
@@ -719,7 +799,7 @@ function renderVirtualKeyboard(){}
       case 'letter-next':state.letter=(state.letter+1)%COURSE.letters.length;renderAlphabet();break;
       case 'letter-speak':speak(COURSE.letters[state.letter].example);break;
       case 'letter-quiz':newLetterQuiz();renderAlphabet();break;
-      case 'letter-answer':if(state.letterQuiz&&state.letterQuiz.answer===null){state.letterQuiz.answer=Number(d.index);renderAlphabet();}break;
+      case 'letter-answer':if(state.letterQuiz&&state.letterQuiz.answer===null){state.letterQuiz.answer=Number(d.index);playFeedback(state.letterQuiz.answer===state.letterQuiz.idx);renderAlphabet();}break;
     }
   });
   document.addEventListener('input',e=>{
@@ -730,6 +810,7 @@ function renderVirtualKeyboard(){}
     if(e.target.id==='dict-stage'){state.dictStage=e.target.value;state.dictLimit=50;renderDictionaryList();}
     if(e.target.id==='custom-color')changePreference('accent',e.target.value);
     if(e.target.id==='gradient-toggle')changePreference('gradient',e.target.checked,false);
+    if(e.target.id==='sound-toggle')changePreference('sound',e.target.checked,false);
   });
   media.addEventListener?.('change',()=>{if(state.prefs.theme==='system')applyPreferences(state.prefs);});
   window.CourseApp={applyData,applyPreferences};
