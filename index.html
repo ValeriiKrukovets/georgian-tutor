@@ -525,7 +525,7 @@ function renderVirtualKeyboard(){}
   }
   function setLanguage(next){
     if(!['ka','es'].includes(next)||next===language)return;
-    persist();
+    // Progress is already saved as each lesson step is completed.
     try{localStorage.setItem('tutor_language',next);}catch{return;}
     window.location.reload();
   }
